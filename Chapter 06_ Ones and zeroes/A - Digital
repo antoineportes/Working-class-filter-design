@@ -1,0 +1,826 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                    Chapter VI: Ones and zeroes
+                                              part  A
+###################################################################################################
+/*          "No 9000 computer has ever made a mistake or distorted information."                 */
+/*                                               ——  HAL 9000 (2001: A Space Odyssey)            */
+===================================================================================================
+#01  Machina ex deus (sive Natura)
+===================================================================================================
+
+  In Ionian Ancient Greek, "μηχᾰνή" refers to any mean to an end ——
+  —— be it a device, a set of devices, a routine, a methodology;
+  anything, material or not, that connects the causa finalis with the expected effect.
+  It gave the English "mechanics" for instance.
+  The Dorian variant of μηχᾰνή is μᾱχᾰνᾱ́ .
+  It gave the Latin: machina —— which preserves the Greek meaning,
+  but has a slightly more technological connotation.
+  Machina gave the French "machine". English borrowed it from French.
+  Machine means:
+
+    "a thermodynamic system that uses power
+     to apply forces and control movement
+     to perform an action."
+
+  //  https://en.wiktionary.org/wiki/machine#English
+  //  https://en.wikipedia.org/wiki/Machine
+
+  Notice that this definition applies to you and me.
+
+  In Latin, "purus" or "putus" is an adjective meaning "pure" or "clean".
+  It gave the verb "puto, putare" meaning "to trim";
+  or less frequently, but etymologically consistent: "to cleanse", "to purify".
+  Puto, putare then acquired several figurative meanings;
+  one of which: "to reckon".
+  The preposition "cum-" means "with".
+  It gave the prefixes "co-", "con-" and "com-" (same meaning).
+  Com- and puto, putare form the verb "computo, computare",
+  meaning "to reckon together", "to calculate".
+  It gave the English verb "to compute" (same meaning: basically "to solve an equation").
+  Which gave the substantive:
+
+    computer —— meaning "someone or something that computes".
+    A computing machine.
+
+  //  https://en.wiktionary.org/wiki/computer#English
+
+  The oldest known one is called: "brain".
+  /*
+    It's a sub-system in a complex machine with convoluted and nested feedback loops.
+    The digestive and respiratory sub-systems form a generator
+    that converts potential energy into electro-chemical energy.
+    The cardiovascular sub-system is a power supply
+    that uses mechanical energy to feed peripherals.
+    One of them is the brain.
+    It uses the electro-chemical energy to process data from interfaces,
+    called sensory organs.
+    The brain is part of the nervous sub-system,
+    which sends movement instructions to peripherals called muscles.
+    The movement of the muscles notably allows to refuel the generator.
+  */
+
+  The semantics of radicalism...
+  Let's agree on: from now on, computer implies "artificial",
+  as in "human-made" —— but not the way babies are made —— game over, try again.
+  The radicalism of semantics...
+  Let's agree on: from now on, computer implies "manufactured" —— from Latin "manus": "hand".
+
+  The invention of computers happened at a vertiginous celerity.
+  19th century's most advanced computer was mechanical and hand-activated.
+  Barely a hundred years later,
+  computers would have evolved to electrical analogue computers,
+  to electrical digital tube computers,
+  to electrical digital solid-state computers.
+
+  This period of History is too fascinating to be ignored ——
+  —— and too dense for this chapter.
+  Let me drop a few names and trust your curiosity.
+
+  Ada Lovelace & Charles Babbage, Alan Turing, Grace Hopper, and of course legion others.
+  /*
+    https://en.wikipedia.org/wiki/Ada_Lovelace        https://en.wikipedia.org/wiki/Charles_Babbage
+    https://en.wikipedia.org/wiki/Alan_Turing         https://en.wikipedia.org/wiki/Grace_Hopper
+    https://en.wikipedia.org/wiki/List_of_pioneers_in_computer_science
+  */
+
+   George Boole, Harry Nyquist and Claude Shannon are not on the list.
+   Let's talk about George Boole.
+  /*
+    https://en.wikipedia.org/wiki/George_Boole
+    https://www.antoineportes.com/workingClassFilterDesign/sources/Boole_George__The_Mathematical_analysis_of_logic__1847.pdf
+  */
+  I've finished Aristotle's Organon and thought: "this could only happen once —— and it's over."
+  Then I met George Boole. (Let's ignore Francis Bacon.)
+  He published "The Mathematical Analysis of Logic" in 1847.
+  Read it. It's amazing. Do what you want. But you want to read it.
+  He found a way to express the axioms of logic and the rules of syllogistic in mathematical form.
+  Instead of inventing symbols like Leibniz did for calculus,
+  he used extant algebraic ones and reduced their set to the very minimum.
+  He opens the first chapter with:
+  "Let us employ the symbol 1, or unity, to represent the Universe".
+  So 1 is everything and 0 is nothing.
+  Then, for instance:  1 + 0 = 1  is the principle of excluded middle.
+  Isn't it pure genius?
+  A full chapter of Aristotle in the simplest possible equation!
+  He calls "election" what I would call something like "set intersection",
+  and represents it with multiplication.
+  Then  x·y  means all members of X that are also members of Y.
+  Then  x·1  means all X in the universe.
+  Or  1 — x  means everything that is not X... so  NOT X  or  !X .
+  Or  y(1 — x)  means all Y that are not X.
+  Then:  y(1 — x)  =  0  means { [Y that are not X] is [nothing] },
+  so no Y is not X, so all Y are X.
+
+    y(1 — x)  =  0    <=>    y — yx  =  0    <=>    y  =  yx
+
+    <=>    all Y in everything are all Y in X, so all Y are X indeed.
+
+  For this last expression not to break logic,
+  division must be forbidden.
+  Otherwise  y = yx  <=>  x = 1  which is not necessary.
+  Just because a set contains a smaller set doesn't mean the bigger one is everything,
+  (all pigeons are birds, yet not everything is a bird).
+
+  Then  x²  =  xx  means all X that are X,
+  a tautology that reduces to all X.
+  So  xx = x  and by extension:  xⁿ = x .
+  Then  v = xy  means V are the X that are Y or the Y that are X;
+  if we assume v is not zero,
+  then it means some X are Y or some Y are X.
+  We can express syllogisms this way:
+
+     x  =  xy  ——>  all X are Y
+    zy  =  0   ——>  Z that are Y or Y that are Z is nothing:
+                    no Z is Y or no Y is Z
+
+   Then  zyx  means X that are Y and Z.
+   But no Y is Z,
+   so X that are nothing.
+   So  zyx = 0 .
+   Then:
+
+     yx = x    <=>    zyx  =  zx
+     <=>    zx  =  0
+
+   therefore no Z is X.
+
+  Ignore my comments,
+  just apply traditional arithmetic rules,
+  you'll get the same conclusion.
+  In Aristotelian plain-word syntax:
+
+    Lacedaemonians are men.                 //  Lacedaemonian is X,
+    No god is a man.                        //  man is Y,
+    Therefore no god is a Lacedaemonian.    //  god is Z.
+  /*
+    or:
+      Men can trip on airplanes.
+      Islands cannot.
+      No man is an island.
+  */
+
+  I'm not reproducing the full book (unless you insist).
+  So check the source or trust me:
+  the full Organon can be re-written with:
+  plus, minus, times, equals, zero, one ——
+  —— and arbitrary symbols for subjects and predicates.
+
+  The very same week,
+  Augustus De Morgan published "Formal logic".
+  It shares Boole's attempt: turn logic into algebra.
+  Boole's elegant radicalism prevailed.
+  But De Morgan, thanks to the De Morgan's law,
+  still contributed to modern Boolean algebra.
+  /*
+    https://en.wikipedia.org/wiki/Augustus_De_Morgan
+    https://www.antoineportes.com/workingClassFilterDesign/sources/de_Morgan_Augustus__Formal_logic__1847.pdf
+    https://en.wikipedia.org/wiki/De_Morgan's_laws        https://en.wikipedia.org/wiki/Boolean_domain
+  */
+
+  The Boolean domain is basically what George Boole built in 1847.
+  It can express the logical operator AND with multiplication, and NOT with  (1 — x) .
+  De Morgan, using his own notation, found OR.
+  As in X or Y or both.
+  X or Y but not both is called XOR (exclusive OR).
+  How did he do?
+
+  Let's define Z as everything that is neither Y nor X
+  —— that is: { (NOT Y) AND (NOT X) }:
+
+    z  =  (1 — y)(1 — x)
+
+  Now the negation of Z is: { everything that is either Y or X or both } (no extra case) ——
+  —— which is what we're looking for.
+  Let's call it W:
+
+    W  =  1 — z  =  1 — (1 — y)(1 — x)
+
+  W is:
+
+    {
+      everything that is not
+      [
+        (
+          everything that is not Y
+        )
+        AND
+        (
+          everything that is not X
+        )
+      ]
+    }
+
+  Apparently this is equivalent to: W is Y or X (or both)...
+  Funny how uncertainty becomes impractical in a language optimised for truth.
+  Let's say Y is Farfisa Compact.
+  Then  1 — y  is everything that is not Farfisa Compact,
+  including Vox Continental.
+  But now X is Vox Continental.
+  Then  1 — x  is everything that is not Vox Continental.
+  Now  (1 — y)(1 — x)  is the intersection of these two sets;
+  so it can be anything as long as it's neither Farfisa Compact nor Vox Continental (nor both).
+  So W is  { NOT (NEITHER Farfisa Compact NOR Vox Continental NOR both) } .
+  Negation of negation is affirmation,
+  so  {NOT NEITHER} = {EITHER}
+  and  {NOT NOR} = {OR} .
+  So W is  { EITHER Farfisa Compact OR Vox Continental OR both } .
+  /*
+    In this example, "both" is an empty set.
+    An empty set is a set.
+    Use e.g. mammal and able to fly (or swim or whatever) if you don't like empty sets.
+  */
+
+    w  =  1 — (1 — y)(1 — x)      //  This reads:
+                                  //  { all X }  plus  { all Y }
+       =  1 — (1 — x — y + xy)    //  minus  { all X that are Y }
+                                  //  (or Y that are X),
+       =  1 — 1 + x + y — xy      //
+                                  //  xy is part of x and y;
+       =  x + y — xy              //  ——> remove it once or get it twice.
+
+  Now if O is Compact Organ, then all Y are O and all X are O;
+  and we should find that all W are O too.
+
+    xo  =  x
+    yo  =  y
+    wo  =  (x + y — xy)o  =  xo + yo — xyo
+        =  x + y — xy  =  w
+
+  /*
+    Important clarification:
+    o disappeared because  xo = x  and  yo = y ,
+    this is **not a division**.
+  */
+  Ok.
+  Powerful, no doubt.
+  But a bit convoluted.
+  Modern Boolean algebra kept 0 and 1;
+  but instead of everything and nothing,
+  they now typically mean (respectively) false and true (although not necessarily).
+  And the operators AND, NOT and OR are used explicitly,
+  or with the symbols:
+
+    ∧ (AND)  ¬ (NOT)  ∨ (OR)
+
+  These operators can be combined to obtain new ones,
+  like XOR, NOR, &c.
+
+  Now how do we make a machine with this?
+  It turns out that the dichotomy  0||1  (or  false||true ) has a counterpart in electronics.
+  It's called a switch, or an interrupter.
+  There's one on your phone.
+  It has two positions:  off/on  or  open/closed  (or  O/I , as in:  Ouvert/Intensité ).
+      open:  disconnects the circuit.
+    closed:  allows current to flow.
+
+  //  https://en.wikipedia.org/wiki/Digital_electronics
+  //  (This article is light as a source on its own, but it's full of links.)
+
+  It also turns out that most tubes and transistors can act as voltage-controlled,
+  or current-controlled, interrupters.
+  //  https://en.wikipedia.org/wiki/Logic_gate
+  Also, as we've seen, capacitors can store voltage.
+  So a network of transistors, each paired with a capacitor, can route and store voltage.
+  The discharge of a capacitor is (negative) exponential, so zero is never actually reached.
+  We need a threshold.
+  Then a low enough voltage means 0, otherwise it's 1.
+  Serial wiring gives AND, parallel wiring gives OR, and NOT is simply an inverter.
+  When a transistor receives the prescribed current or voltage, it switches.
+  And its capacitor charges or discharges accordingly.
+  The electrical signal becomes a binary discrete signal.
+  The manier instances of transistor/capacitor pairs, the more binary data.
+  But the charge and the discharge of a capacitor are not instantaneous.
+  So computing this data takes a non-negligible time (no more speed of light).
+  (Keep that in mind.)
+  /*
+    I've written this paragraph relying on intuition more than sources.
+    I might have let imprecision or even error slip in.
+    If so, please correct me.
+  */
+
+  Ok wonderful:
+  we have a convoluted polycephalous interlacement of true and false qualifying...
+  Qualifying what exactly?
+
+  //  When all is one and one is all
+  Enter Gottfried Leibniz (again —— this guy's all over the place).
+  //  https://www.antoineportes.com/workingClassFilterDesign/sources/Leibniz_Gottfried__Explication_de_l_arithmetique_binaire__1703.pdf
+
+  I've never met him.
+  But I feel relatively safe writing: he liked numbers.
+  He also liked god very very much.
+  In fact he thought god was literally number 1.
+  (All this time wasted being a sucker at metaphysics...
+  maths could be two centuries in the future right now.)
+  "Omnibus ex nihilo ducendis sufficit unum"...
+  There's zero, and there's one ——
+  —— ergo god created the Cosmos ex-nihilo.
+  Makes sense now. Thanks Gottfried.
+  So god is the Heaviside step function.
+  Then the Dirac δ function created god.
+  Then Paul Dirac created the creator of god?
+  Or step is opus dei and δ is god?
+  Then Paul Dirac created god?
+  Next time: maybe think twice before inventing calculus...
+  /*
+    Also:
+     "ἔκ τε γὰρ οὐδάμ’ ἐόντος ἀμήχανόν ἐστι γενέσθαι
+      καί τ’ ἐὸν ἐξαπολέσθαι ἀνήνυστον καὶ ἄπυστον·
+      αἰεὶ γὰρ τῆι γ’ ἔσται, ὅπῃι κέ τις αἰὲν ἐρείδηι."
+
+    ... right?
+  */
+  How about we stick to mathematics?
+  I guess you find inspiration in whatever inspires you.
+  There probably wouldn't be a Passacaglia & Fuge c-moll BWV 582,
+  if not for the logical fallacy known as "holy trinity" (3 = 1)...
+  //  https://www.antoineportes.com/workingClassFilterDesign/sources/Bach_Johann_Sebastian__Passacaglia_c-moll__BWV_582.pdf
+
+  (( I also guess "mysterious ways" means "contradiction in the terms". ))
+
+  /*
+    ... or maybe you knew all along exactly what you were doing...
+
+    Principle of sufficient reason:
+      #  accept it OR reject all science;
+      #  accept it AND reject free will.
+
+    I mean, it's not like you were dumb, you naughty Saint-Judas.
+  */
+
+  How about we stick to mathematics?
+
+  Gottfried Leibniz came to question the legitimacy of base 10:
+  the fact that we use ten symbols to write numbers:
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
+  With a spirit reminiscent of what his predecessor René Descartes had done to knowledge,
+  or announcing what his successor George Boole would do to logic,
+  he sought the irreducible principle of numbers.
+  Turns out one symbol is not enough.
+  But you can express any integer with just zeroes and ones (or any pair of symbols).
+  //  https://en.wikipedia.org/wiki/Binary_number
+
+  We'll expand on binary arithmetic in this chapter's appendix.
+  What matters here is that we've found a utility to our network of automated interrupters:
+  they can store and process numbers.
+  These numbers are arrays of binary states.
+  Each instance in the array is called a binary digit, often shortened as bit.
+  //  https://en.wikipedia.org/wiki/Bit
+  Bits are sometimes called shannons (Sh), to emphasise their quality of measuring unit.
+
+  Many many many things can be represented with numbers,
+  so guess what: computers are powerful.
+  Amongst these things: voltage.
+  Devices called analogue-to-digital converters (ADC) receive an analogue signal (voltage),
+  and quantize it as a series of bits.
+  //  https://en.wikipedia.org/wiki/Analog-to-digital_converter
+  How many bits does this process require?
+  Ideally: an infinity (Quantum physics might argue).
+  Remember calculus:
+  the more infinitesimal the differential, the more accurate the integration.
+  Try building a circle with straight lines.
+  The smaller the lines, the rounder the circle, but also the manier the lines.
+  More bits doesn't mean higher quantized voltages,
+  (amplitudes are normalised to 1 —— in code at least),
+  it means more precise quantization.
+  The number of bits available to quantize an analogue signal,
+  or process a digital signal,
+  is called resolution, or bit-depth.
+  It's usually a compromise between human hearing capabilities and machine computing capabilities.
+  (Early 2000's mp3 players were computing machines...)
+
+  For instance,
+  in IEEE 754 double-precision 64-bit floating-point,
+  //  https://en.wikipedia.org/wiki/IEEE_754
+  there are 11 exponent bits,
+  (allowing order of magnitude switch and therefore floating point),
+  and 1 sign bit (basically simplifying arithmetic with negative numbers) ——
+  —— so 52 bits are left,
+  plus one "hidden bit":
+  the leading one being always 1, it can be assumed and leave its place.
+  So 53.
+  So 2⁵³ possible values to divide  0 dBFS = 1 .
+  So:
+                         —20
+     20log₁₀(1/2⁵³)  =  —————— 53ln(2)  =  —1060log₁₀(2)
+                        ln(10)
+
+                     ≈  —319.091795404 dB
+
+  The human hearing ranges from 0 dB SPL to the pain threshold around 130 dB SPL.
+  //  https://en.wikipedia.org/wiki/Threshold_of_pain#Hearing
+  So 64-bit FP reduces the noise floor to more than twice as quiet as we can hear.
+  We need this extra headroom for dynamic mixes.
+  Not in the final bounce.
+  Which is why 24-bit is sometimes labelled "HD audio" ——
+  —— it's not fraud:
+                                             //  Pretty much our ears' dynamic range.
+     — 20                                    //  You'll be annoyed by physical pain
+    ——————— 23ln(2)  ≈  —138.473798005 dB    //  before (digital) background noise.
+     ln(10)                                  //  As HD as makes sense...
+
+  Back on topic.
+  We now have a discrete approximation of our amplitude.
+  But, as we've seen, computing data takes time.
+  So our signal cannot be continuous (time-wise I mean).
+  A voltage comes in, its values get discretised,
+  and once the discretisation is complete,
+  a new voltage can be re-built.
+  Each step builds what is called a sample.
+  The process is called sampling.
+  //  https://en.wikipedia.org/wiki/Sampling_(signal_processing)
+  Between samples, information is lost.
+  If we want to be able to reconstruct an analogue signal at some point,
+  we need to measure the time between samples.
+  That's extra processing.
+  Even though Claude Shannon has proven that it is possible,
+  there's a more efficient approach.
+  If this time is fixed, the interval constant,
+  then we don't need to measure it: we just store it once.
+  The sampling becomes periodic.
+  Its rate is called sampling rate, or sample rate, or sampling frequency.
+
+  It acts on the analogue signal as an amplitude modulator whose waveform is an impulse,
+  a periodic trigger.
+  /*
+    That's the ideal theoretical model.
+    In practice the samples are held.
+    So not an impulse, but a step.
+    (Don't worry: details are coming.)
+  */
+
+  Digital time is discrete and periodic.
+  This is the information we needed.
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "ἐν δὲ Κότωι διάμορφα καὶ ἄνδιχα τε και πάντα πέλονται,                              */
+/*           σὺν δ' ἔβη ἐν Φιλότητι καὶ ἀλλήλοισι ποθεῖται."                                     */
+/*                                                       ——  Ἐμπεδοκλῆς (fragment 21)            */
+/*                                                                                               */
+/*          "Purple phaze all around,                                                            */
+/*           don't know if I'm coming up or down."                                               */
+/*                                         ——  Jimi Phendrix (multiverse 42-zeta-027)            */
+===================================================================================================
+#02  Περιπλομένοιο χρόνοιο
+===================================================================================================
+
+  [IN PROGRESS]
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "Let's move to the rhythm of a crazy [bit]."                                         */
+/*                                                          ——  Gene ["typo"] Vincent            */
+===================================================================================================
+APPENDIX:  1 + 1 = 1
+===================================================================================================
+
+  [IN_PROGRESS]
+
+  Define the number one.
+
+  It's  ln(e) .
+  It's  cos(0) .
+  It's  —j² .
+  It's the solution to:
+
+    x/x  =  x    or    x⁽ʷʰᵃᵗᵉᵛᵉʳ⁾  =  x    or    (whatever)ˣ  =  (whatever)
+
+    or     (whatever)·x  =  (whatever)    or    (whatever)/x  =  (whatever)
+
+  It's  ξ⁰    or    ξ/ξ  [!]     or    cos²(ξ) + sin²(ξ)    where ξ is any ([!] non—zero) complex number.
+
+              sin(x)              exp(x) — 1    //  Ok, stop:
+  It's    lim ——————    or    lim ——————————    //  I've just used a concept in its own definition...
+          x—>0  x             x—>0    x         //  Sorry Aristotle, it won't happen again.
+
+  Now define zero.
+  This would be a full chapter.
+  /*
+    Ok, just this one: it is what survives a cosmic induction.
+  */
+
+  We get accustomed to things and we forget how marvellous they are.
+  Imagine if we combine them.
+
+  1 bit:   0 or 1
+  2 bits:  00 or 01 or 10 or 11
+  3 bits:  000 or 001 or 010 or 011 or 100 or 101 or 110 or 111
+  4 bits:  0000 or 0001 or 0010 or 0011 or 0100 or 0101 or 0110 or 0111 or 1000
+                or 1001 or 1010 or 1011 or 1100 or 1101 or 1110 or 1111
+
+  /*
+    Notice this:
+    We've derived the concept of bit (section #01) from the two positions of an interrupter;
+    one bit has two values: 0 and 1 —— or OFF and ON ——
+    —— or O (for "ouvert": "open" in French), and I (for "intensité": "current" in French)...
+    If given the problem: "here's a bit, guess what it is",
+    we would easily retrieve its origin and connect it mathematically to Oliver Heaviside's step function.
+
+    Maybe it's obvious to you, but as usual: obvious doesn't hurt,
+    and nothing's truer than a tautology (never underestimate tautologies)...
+    This annoying pause's point:
+    analogue and digital devices are not artefacts from hermetic worlds,
+    they're two families of electronic circuits,
+    like e.g. active vs. passive,
+    the apparent epistemological discontinuity is an empty concept,
+    unnecessarily intimidating learners.
+  */
+
+  Let's say we have 5 bits:
+
+    First bit has 2 possible values,
+    so does second bit ——
+    —— both combined have 2 values per each other's value,
+    so:  2·2  =  2²  =  4 .
+    Third bit has 2 possible values,
+    so three first bits have 2 values per value of the two first,
+    so:  2·2·2  =  2³  =  8 .
+    Fourth bit,
+    same process:  2·2·2·2  =  2⁴  =  16 .
+    Finally,
+    fifth bit:  2·2·2·2·2  =  2⁵  =  32 .
+
+  If we add a sixth bit,
+  the possible values will again be doubled:  32·2  =  2⁵·2  =  2⁶  =  64 .
+  We can keep going.
+  Each new bit doubles the possible values.
+
+  If we start with 1 bit: 2 values —— or 2¹;
+  and add n bits (so  n + 1  in total)
+  the number of possible values is 2¹ doubled n times.
+  Which means 2¹ times 2 multiplied n times by itself,
+  or:  2¹·2ⁿ  =  2¹⁺ⁿ .
+  Let's define:
+
+    N  =  1 + n
+
+  Then  2¹⁺ⁿ  =  2ᴺ .
+  Therefore N bits have 2ᴺ possible values for any positive integer N.
+
+  [...] [?]
+
+  Base 10:
+
+    1848  =  8·10⁰ + 4·10¹ + 8·10² + 1·10³
+
+          =  8·1 + 4·10 + 8·100 + 1·1000
+
+          =  8 + 40 + 800 + 1000  =  1848
+
+  Base 2:
+
+    1011  =  1·2⁰ + 1·2¹ + 0·2² + 1·2³
+
+          =  1·1 + 1·2 + 0·4 + 1·8
+
+          =  1 + 2 + 8  =  11
+
+  /*
+    This decomposition of a number
+    in exponentiations of its base with coefficients
+    is called a polynomial.
+    Ok, not exactly:
+    the base is constant and the coefficients are the variables,
+    instead of the other way around...
+    But still, the pattern:
+
+      SUM { coeff · baseᵉˣᵖᵒⁿᵉⁿᵗ }
+
+    is shared identically ——
+    —— so much that I'm tempted to call it the quintessence of Algebra.
+    /*
+      I haven't done my homework: maybe this is a common truism...
+      Learn by yourself and get to wonder at everything ——
+      —— but also be prepared for permanent:
+
+        "
+          [average human]  ——  No shit! Everybody knows that...
+                               D'you live in a cave?
+
+            [inner voice]  ——  You don't know what "knowing" means.
+                               (Also: yes —— I do live in a cave, fuck you.)
+                                                                             "
+      Who is to tell which side of the bars is the cage?
+    */
+  */
+
+  Conversion:
+
+    1917 for example.
+
+    Divide it by 2, you get 958 and a remainder of 1.
+    This remainder is our first bit's value.
+    Notice that the remainder of an integer divided by 2 can only be 1 or 0.
+    More symbolically:
+    if n is a positive integer,
+    then  n  mod 2  =  (0 || 1) .
+
+    Now divide 958 by 2, you get 479 and a remainder of 0.
+    So our first (or last if you read left to right) two bits are:  01 .
+
+    Now divide 479 by 2, you get 239 and a remainder of 1.
+    So:  101.
+
+    Now divide 239 by 2, you get 119 and a remainder of 1.
+    So:  1101.
+
+    Now divide 119 by 2, you get 59 and a remainder of 1.
+    So:  11101.
+
+    Now divide 59 by 2, you get 29 and a remainder of 1.
+    So:  111101.
+
+    Now divide 29 by 2, you get 14 and a remainder of 1.
+    So:  1111101.
+
+    Now divide 14 by 2, you get 7 and a remainder of 0.
+    So:  01111101.
+
+    Now divide 7 by 2, you get 3 and a remainder of 1.
+    So:  101111101.
+
+    Now divide 3 by 2, you get 1 and a remainder of 1.
+    So:  1101111101.
+
+    Now divide 1 by 2, you get 0 and a remainder of 1.
+    So:  11101111101.
+
+    Now you can keep dividing zero by two
+    and add as many leading zeroes as you want.
+    But 11 bits are sufficient to express 1917 in base 2.
+
+    This routine demonstrates how any positive number in base 10
+    can be expressed in base 2.
+    What about zero?
+    Well:  0/2  =  0  so zero remains zero.
+    In 8-bit resolution, that's 00000000, etc.
+    (You need at least one bit to express it.)
+
+  Minimal resolution:
+
+    Let's say we have a positive integer Z,
+    and we want to know how many bits it needs in binary form.
+    Let's call N this number of bits,
+    then:
+
+      Z  ≤  2ᴺ    <=>    exp( ln(Z) )  ≤  exp( ln(2ᴺ) )
+
+                  <=>    ln(Z)  ≤  Nln(2)
+
+                  <=>    N  ≥  ln(Z)/ln(2)  =  log₂(Z)
+
+                   =>    N  =  ceil( log₂(Z) )
+
+    Actually, nope!
+    I forgot zero.
+    Z is the value number  Z + 1 .
+    So:
+
+      Z + 1  ≤  2ᴺ    <=>    ...    =>    N  =  ceil( log₂(Z + 1) )
+
+  /*
+    Online double-check revealed that the classical formula is:
+
+      N  =  floor( log₂(Z) ) + 1
+
+    then,
+    trying to figure out what was wrong with the ceil formula
+    revealed that they're equivalent
+    as long as Z remains an integer.
+  */
+
+  /*
+    We could generalise the formula
+    and find out the order of the polynomial defining any positive integer,
+    given a base.
+    We could also re-use this logic to build a formula
+    that extracts the order of magnitude of any real positive variable:
+
+      10ᴹ  ≤  x  <  10⁽ᴹ⁺¹⁾    <=>    ln(10ᴹ)  ≤  ln(x)     <  ln(10⁽ᴹ⁺¹⁾)
+
+                               <=>    Mln(10)  ≤  ln(x)     <  (M + 1)ln(10)
+
+                               <=>          M  ≤  log₁₀(x)  <  M + 1
+
+                                =>    M  =  floor( log₁₀(x) )
+
+    Feed this to a semi-logarithmic plot,
+    you'll get an evenly distributed staircase.
+
+    Orders of magnitude use base 10 because ten fingers.
+    We could choose any other arbitrary base —— let's call it "a":
+
+      Mₐ  =  floor( logₐ(x) )
+
+    /*
+      I've actually used this formula in Chapter IV, using base 2,
+      to adjust the denominators of musical intervals in rational form.
+      E.g.:
+      major second: fifth of a fifth, 3ʳᵈ harmonic in the series, twice,
+      so:
+
+        f₁·3·3  =  9·f₁
+
+        log₂(9)  ≈  3.16992500144...
+
+        =>    floor( log₂(9) )  =  3
+
+        x  =  9/2³  =  9/8
+
+      That's only useful if you need an automated routine.
+      Otherwise:
+
+        2³  =  8   ╮
+                   ├  =>    3  <  log₂(9)  <  4
+        2⁴  =  16  ╯
+
+        =>    floor( log₂(9) )  =  3
+
+      What if the denominator is not a power of 2?
+      Say you don't like the harmonic seventh (7/4),
+      you want a minor seventh built by chaining two fourths.
+      Inverse of a fifth, twice:
+
+        (f₁/3)/3  =  f₁/9
+
+        log₂(1/9)  =  —log₂(9)  ≈  —3.16992500144...
+
+        =>    floor( log₂(1/9) )  =  —4
+
+        x  =  (1/9)/2⁻⁴  =  16/9    (Pythagorean seventh)
+
+      Twisted but working.
+    */
+    Or!
+    We could emancipate our abstract reasoning
+    from the contingencies of its flesh-based interface
+    and measure Κόσμος using its inherent constants ——
+    —— reading primary sources in their native language:
+
+      Mₑ  =  floor( ln(z) )
+  */
+
+  What about negative numbers?
+
+    Let's say we have ±5 V and 8 bits to sample our signal.
+    The range [—5 , +5] spans 10 V
+    and 8 bits give  2⁸ = 256  values.
+
+    So we sample by increments of  10/256 = 0.0390625 V .
+
+    Except we can be more clever than that.
+    Plus or minus is a binary datum.
+    Is there a third option?
+    Yes: zero is neither positive nor negative
+    (except as a limit in calculus —— let's ignore calculus).
+    Ah. So it's not negative.
+    And the plus sign is facultative:
+    if I write 0.7071 everybody understands +0.7071.
+    So the answer to the binary question: no minus sign?
+    is 0 for negative numbers and 1 for zero and positive numbers.
+
+    (Important clarification:
+    this may very well not be how things get done ——
+    —— it's just me thinking out loud.)
+
+    Let's say one of our 8 bits is dedicated to answering this very question.
+    Then we're left with 7 bits to represent 5 V.
+
+      5/2⁷  =  5/128  =  (2·5)/256  =  10/256  =  0.0390625...
+
+    Same difference... so much for clever.
+    I didn't expect that.
+    I guess there's no cheating out of "double precision requires an extra bit".
+    (Disclaimer:
+    *not* what double precision typically means:
+    it usually stands for double bit-depth.)
+
+    Anyway this convention exists.
+    I assume there's a reason why.
+    Maybe it simplifies arithmetic?
+    Absolute value becomes "ignore sign bit"
+    instead of "square root of square".
+    Undeniable improvement.
+    Multiplication can ignore sign bit and bring it back afterwards...
+
+    This article:  https://en.wikipedia.org/wiki/Sign_bit
+    will tell you a lot about *how* it's implemented —— and nothing about *why*.
+
+    Don't mistake my speculations for checked facts.
+
+    In any case we've just proven that extra resolution is not the reason why.
+    But it also doesn't hurt.
+    So any potential advantage out of the sign bit method comes for free.
+
+  [IN_PROGRESS]
+
+

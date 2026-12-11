@@ -6,6 +6,7 @@
 
 ###################################################################################################
                                     Chapter I: Analytic signals
+                                              part  A
 ###################################################################################################
 /*          "Feed your head."                                                                    */
 /*                                                       ——  Grace Slick (White Rabbit)          */
@@ -18,28 +19,33 @@
       When I'm not familiar with a symbol,
       I can't pronounce the sentence using it and tend not to understand what I read.
       If you're not familiar with Greek letters,
-      report to this chapter's bonus section and come back when you're ready.
-      Just an advice. You'll do what you'll want to do of course.
+      report to this chapter's appendix and come back when you're ready.
+      Just an advice. You'll do what you will of course.
 
     Pre-scriptum 2:
       Some trigonometry happens in this chapter.
       //  https://en.wikipedia.org/wiki/Trigonometry
       Prior knowledge in fact required...
-      You'll find all the pre-requirements at the end of Chapter VIII "Stephen Butterworth"
-      (APPENDIX: Post-apocalupsis trigonometry).
+      You'll find all the pre-requirements at the end of Chapter VII "Stephen Butterworth"
+      (APPENDIX "Post-apocalupsis trigonometry").
   */
 
   "Ça a commencé comme ça."
 
   A complex number is the sum of a real number and an imaginary number.
-  It takes the form:
-               ____
-    z  =  x + √ —1 ·y
-
-    where x is the real part of z:       Re(z)  =  x
-    and y is the imaginary part of z:    Im(z)  =  y
-
   //  https://en.wikipedia.org/wiki/Complex_number
+  It takes the form:
+               ___
+    z  =  x + √ —1·y
+
+  where x is the real part of z, notated:
+
+    Re(z)  =  x
+
+  and y is the imaginary part of z, notated:
+
+    Im(z)  =  y
+
 
   Let's imagine a Cartesian plane
   //  https://en.wikipedia.org/wiki/Cartesian_coordinate_system
@@ -48,18 +54,15 @@
   This plane is called the complex plane.
   //  https://en.wikipedia.org/wiki/Complex_plane
   Now imagine we plot z on this plane.
-  It shows how any complex number can be regarded
-  as a vector joining the origin of both axis
-  and the point with coordinates  ( x = Re(z) , y = Im(z) ) .
+  It shows how any complex number can be regarded as a vector,
+  joining the origin of both axis and the point with coordinates:  ( x = Re(z) , y = Im(z) ) .
   //  https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)
 
-  This vector traces the diagonal of a rectangle
-  with two sides = Re(z)
-  and two sides = Im(z).
-  The vector z splits this rectangle in two identical right triangles
-  whose hypotenuse is the length (magnitude) of the vector.
-  This hypotenuse is called the absolute value (or magnitude) of the complex number z
-  and is notated |z| ——  sometimes abs(z).
+  This vector traces the diagonal of a rectangle with two sides = Re(z), and two sides = Im(z).
+  The vector z splits this rectangle in two identical right triangles,
+  whose common hypotenuse is the length (magnitude) of the vector.
+  This hypotenuse is called the *absolute value* (or **magnitude**) of the complex number z,
+  and is notated  |z|  —— sometimes  abs(z) .
 
   The theorem of Pythagoras gives:
              ________________
@@ -67,23 +70,24 @@
 
   //  https://en.wikipedia.org/wiki/Pythagorean_theorem
   //  https://en.wikipedia.org/wiki/Pythagoras
-  /*
-    Notice that if  Im(z) = 0
-    then  |z| = √{ Re(z)² }  which results in ignoring z's sign.
+  /*                                         _______
+    Notice that if  Im(z) = 0 , then  |z| = √ Re(z)² ,
+    which results in ignoring z's sign.
     Which is often mistaken for the actual definition of a number's absolute value.
     It stops being valid once said number has an imaginary part,
     while the definition given by complex analysis applies to purely real numbers.
     This coincides with the fact that real numbers are a subset of complex numbers.
   */
 
-  Let's call θ ("theta", not "zero"...)
-  the angle formed by the vector z and the real (horizontal) axis.
-  θ is called the argument
+  Let's call θ ——
+  —— ("theta", not "zero"...) ——
+  —— the angle formed by the vector z and the real (horizontal) axis.
+  θ is called the **argument**
   //  https://en.wikipedia.org/wiki/Argument_(complex_analysis)
-  of the complex number z
+  of the complex number z,
   and is notated  arg(z) .
 
-  Since  Re(z)  is its adjacent side
+  Since  Re(z)  is its adjacent side,
   and since  Im(z)  is its opposite side:
 
     tan(θ)  =  Im(z)/Re(z)
@@ -104,8 +108,8 @@
 
   /*
     atan2:
-      The regular arctan function ——
-      ——  atan(x) ,  tan⁻¹(x)  ——
+      The regular arctangent function ——
+      ——  arctan(x), atan(x) ,  tan⁻¹(x)  ——
       —— tends to —π/2 when x tends to —∞;
       it tends to +π/2 when x tends to +∞.
       It only outputs angles in the North-East and South-East quadrants.
@@ -126,14 +130,14 @@
             Im(z)  crosses zero at +π.
         #  Repeat.
 
-      If you feed the ratio directly to arctan,
+      If you feed the ratio directly to (regular) arctangent,
       you've lost track of which term is responsible for the sign.
-      All arctan can possibly know
+      All (regular) arctangent can possibly know
       is whether the denominator and the numerator have the same sign.
       By having two separate variables,
       atan2(y , x)  fixes that.
       E.g.:
-        You feed your ratio to arctan and get π/3.
+        You feed your ratio to (regular) arctangent and get π/3.
         (So North-East quadrant.)
         But you know that both terms were negative.
         So you know that you should be in the South-West quadrant.
@@ -144,7 +148,7 @@
           ——— + π  =  ———————  =  ——— π
            3             3         3
 
-        so you know the argument is:    π/3 — π  =  —2π/3
+        so you know the argument is:  π/3 — π  =  —2π/3 .
 
       Also: if  x = 0 ,
       arctan(y/x)  is fed an exploding division by zero...
@@ -153,32 +157,31 @@
       Don't worry too much about actual computation.
       This is Chapter I.
       We'll have plenty of opportunities to dig a lot deeper around the unit-circle.
-      (Notably in chapters VII and VIII.)
+      (Notably in chapters VI and VII.)
 
       For now:
-      square root of a negative number ?  =>  imaginary  =>  vertical
-      If not ?  =>  real  =>  horizontal
+      square root of a negative number ?  =>  imaginary  =>  vertical.
+      If not ?  =>  real  =>  horizontal.
       Two sets, two signs, ergo: four quadrants.
 
       Cardinal points:
         #  South (—π/2):
-            purely imaginary, negative.
+            purely imaginary, negative;
         #  East (0):
-            purely real, positive.
+            purely real, positive;
         #  North (+π/2):
-            purely imaginary, positive.
+            purely imaginary, positive;
         #  West (π):
             purely real, negative.
 
-      Then there's the case:  Re(z)  =  Im(z)  =  0 .
-      Theoretically the argument is undefined
-      (the magnitude has no length, the angle could be anything).
+      Then there's the case:  Re(z) = Im(z) = 0 .
+      Theoretically the argument is undefined.
+      (The magnitude has no length, the angle could be anything).
       But for the sake of continuity, usually:
 
         arg(0)  =  atan2(0 , 0)  =  0
 
-    I don't know exactly how atan2 is implemented in cmath and such
-    (my uneducated guess is: a series of if/else statements);
+    I don't know exactly how atan2 is implemented in cmath and such,
     but, after tweaking Desmos a bit,
     I came up with this formula,
     which works for all quadrants and critical values:
@@ -194,9 +197,13 @@
           +  M_PI * std::max( 0.0 , boost::math::sign(b) );
       }
 
-    This outputs NaN when a and b are both zero.    //  "Theoretically the argument is undefined
-    Which it should...                              //  (the magnitude has no length,
-    ... ok:                                         //  the angle could be anything)."
+    This outputs NaN when a and b are both zero. Which it should...
+    /*
+      "Theoretically the argument is undefined.
+      (The magnitude has no length, the angle could be anything)."
+      (Remember?)
+    */
+    ... alright:
 
       double wc.atan2 (double a, double b)
       {
@@ -216,12 +223,31 @@
     —— it puts far too much confidence in IEEE 754 floating-point division by zero.
     Don't go pushing fragile code out there in the wasteland
     just because some guy with OCDs doesn't like conditional branching.
-    But at least now you get to see atan2
-    as neither a 6-line shopping-list
+    But at least now you get to see atan2 as,
+    neither a 6-line shopping-list,
     nor a black-box incantation.
+
+    EDIT:
+      Really really don't implement that:
+      it also puts confidence in std::fmod's implementation...
+      which no one should!
+      The formula is valid in Desmos and on paper ——
+      —— it's broken in C++.
+
+      More details: my beloved Working-class modulus fix,
+      sporadically summoned across chapters (including the present one (including right now)),
+      and formally introduced in Chapter IV (part B), section #08.
   */
 
-  We also know that:
+  [Complex unit-circle]  https://www.desmos.com/calculator/rreurv7xca
+
+  We also know (do we?)
+  /*
+    [ Some = Old / Hippie ]
+    [ Caught = Another / Hippie ]
+    [ Trippin' = On / Acid ]
+  */
+  that:
 
     cos(θ)  =  adjacent / hypotenuse
 
@@ -238,12 +264,14 @@
     opposite  =  hypotenuse · sin(θ)
 
   Remember that:
-    #  adjacent is  Re(z)
-    #  opposite is  Im(z)
-    #  hypotenuse is |z|
-    #  θ is  arg(z)
-                            ____
-  Also that  z  =  Re(z) + √ —1 ·Im(z) .
+    #  adjacent is  Re(z) ;
+    #  opposite is  Im(z) ;
+    #  hypotenuse is  |z| ;
+    #  θ is  arg(z) .
+
+  Also that:
+                   ___
+    z  =  Re(z) + √ —1·Im(z)
 
   Then:
 
@@ -251,16 +279,24 @@
     Im(z)  =  |z|·sin( arg(z) )
 
   Then:
+              ╭                  ___               ╮
+    z  =  |z|·│ cos( arg(z) ) + √ —1·sin( arg(z) ) │
+              ╰                                    ╯
 
-    z  =  |z| { cos( arg(z) ) + √(—1) sin( arg(z) ) }
+  This expression is called the *polar form* of the complex number z.
+  /*
+    The other form:
+                     ___
+      z  =  Re(z) + √ —1·Im(z)
 
-    This expression is called the polar form of the complex number z.
+    is called its *Cartesian form*.
+  */
 
   /*
     Complex numbers can be regarded as vectors.
     Vectors also have a polar form.
     The notation:  v  =  ( r , ∠θ )
-    means:  v is a vector of magnitude r and angle θ.
+    means:  "v is a vector of magnitude r and angle θ".
     If v is represented with the complex number z,
     then:  |z| = r  and  arg(z) = θ .
   */
@@ -273,21 +309,26 @@
 ===================================================================================================
 #02  Euler's formula
 ===================================================================================================
-            ____
-  Let  j = √ —1   and  x  be a real number,
+            ___
+  Let  j = √ —1  and  x  be a real number,
   then Euler's formula states that:
 
     exp(jx)  =  cos(x) + j·sin(x)
 
   /*
     ↑↑↑ Don't overlook that one. ↑↑↑
-    (We'll demonstrate it at some point.)
+
+    We'll demonstrate it at some point:
+      #  Chapter V "Poles and zeroes", APPENDIX "Infinitic?"
+      #  Chapter VII "Stephen Butterworth", APPENDIX "Post-apocalupsis trigonometry"
+
+    (Also: x doesn't have to be real: the identity holds for all (finite) complex numbers.)
   */
   //  https://en.wikipedia.org/wiki/Exponential_function
   //  https://en.wikipedia.org/wiki/Euler's_formula
   //  https://en.wikipedia.org/wiki/Leonhard_Euler
 
-  By making use of the 2 following trigonometric identities:
+  By making use of the two following trigonometric identities:
 
     cos(—x)  =  cos(x)    and    sin(—x)  =  —sin(x)
 
@@ -297,15 +338,16 @@
 
     exp(j · —x)  =  cos(—x) + j·sin(—x)  =  cos(x) — j·sin(x)
 
-  Then [1]:
+  Then:
 
     exp(jx) — exp(—jx)  =  cos(x) + j·sin(x) — { cos(x) — j·sin(x) }
-                        =  2j·sin(x)
 
-  And [2]:
+                        =  2j·sin(x)    [1]
+  and:
 
     exp(jx) + exp(—jx)  =  cos(x) + j·sin(x) + { cos(x) — j·sin(x) }
-                        =  2·cos(x)
+
+                        =  2·cos(x)    [2]
 
   Solving [1] for  sin(x)  gives:
 
@@ -321,7 +363,7 @@
 
   Considering the identity:
 
-    cos(θ)  =  sin(θ + π/2)
+    cos(θ)  =  sin(θ + π/2)    //  θ ("theta"), not 0 ("zero")
 
   equation [3] shows that any real sinusoid
   can be expressed as half the sum
@@ -338,15 +380,11 @@
   (Actually,
   derivatives and antiderivatives
   are not where real trigonometric functions are the trickiest,
-  but:  cos(ax + b) , etc.)
+  but:  cos(ax + b) , &c.)
 
-  Let:
+  Let:    z₁  =  exp(jx)/2
 
-    z₁  =  exp(jx)/2
-
-  and:
-
-    z₂  =  exp(—jx)/2
+  and:    z₂  =  exp(—jx)/2
 
   then:
 
@@ -358,13 +396,15 @@
     Re(z₁)  =  cos(x)/2    ;    Im(z₁)  =  +sin(x)/2
     Re(z₂)  =  cos(x)/2    ;    Im(z₂)  =  —sin(x)/2
 
-    =>  Re(z₁)  =  Re(z₂)    ;    Im(z₁)  =  —Im(z₂)
+        ╭  Re(z₁)  =  Re(z₂)
+    =>  ┤
+        ╰  Im(z₁)  =  —Im(z₂)
 
   z₁ and z₂ form a complex conjugate pair.
   //  https://en.wikipedia.org/wiki/Complex_conjugate
   (Which means: they have equal real parts and opposite imaginary parts.)
   So any real sinusoid (equation [3])
-  can be expressed as the sum of two complex conjugates [a].
+  can be expressed as the sum of two complex conjugates. [a]
   /*
     Complex conjugates are usually denoted
     by a horizontal bar over the number's symbol:
@@ -408,24 +448,33 @@
   I haven't found any documentation on this form
   (perhaps from not digging deep enough...)
   so let's call it the exponential form of the complex number z.
+  /*
+    EDIT:
+    I've dug, eventually —— and it turns out that this guess was a lucky one.
+    I almost never say this, but: you can safely quote me here.
+  */
 
   This means that any complex number in the form:
 
-    ζ  =  α exp(j θ)
+    ζ  =  α exp(j θ)    //  θ ("theta"), not 0 ("zero")
 
-  has an absolute value:  |ζ| = α  and an argument:  arg(ζ) = θ
+  has an absolute value:  |ζ| = α  and an argument:  arg(ζ) = θ .
+  /*
+    //  EDIT (woops):
+    α must be real and positive...
+  */
 
   Then:  Re(ζ) = α·cos(θ)  and:  Im(ζ) = α·sin(θ)
 
-  Now in the special case:  θ = ωt
+  Now in the special case:  θ = ωt ,
   where t is the time (in seconds)
   and ω is an angular frequency (in radians per second),
   the exponential form:
 
     ζ  =  α·exp(jωt)    [4]
 
-  is what is called a COMPLEX SINUSOID —— sometimes a phasor.
-  It is also called an analytic signal
+  is what is called a COMPLEX SINUSOID.
+  It's also called an analytic signal
   as it has optimal qualities in order to study a system's response to pure sinusoids.
   Indeed comparing equations [3] and [4] reveals that
   if we express a real sinusoid in terms of complex exponentials,
@@ -440,11 +489,11 @@
       A complex sinusoid is an analytic signal only if ω is positive.
       That's the complete definition:
         complex-valued function
-        AND no negative-frequency components.
+        AND no negative-frequency component.
       Starting with a real cosine,
       it can be thought of in two ways:
         #  add a π/2 shifted copy of the signal to itself on the imaginary axis;
-        #  double the positive-frequency component, remove the negative frequency one.
+        #  double the positive-frequency component, remove the negative-frequency one.
       Both operations result in the substitution:
 
         cos(ωt)    <——    cos(ωt) + j·sin(ωt)  =  exp(jωt)
@@ -458,12 +507,11 @@
         exp( j( x + nπ ) )  =  exp(jx)exp(jπ)ⁿ
                             =  (—1)ⁿ·exp(jx)
                             =  (—1)ⁿ·{ cos(x) + j·sin(x) }
-                            =  (—1)ⁿ·cos(x) + j·(—1)ⁿ sin(x)
+                            =  (—1)ⁿ·cos(x) + j·(—1)ⁿ·sin(x)
 
             ╭  cos(x + nπ)  =  (—1)ⁿ·cos(x)
         =>  ┤
             ╰  sin(x + nπ)  =  (—1)ⁿ·sin(x)
-
   */
 
   Before we move on:
@@ -475,7 +523,7 @@
 
     ζ  =  |α|exp( j·arg(α) )exp(jωt)
 
-       =  |α|·exp( j{ ωt + arg(α) } )    [4-bis]
+       =  |α|exp( j{ ωt + arg(α) } )    [4-bis]
 
 
 
@@ -485,166 +533,114 @@
 
   [Amplitude, frequency & phase]  https://www.desmos.com/calculator/hwpazzploq
 
-  If t is the time (in seconds),
-  ƒ(t)  =  cos(t)  is a sinusoid of:
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│┌───────────────────────────────────────────────────────────────────────────────────────────────┐│
+││                                                                                               ││
+││                                 _U_N_D_E_R_ _R_E_V_I_S_I_O_N_                                 ││
+││                                                                                               ││
+│└───────────────────────────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
 
-    Amplitude:    α  =  1
-       Period:    T  =  2π  seconds
-    Frequency:    f  =  1/2π  Hertz (Hz)
-        Phase:    φ  =  0  radian (rad)
-
-  That is,
-  ƒ(t)  oscillates from —1 to +1
-  through a repetitive pattern of length = 2π
-  with an offset = 0.
-
-  Notice that:
-
-    ƒ(t)  =  α·cos(2π f t  +  φ)
-
-  Or, after defining the angular frequency  ω = 2πf  (rad/s) :        //  https://en.wikipedia.org/wiki/Angular_frequency
-
-    ƒ(t)  =  α·cos( ωt + φ )    [5]
-
-  That is,
-  ƒ(t)  oscillates from —α to +α
-  through a repetitive pattern of length = 1/ω
-  with an offset = φ .
-
-  Note that for φ to be expressed in radians
-  (that is as a portion of the modulus 2π),
-  the offset t₀ (seconds) must be defined.
-  t₀ is the time  ƒ(t)  takes to reach the beginning of an oscillation cycle
-  ( ƒ(t)  =  α·cos(0)  =  α )
-  for the first time.
-  (This implies  |t₀| < T .)
-
-  Then:
-
-    ƒ(t)  =  α·cos( ω(t — t₀) )
-
-  And:
-
-    φ  =  ω · —t₀
-
-  /*
-    Remember that  cos(θ)  =  sin(θ + π/2) .
-    Which means that the relationship between sine and cosine
-    is simply a constant horizontal offset.
-    I chose  ƒ(t)  =  cos(t)  as the base sinusoid,
-    but  ƒ(t)  =  sin(t)  would be just as valid.
-    In such a case  ƒ(t)  =  cos(t + φ)  would have a phase  φ  =  π/2  rad.
-
-    This is a pure matter of convention.
-    Since converting one convention into the other is as trivial as an addition,
-    which one we choose has few consequences.
-    So if one convention simplifies the maths,
-    why choose the other? Right?
-
-    We're just about to call back Euler's formula.
-    Choosing cosine avoids having j in the denominator.
-    I hope now it doesn't feel arbitrary anymore.
-
-    Also: because  sin(0)  =  0 ,
-    sine is inherently unable to express constants (with null frequencies);
-    cosine, on the other hand,
-    outputs 1 at 0 —— which is quite convenient.
-    /*
-      Theoretically,
-      sine would only need a quarter-circle of phase to match cosine,
-      but this kind of collides with the expression of φ:
-
-                                           π
-        —t₀·0  =  π/2    <=>    t₀  =  — —————
-                                          0·2
-      ... not super legal.
-      Yet this undefined result is a useful information:
-      the phase of a constant is an irrelevant concept.
-    */
-  */
-
-  Using equation [3] to express  ƒ(t)
-  in terms of complex exponentials instead of raw trigonometry:
-
-              α                         α
-    ƒ(t)  =  ——— exp( j (ωt + φ) )  +  ——— exp( —j (ωt + φ) )
-              2                         2
-
-              α·exp(jφ)               α·exp(j · —φ)
-    ƒ(t)  =  ——————————— exp(jω)  +  ———————————————— exp(j · —ωt)    [6]
-                  2                         2
-
-  Comparing this expression of  ƒ (t) to equation [4]
-  shows that a real sinusoid is the sum of two complex sinusoids,
-  one of which has a negative frequency.
-
-  Let's define:
-                                 α·exp(jφ)
-    s  =  jω    and    X(s)  =  ———————————
-                                     2
-
-  X(s)  is a complex number in exponential form
-  with absolute value (magnitude)  |X(s)|  =  α/2
-  and argument  arg( X(s) )  =  φ .
-
-  Then any complex sinusoid in the form:
-
-    ƒ(t)  =  X(s)exp(st)    //  where s is a *pure imaginary* number ( Re(s) = 0 )
-
-  can be considered the positive-frequency-component of a real sinusoid with [b]:
-
-    Amplitude:    α  =  2 |X(s)|
-        Phase:    φ  =  arg( X(s) )
-    Frequency:    ω  =  s/j  rad/s    or    f  =  s/2πj  Hz
-
-  /*
-    X(s)  is called the complex amplitude of  ƒ(t) .
-    It embeds the real amplitude and the phase.
-    X(s)  is just a symbol.
-    The complex sinusoid  A exp(z t)  has a complex amplitude = A
-    as long as  Re(z) = 0 .
-    (If A is purely real,
-    then the phase is zero,
-    and complex amplitude = real amplitude.)
-  */
-
-  And thus the two (positive and negative) complex sinusoids
-  that form a real sinusoid
-  have equal amplitude and opposite phase.
-  (Opposite phase because we measure it in radians,
-  in fact they have the same t₀.)
-
-  /*
-    Infinite feedback loop:
-      # A real sinusoid is a sum of complex sinusoids.
-      # A complex sinusoid is the sum of a real and an imaginary sinusoid.
-  */
-
-  There is a process called Hilbert transform
-  which applies a different phase shift (± π/2)
-  depending on whether the frequency is positive or negative.
-  This ends up in doubling the amplitude of positive frequencies
-  and cancelling negative frequencies.
-  Then real sinusoids have become complex sinusoids.
-  (Not that simple if you stop sticking to cos, sin and exp.)
-
-  //  https://en.wikipedia.org/wiki/Hilbert_transform
-
-  A very convenient tool indeed.
-  But I'd rather find a way to study signals without transforming them
-  (even though it's easily reversible).
-  So I'll take a different route.
-  /*
-    EDIT:
-      The Hilbert transform turns real signals into analytic signals.
-      Considering the chapter's title, it had to be mentioned.
-      But the central question of this chapter is not
-      "how to build analytic signals" ——
-      —— rather: "are they valid, and how are they useful".
-      So if you're really interested in it,
-      follow the Wikipedia link.
-      We won't be addressing it any further here.
-  */
+  ╭──────────────────────────────────────────────────────────────────────────────────╮
+  │  TERMINOLOGY MANDATORY GROUND ZERO                                               │
+  │  Chiasmic interlaced multi-amphibology => neural slipknot.                       │
+  │                                                                                  │
+  │  Let  x₀(t) = α·cos(ωt + φ) .                                                    │
+  │                                                                                  │
+  │  x₀(t) is a *REAL SINUSOID*.                                                     │
+  │    ——> a periodic oscillating function of time with no imaginary part.           │
+  │                                                                                  │
+  │  α is its *PEAK AMPLITUDE*.                                                      │
+  │    ——> the maximal (peak) value of x₀(t), and the opposite of its minimal value  │
+  │        if it's positive;                                                         │
+  │        the minimal (peak) value of x₀(t), and the opposite of its maximal value  │
+  │        if it's negative.                                                         │
+  │        In order to optimise compatibility with complex representation,           │
+  │        α should be chosen positive;                                              │
+  │        inverting its sign (polarity) is equivalent to a π phase shift.           │
+  │                                                                                  │
+  │  ω is its *ANGULAR FREQUENCY*.                                                   │
+  │    ——> the number of full cycles per second (f, Hz) normalised by a factor 2π    │
+  │        in order to reduce the cognitive load of trigonometric functions.         │
+  │        1 Hz = 2π rad/s.                                                          │
+  │                                                                                  │
+  │  φ is its *PHASE*.                                                               │
+  │    ——> graphically (time domain): a horizontal offset;                           │
+  │        physically: an initial (normalised) time delay;                           │
+  │        geometrically: an angle in radians.                                       │
+  │                                                                                  │
+  │                 exp( j(ωt + φ) ) + exp( —j(ωt + φ) )                             │
+  │    x₀(t)  =  α —————————————————————————————————————                             │
+  │                                  2                                               │
+  │                                                                                  │
+  │               α                     α                                            │
+  │           =  ——— exp(jφ)exp(jωt) + ——— exp(—jφ)exp(—jωt)                         │
+  │               2                     2                                            │
+  │                                                                                  │
+  │               α                                                                  │
+  │    x⁺(t)  =  ——— exp(jφ)exp(jωt)                                                 │
+  │               2                                                                  │
+  │                                                                                  │
+  │               α                                                                  │
+  │    x⁻(t)  =  ——— exp(—jφ)exp(—jωt)                                               │
+  │               2                                                                  │
+  │                                                                                  │
+  │  x⁺(t) and x⁻(t) are *COMPLEX SINUSOIDS*.                                        │
+  │    ——> complex-valued periodic rotating functions of time                        │
+  │        expressed in exponential form;                                            │
+  │        they can be one of the conjugate parts of a real signal (here:  x₀(t) ).  │
+  │        x⁺(t) is an *analytic signal*,                                            │
+  │        because its frequency (ω) is positive.                                    │
+  │                                                                                  │
+  │              α                                                                   │
+  │    X(ω)  =  ——— exp(jφ)                                                          │
+  │              2                                                                   │
+  │                                                                                  │
+  │               α                                                                  │
+  │    X(—ω)  =  ——— exp(—jφ)                                                        │
+  │               2                                                                  │
+  │                                                                                  │
+  │  X(ω) and X(—ω) are the *COMPLEX AMPLITUDES* of (respectively) x⁺(t) and x⁻(t).  │
+  │  They're called *PHASORS*.                                                       │
+  │    ——> time-invariant points of the complex plane,                               │
+  │        embedding the peak amplitude and phase of a real signal,                  │
+  │        or the magnitude and phase of a complex signal.                           │
+  │                                                                                  │
+  │  |X(ω)| = α/2  and  |X(—ω)| = α/2  are the *ABSOLUTE VALUE* or *MAGNITUDE*       │
+  │  of X(ω) and X(—ω), but also of x⁺(t) and x⁻(t).                                 │
+  │  When a complex sinusoid is extracted from a real signal,                        │
+  │  the magnitude is half the peak amplitude.                                       │
+  │                                                                                  │
+  │  arg( X(ω) ) = φ  and  arg( X(—ω) ) = —φ  are the *PHASES* of, respectively,     │
+  │  x⁺(t) and x⁻(t).                                                                │
+  │  When a complex sinusoid is extracted from a real signal,                        │
+  │  the phase is identical in case of positive frequency,                           │
+  │  and opposite in case of negative frequency.                                     │
+  │                                                                                  │
+  │  exp(jωt) = x⁺(t)/X(ω)  and  exp(—jωt) = x⁻(t)/X(—ω)  are *ROTATORS*.            │
+  │    ——> normalised complex sinusoids (null phase and unit magnitude),             │
+  │        rotating on the complex unit-circle (radius = 1),                         │
+  │        and only characterised by the speed and direction of rotation:            │
+  │        positive frequency means counter-clockwise,                               │
+  │        negative frequency means clockwise;                                       │
+  │        the speed grows with the absolute value of the angular frequency.         │
+  │                                                                                  │
+  │  The complex sinusoid:                                                           │
+  │                                                                                  │
+  │    x⁺(t)  =  X(ω)exp(jωt)                                                        │
+  │                                                                                  │
+  │  is the product of a phasor and a rotator.                                       │
+  │  Hence it being also called a *ROTATING PHASOR*.                                 │
+  │                                                                                  │
+  │  A rotating phasor rotates on a circle in the complex plane.                     │
+  │  The magnitude is the radius.                                                    │
+  │  The phase is the angle at  t = 0 .                                              │
+  │                                                                                  │
+  │  The magnitude (or absolute value) is also called "modulus".                     │
+  │  But this name has a homonym in periodic functions, which are fundamental here.  │
+  │  So, in this book, modulus will never be meant as a synonym of magnitude.        │
+  │                                                                                  │
+  ╰──────────────────────────────────────────────────────────────────────────────────╯
 
 
 
@@ -652,11 +648,34 @@
 #04  Fourier's integral
 ===================================================================================================
 
+  /*
+    EDIT: what to expect here
+      This is a total noob eager to gather the minimal filter design toolset.
+      We're not dissecting the femtoscopic whereabouts of the Fourier transform.
+      We're not testing its validity or profound meaning.
+      We're making just as much sense of it as practical application requires.
+      We're also painfully struggling against the very concept of integration,
+      which, at that time, was brand new to us (us being the total noob from above).
+
+      Editorial moto: the struggle of self-teaching has epistemological value,
+      keep a record of it.
+      But always prioritise exactness: equal signs are not lightly written.
+      Any wrong result has been edited or appended an erratum.
+
+      Be patient and indulgent if you read this section ——
+      —— or go insulting me on forums and see how much I care.
+
+      In retrospect, this section is less about Fourier
+      than it is about dismantling the seemingly paradoxical relationship
+      between imaginary numbers and reality.
+      Fourier starts getting the serious attention he deserves in section #07.
+  */
+
   Joseph Fourier, in Théorie analytique de la chaleur (1822),
   basically demonstrated that any signal
   can be decomposed into a sum of sinusoids
   of various amplitudes, frequencies and phases.
-  //  https://archive.org/details/thorieanalytiq00four/page/n7/mode/2up
+  //  https://www.antoineportes.com/workingClassFilterDesign/sources/Fourier_Joseph__Theorie_analytique_de_la_chaleur__1822.pdf
   //  https://fr.wikipedia.org/wiki/Joseph_Fourier
 
   These sinusoids are called partials and their sum is called spectrum.
@@ -665,9 +684,11 @@
       That's not what a spectrum is (forgive me, I thought so for years).
       Sinusoids are the time-domain representation of the signal.
       Spectrum is a frequency-domain concept:
-      it's the amplitude and phase per frequency of a signal.
+      it's the amplitude and phase per frequency band of a signal.
+      https://en.wiktionary.org/wiki/spectrum#English
       I'm not sure that what I've erroneously called a spectrum thus far
       has any other name than just "signal"...
+
       Except: representing it as a sum of sinusoids
       is in fact making use of its spectral data.
       Pardon the long interruption
@@ -675,36 +696,39 @@
       as separate hermetic entities ——
       —— theoretically, Bartók's Concerto for orchestra
       is one single waveform —— I guess my ears suck at maths then.
-      https://en.wiktionary.org/wiki/spectrum#English
 
       Frequency without time is a division by zero.
       If you sort your underwear by colour,
       the colours don't start having a separate autonomous existence.
       The equal signs in the [SPOILER] Laplace and Fourier transforms [/SPOILER]
       are not figures of speech.
+
+      (Ok, I'm done complaining now.)
   */
   If all partials have their frequencies related by an integer factor,
   they are called harmonics.
-  Then the one with the lowest frequency
+  Then the one with the (non-zero) lowest frequency
   is called fundamental
   and all the other ones are called overtones.
   In such a case, the composite signal is periodic
-  and its frequency is the fundamental's frequency
+  and its frequency is the fundamental's frequency,
   thus called fundamental frequency.
 
   In case of a periodic signal,
   the sum is discrete:
 
-     ω₂  =  2·ω         //
-     ω₃  =  3·ω         //  where ω
-    ...                 //  is the fundamental frequency
-    ω_n  =  n·ω         //
+     ω₂  =  2·ω    //  where ω is the fundamental frequency,
+     ω₃  =  3·ω    //  and the subscript indexes enumerate harmonics (not overtones);
+    ...            //  i.e. 1 for fundamental, 0 for contingent non-oscillating term;
+    ω_n  =  n·ω    //  then 2 for overtone 1, &c.
 
   and can therefore be effectively expressed as a literal sum:
 
              ∞
     ƒ(t)  =  ∑ α[n]cos( nωt + φ[n] )    [7]
             n=0
+
+  //  https://en.wikipedia.org/wiki/Summation#Capital-sigma_notation
 
   [Partials-split VCO]  https://www.desmos.com/calculator/seevdzs1xi
 
@@ -747,7 +771,7 @@
     //  https://en.wikipedia.org/wiki/DC_bias
     DC because it doesn't alternate.
     Offset because if you plot  ƒ(t)
-    it will shift the curve of the whole signal up or down by its value.
+    it will shift the curve of the whole signal up or down by its absolute value.
     In this regard it could be extracted from the sum:
 
                       ∞                          //
@@ -771,11 +795,11 @@
           then:           φ[n]  =  0
      and since:           ω[n]  =  0    when    n = 0
           then:           φ[0]  =  0
-     therefore:    cos( φ[0] )  =  1
+     therefore:    cos( φ[0] )  =  cos(0)  =  1
 
     Then:
 
-      ƒ[0](t)  =  α[0]       //  (The actual DC offset.)
+      ƒ[0](t)  =  α[0]    //  (The actual DC offset.)
 
     In practice, a pure DC signal,
     when played on a monitoring system,
@@ -788,17 +812,15 @@
   */
 
   Now let's assume  ƒ(t)  is not a periodic signal
-  (e.g. white noise, a rocket launch or Beethoven's ninth symphony).
-  //  https://www.youtube.com/watch?v=OmdWo0IwMq0&list=PLIiEeQQoPDHLa9KmXnM7m7WANgCin5VOJ&index=4
+  (e.g. white noise, a rocket launch or Beethoven's 9th symphony).
 
-  Any frequency at any phase and with any amplitude
+  Partials of any frequency, any phase and any amplitude
   can be present in the spectrum.
 
   [Discrete (actual) noise]  https://www.desmos.com/calculator/i4irwiua4p
 
   In other words:
-  ω has become a variable which can take any real positive value
-  (n has become meaningless).
+  ω has become a variable which can take any real positive value.
   In other words: the spectrum is no longer discrete, it's continuous.
   Which means that even if defined on a finite interval
   it will have infinite partials.
@@ -807,12 +829,13 @@
   /*
     EDIT from the future:
       Not succumbing to revisionism is a genuine struggle here:
-      this chapter is the record of my very first steps in maths;
+      this chapter is the record of my very first steps in serious maths;
       the integral I'm about to write is literally the first one I've ever written;
       since then, I've dived like Hell into Calculus theory and history and physical meaning...
       (restricted interests, am I right?)
       Emancipation starts in this chapter's section #07,
-      where, in retrospect, I place the moment I started to create my custom Calculus environment,
+      where, in retrospect,
+      I place the moment when I started building my own custom Calculus environment,
       trying to make sense of the boundaries in the (not inverse) Fourier transform.
       Chapters II and III pre-date this turn.
       Be ready for oscillations (and edits from the future... bilateral temporality).
@@ -824,13 +847,16 @@
   One last thing:
   the angular frequency  ω = 2πf
   is essentially a mathematical tool
-  used to embed the natural period of sine and cosine functions
-  and the frequency in a single factor,
+  used to embed the natural period of trigonometric functions
+  together with the Hertzian frequency in a single factor,
   a way to shorten expressions.
-  In real life the time (t) is expressed in seconds
-  and frequencies (f) are expressed in Hertz (= seconds⁻¹).
-  The factor 2π can be regarded as inherent to trigonometric functions,
-  then the variable with respect to which we integrate is actually f.
+  2πf = 2π/T  is a ratio: a full circle compared to the period.
+  When time is an integer multiple of T ( t = nT ),
+  this ratio denotes an integer number of circles —— the end of a cycle
+  ( 2πft = 2πt/T = 2πnT/T = 2nπ ).
+  So Hertz (= seconds⁻¹) are indeed cycles per second,
+  and, therefore, the practically useful datum.
+  Then the variable with respect to which we integrate is actually f.
 
   Then:
               ∞
@@ -847,11 +873,12 @@
              ⌡                        2 π
               0
 
-  Or, even cleaner (more straightforward differential):        //  https://en.wikipedia.org/wiki/Differential_(mathematics)
+  Or, even cleaner (more straightforward differential):
+  //  https://en.wikipedia.org/wiki/Differential_(mathematics)
 
                     ∞
                1   ⌠
-    ƒ(t)  =  ————— | α[ω] cos( ωt + φ[ω] )dω    [8]
+    ƒ(t)  =  ————— | α[ω]cos( ωt + φ[ω] )dω    [8]
               2 π  ⌡
                     0
 
@@ -867,7 +894,7 @@
 
   I thought my formula was wrong
   so I've checked it against many sources and it's not:
-  this is what is referred to as the "inverse Fourier transform"
+  this is what is commonly called the "inverse Fourier transform"
   (actually not in this exact form
   but I'm not a spoiler so I won't further elaborate).
   Then I had to understand why I wasn't wrong.
@@ -875,13 +902,13 @@
 
   First, why I thought I was wrong:
   comparing the DC terms in equations [7] and [8] it seemed like:
-  [ACHTUNG: What I'm about to write is NOT true.]
+  [ACHTUNG] What I'm about to write is NOT true. [/ACHTUNG]
 
               dω
     α[0]  =  ———— α[0]
               2π
 
-  which leads to whether:
+  which leads to either:
 
     dω = 2π
 
@@ -895,15 +922,11 @@
   one arose from inattention (easy to debug, not a big deal),
   the other from the worst disease in the Cosmos:
   thinking you know something when really you don't (catchy, I know).
-
-  /*
-    https://el.wikisource.org/wiki/Απολογία_Σωκράτους_(Πλάτων)
-    https://en.wikisource.org/wiki/Apology_(Jowett)
-  */
+  //  https://el.wikisource.org/wiki/Απολογία_Σωκράτους_(Πλάτων)
 
   Ok so first mistake:
   α[0]  in equation [7] is an amplitude.
-  Its unit is implicit because there are several possibilities;
+  Its unit is undefined because there are several possibilities;
   but let's say it's Volts (V).
   Then let's run a dimensional analysis.
   //  https://en.wikipedia.org/wiki/Dimensional_analysis
@@ -911,35 +934,68 @@
   The unit of ω is rad/s.
   Dividing rad/s by 2π gives Hertz (Hz).
   Then  dω/2π  is in Hz
-  and  (α[0]dω)/2π  is in Volts per second.
+  and  α[0]dω/2π  is in Volts per second.
   (The inattention was omitting dω.)
   I chose Volts as an example
   but the same conclusion will apply to any amplitude unit per second:
-  one is instantaneous,
+  one is punctual (like instantaneous, except in the frequency domain),
   the other applies to a frequency band (with band-width = dω).
   You cannot write an equality with terms of different dimensions
-  (e.g.  1 hour = 7.5 € ... time is not money, by definition).
+  (e.g.  1 hour ≠ 7.5 € ... time is not money, by definition).
 
-  In a way,  α[0]  ≠  α[0]  was the correct solution:
+  In a way,  α[0] ≠ α[0]  was the correct solution:
   logic only appears to be broken because I used one same symbol
   for two incommensurable values.
+  /*
+    //  EDIT: self-criticism, double-shot
+    [super_SPOILER]
+                    b
+                   ⌠
+    In the sum:    | ƒ(x)dx
+                   ⌡
+                    a
+
+    the first term is  ƒ(a + dx)dx , not  ƒ(a)dx ;
+    otherwise the last one would be  ƒ(b — dx)dx .
+    In the unilateral integral from above, that's:
+
+      α[0 + dω]·cos( (0 + dω)t + φ[0 + dω] )dω/2π
+
+    So the DC term is simply missing.
+    Bilaterality will restore it.
+
+    Section #07 starts fixing this lack of precision.
+    (Again: don't worry, end result valid.)
+
+    [/super_SPOILER]
+
+    Solve this:
+    how do you plot a discrete sum on a graph?
+    as impulses one unit apart from each other?
+    or as a staircase?
+
+    Welcome to DSP.
+  */
   Easy fix, but first...
 
   Second mistake:
   I stuck to brackets instead of moving to parenthesis.
   So what? It's just a convention.
   Said convention is: brackets for indexes, parenthesis for functions.
+  /*
+    EDIT: more like parenthesis for continuous and brackets for discrete...
+  */
   That is I assumed  α[ω]  (and  φ[ω]  by the way)
   had to be an index and not a function.
   //  https://en.wikipedia.org/wiki/Function_(mathematics)
   Because I assumed a function, by definition,
   had input and output mandatorily related by some mathematical formula
-  (which can not be the case if I want my integral to apply to random signals).
+  (which cannot be the case if I want my integral to apply to random signals).
   Turns out I didn't know what a function is
-  (even though I'm aware of the possible use of tabulation as a wave-shaper...).
+  (even though I'm aware of the possible use of tabulation as a waveshaper...).
   A mathematical relationship is in fact facultative:
   a function assigns a unique output to any input
-  from its range to its domain, period.
+  from its domain to its codomain, period.
 
   So let's (temporarily) forget about the DC term
   and fix these two mistakes:
@@ -960,14 +1016,14 @@
               2 π  ⌡ ╰   2                             2                          ╯
                     0
 
-  The formula inside the integration is the sum of two complex conjugates.
+  The formula inside the integral is the sum of two complex conjugates.
   No surprise here,
   it's been demonstrated (statement [a])
-  that a real sinusoid can always be expressed this way.
+  that real sinusoids can always be expressed this way.
   And this all started with a discrete sum of real sinusoids.
   But before modifying anything,
   I should point out that, in signal processing,
-  sinusoids that are not purely real happen and this is a special case.
+  sinusoids that are not purely real happen, and this here is a special case.
   I chose it because a real sinusoid is a straightforward concept
   whose existence no one will doubt.
   So if the concept of analytic signal applies to something commonly accepted as part of real life,
@@ -982,14 +1038,13 @@
               2 π  ⌡ ╰         2                                2                    ╯
                     0
 
-  (I could have gone straight to this form by recalling equation [6]
+  (I could have gone straight to this form by recalling equation [6] earlier,
   but the previous one makes the complex conjugates more obvious.)
   /*
-    Notice that,
-    according to statement [b],
-    the magnitude and phase of each infinitesimal partial
-    are encoded in  A(ω)exp( jφ(ω))
-    as (respectively) the absolute value and the argument.
+    Notice that, according to statement [b],
+    the peak amplitude and the phase of each infinitesimal frequency band
+    are encoded in  A(ω)exp( jφ(ω) )
+    as (respectively) twice the absolute value and the argument.
   */
 
   Again: an integral is a sum,
@@ -1003,14 +1058,14 @@
               2 π  │ ⌡         2                        ⌡          2                       │
                    ╰  0                                  0                                 ╯
 
-  Let's call "Ω+" the leftmost integral (the one involving +ω);
-  and "Ω—" the rightmost integral (the one involving —ω).
+  Let's call "Ω⁺" the leftmost integral (the one involving +ω);
+  and "Ω⁻" the rightmost integral (the one involving —ω).
 
-  Then let's focus on Ω—.
-  The continuous sum starts at  ω = 0  and ends at  ω = +∞ .
+  Then let's focus on Ω⁻.
+  The pseudo-continuous sum starts at  ω = 0  and "ends" at  ω = +∞ .
   Or, acknowledging the minus sign,
   it starts at  —ω = 0  and ends at  —ω = —∞ .
-  This means that the integral (continuous sum) could go in the opposite direction
+  This means that the integral could go in the opposite direction
   if we'd simply remove the minus sign:
 
      0
@@ -1022,10 +1077,10 @@
   A bit too easy, isn't it?
   Something is off indeed:
   I've allowed  A(ω)exp( —jφ(ω) )  in equation [10]
-  to silently become  A(—ω)exp( —jφ(—ω) ) in variable [11].
+  to silently become  A(—ω)exp( —jφ(—ω) )  in variable [11].
   Before addressing this issue let me introduce another issue.
   If we ignore the integral's direction,
-  variable [11] looks very much like Ω+ in equation [10].
+  variable [11] looks very much like Ω⁺ in equation [10].
   The only difference is the minus sign before  φ(ω) .
   There's no risk of writing something not true if no equality sign gets involved.
   Then:
@@ -1036,30 +1091,29 @@
     ⌡         2
     -∞
 
-  Now if I want  variable [12] = Ω—
+  Now if I want variable [12] = Ω⁻ ,
   what I really want is:
 
     A(—ω) = A(ω)    and    φ(—ω) = —φ(ω)    [13]
 
-  This doesn't break any rule
+  This doesn't break anything
   because  A(ω)  and  φ(ω)  didn't have any mathematical definition so far.
   Well now they do.
   The restriction in equation [13]
-  is the condition for the signal to be purely real
-  when substituting variable [12] for Ω— in equation [10].
+  is the condition for the signal to be purely real,
+  when substituting variable [12] for Ω⁻ in equation [10].
   Then I can safely write:
 
     if ( A(-ω) == A(ω)  &&  φ(-ω) == -φ(ω) )
     {
-                     ╭  +∞                                   0                               ╮
-                 1   │ ⌠  A(ω)exp( jφ(ω) )                  ⌠  A(ω)exp( jφ(ω) )              │
-      ƒ(t)  =  ————— │ | ————————————————— exp( jωt )dω  +  | ————————————————— exp( jωt )dω │  ;
-                2 π  │ ⌡         2                          ⌡         2                      │
-                     ╰  0                                    -∞                              ╯
+                     ╭  +∞                                 0                               ╮
+                 1   │ ⌠  A(ω)exp( jφ(ω) )                ⌠  A(ω)exp( jφ(ω) )              │
+      ƒ(t)  =  ————— │ | ————————————————— exp( jωt )dω + | ————————————————— exp( jωt )dω │  ;
+                2 π  │ ⌡         2                        ⌡         2                      │
+                     ╰  0                                  -∞                              ╯
+    }  //  endif
 
-    }   //  endif
-
-  Now of course I want to combine both integrals...
+  Now of course I want to combine these integrals...
   But let's not be too rash, shalln't we?
   The case  ω = 0  is common to both
   so I need to check if it's equal for both.
@@ -1070,7 +1124,7 @@
       Section #07 addresses the span of integrals more meticulously.
 
       Don't worry: end result valid.
-      (Just: seeing me struggling at things that I now use fluently,
+      (Just: seeing myself struggle at things that I now use fluently,
       is probably annoying me as much as these hindsight pop-ups are annoying you...)
   */
 
@@ -1079,7 +1133,7 @@
 
     exp( j·0·t )  =  exp( —j·0·t )  =  1      //  check.
 
-  What about   φ(0) == φ(—0) ?
+  What about  φ(0) == φ(—0) ?
   Remember statement [c]?
   (Of course! Good, you won't have to scroll.)
   If the frequency is zero, there are no oscillations.
@@ -1104,7 +1158,7 @@
     {
                       +∞
                  1   ⌠  A(ω)exp( jφ(ω) )
-      ƒ(t)  =  ————— | ————————————————— exp( jωt )dω ;
+      ƒ(t)  =  ————— | ————————————————— exp( jωt )dω  ;
                 2 π  ⌡         2
                       -∞
     }   //  endif
@@ -1112,21 +1166,20 @@
   Let's define:
 
              A(ω)exp( jφ(ω) )
-    X(ω)  = ——————————————————
+    X(ω) =  ——————————————————
                     2
   Then:
 
-    if ( A(-ω) == A(ω)  &&  φ(-ω) == -φ(ω) )      //
-    {                                             //
-                      +∞                          //  And that's one of the academic expressions of:
-                 1   ⌠                            //
-      ƒ(t)  =  ————— | X(ω) exp(j ω t)dω ;        //    the inverse Fourier transform.
-                2 π  ⌡                            //
-                      -∞                          //    //  https://en.wikipedia.org/wiki/Fourier_transform#Definition
-                                                  //
-    }   //  endif                                 //
+    if ( A(-ω) == A(ω)  &&  φ(-ω) == -φ(ω) )    //
+    {                                           //
+                      +∞                        //  And that's one of the academic expressions of:
+                 1   ⌠                          //
+      ƒ(t)  =  ————— | X(ω)exp(jωt)dω  ;        //    the inverse Fourier transform.
+                2 π  ⌡                          //    //  https://en.wikipedia.org/wiki/Fourier_transform#Definition
+                      -∞                        //
+    }  //  endif                                //
 
-  The amplitude of each infinitesimal (real) partial being:
+  The peak amplitude of each (real) infinitesimal frequency band being:
 
     2·|X(ω)|
 
@@ -1134,7 +1187,7 @@
 
     arg( X(ω) )
 
-  Considering complex partials (and recalling digression [4-bis])
+  Considering complex sinusoids (and recalling digression [4-bis])
   the magnitude is simply  |X(ω)| ;
   the phase remains  arg( X(ω) )  [d].
 
@@ -1155,6 +1208,124 @@
     bool isReal     = ( A(-ω) == A(ω)  &&  φ(-ω) == -φ(ω) );
     bool isComplex  = !isReal;
 
+  /*
+    Just in case, what if not?
+    What if  X(—ω) ≠ X(ω)* ?
+    (I'm only having fun, don't mind the spoilers.)
+    Magnitude first:  A(—ω) ≠ A(ω) :
+      #  A(ω)/2 = a⁺
+      #  A(—ω)/2  =  a⁻  =  ka⁺
+    then:
+
+      a⁺exp( j(ωt + φ) ) + a⁻exp( —j(ωt + φ) )
+           ╭                                        ╮
+      =  a⁺│ exp( j(ωt + φ) ) + k·exp( —j(ωt + φ) ) │
+           ╰                                        ╯
+
+    Let:  k = exp(x) ,
+    then:
+           ╭                                          ╮
+      =  a⁺│ exp( j(ωt + φ) ) + exp( —j(ωt + φ) + x ) │
+           ╰                                          ╯
+
+             a⁺    ╭                                                    ╮
+      =  ————————— │ exp( j(ωt + φ — x/2j) ) + exp( —j(ωt + φ — x/2j) ) │
+         exp(—x/2) ╰                                                    ╯
+
+            2a⁺       ╭               ╮
+      =  ————————— cos│ ωt + φ — x/2j │
+         exp(—x/2)    ╰               ╯
+
+    Angle sum identity:
+
+      cos(ωt + φ — x/2j)  =  cos(ωt + φ)cos(—x/2j) — sin(ωt + φ)sin(—x/2j)
+                          =  cos(ωt + φ)cos(jx/2) — sin(ωt + φ)sin(jx/2)
+
+                     exp(—x/2) + exp(x/2)
+      cos(jx/2)  =  ——————————————————————
+                               2
+    Ok.
+                     exp(—x/2) — exp(x/2)         exp(x/2) — exp(—x/2)
+      sin(jx/2)  =  ——————————————————————  =  j ——————————————————————
+                              2j                           2
+
+      REAL    <=>    exp(x/2)  =  exp(—x/2)    <=>    x/2  =  —x/2
+
+              <=>    x/2 + x/2  =  0    <=>    2x/2  =  0    <=>    x  =  0
+
+              <=>    k  =  exp(0)  =  1    <=>    ka⁺  =  a⁺
+
+              <=>    a⁻  =  a⁺    <=>    A(—ω)/2  =  A(ω)/2
+
+              <=>    A(—ω)  =  A(ω)
+    Ok.
+
+    Phase:  φ(—ω) ≠ —φ(ω) :
+      #  A(ω)/2 = 1
+      #  φ(ω) = φ⁺
+      #  φ(—ω)  =  φ⁻  =  —φ⁺ + δ
+    then:
+
+      exp(jφ⁺)exp(jωt) + exp(jφ⁻)exp(—jωt)
+
+      =  exp( j(ωt + φ⁺) ) + exp(jδ)exp( —j(ωt + φ⁺) )
+
+          exp(—jδ/2)exp( j(ωt + φ⁺) ) + exp(jδ/2)exp( —j(ωt + φ⁺) )
+      =  ———————————————————————————————————————————————————————————
+                               exp(—jδ/2)
+
+          exp( j(ωt + φ⁺ — δ/2) ) + exp( —j(ωt + φ⁺ — δ/2) )
+      =  ————————————————————————————————————————————————————
+                             exp(—jδ/2)
+
+      =  2cos(ωt + φ⁺ — δ/2)exp(jδ/2)
+
+      REAL    <=>    sin(δ/2)  =  0    <=>    δ/2  =  0 ± nπ
+
+              <=>    δ  =  ±2nπ    <=>    φ⁻  =  —φ⁺ ± 2nπ
+
+              <=>    φ⁻  mod 2π  =  —φ⁺
+
+              <=>    φ(—ω)  =  —φ(ω)
+    Ok.
+
+    Both?
+      #  z  =  a + jb
+      #  ζ  =  α + jβ
+    then:
+
+      z + ζ  =  a + jb + α + jβ  =  (a + α) + j(b + β)
+
+      Im(z + ζ)  =  0    <=>    b + β  =  0    <=>    b  =  —β
+
+      z  =  a⁺exp( j(ωt + φ⁺) )
+         =  a⁺cos(ωt + φ⁺) + ja⁺sin(ωt + φ⁺)
+
+      ζ  =  a⁻exp( —j(ωt — φ⁻) )
+         =  a⁺cos(ωt + φ⁻) — ja⁺sin(ωt — φ⁻)
+
+      b  =  a⁺sin(ωt + φ⁺)
+
+      β  =  —a⁻sin(ωt — φ⁻)
+
+      b  =  —β    <=>    a⁺sin(ωt + φ⁺)  =  a⁻sin(ωt — φ⁻)
+
+           ╭  a⁺/a⁻  ≤  1    <=>    a⁺  ≤  a⁻
+      <=>  ┤
+           ╰  a⁻/a⁺  ≤  1    <=>    a⁻  ≤  a⁺
+
+      <=>    a⁺  ≤  a⁻  ≤  a⁺    <=>    a⁺  =  a⁻
+
+      <=>    sin(ωt + φ⁺)  =  sin(ωt — φ⁻)
+
+      <=>    ωt + φ⁺  =  ωt — φ⁻ + 2nπ
+
+      <=>    φ⁺  =  —φ⁻ + 2nπ
+
+      <=>    φ⁺  mod 2π  =  —φ⁻
+
+    Ok, ok, ok.
+  */
 
 
 ===================================================================================================
@@ -1164,7 +1335,7 @@
   This'll be quick.
   We've noticed that an analytical signal is a useful theoretical object
   for it simplifies maths.
-  We've proven that it can be used to represent real-life signals.
+  We've shown that it can be used to represent real-life signals.
 
 
 
@@ -1172,396 +1343,48 @@
 #06  Not so fast...
 ===================================================================================================
 
-  Integral transforms are rather fun.
-  How about another one?
-
-  First let's assume we don't care whether the sinusoids in our spectrum are purely real.
-  Then we can get rid of the "if" statement,
-  and:
-                      +∞
-                 1   ⌠
-      ƒ(t)  =  ————— | X(ω)exp( jωt )dω
-                2 π  ⌡
-                      -∞
-  Ok, neat.
-  Now: the angular frequency ω is always multiplied by j.
-  So varying the frequency (angular or not)
-  is equivalent to travelling along the imaginary axis.
-  We could decide to make it obvious
-  by embedding j in the variable with respect to which we integrate.
-
-  Then the span of integration becomes  [—j∞ , +j∞]
-  and the differential becomes  djω/j .
-  The rules of factorisation allow to extract  1/j  from the integral,
-  the latter being then divided by 2πj instead of 2π.
-
-  Fourier now has a more straightforward meaning,
-  but it's a bit messy:
-  we still haven't defined the new variable (the one that embeds j).
-  This variable needs a name.
-  If I don't call it "s", I'm exposing you to permanent confusion
-  (assuming the transform we're building is new to you).
-  Social constructs can feel arbitrary: why the letter s? ——
-  —— "Spectrum"? "Sinusoid"? "Schwingung"? "Satan"? "So what"?
-
-  Anyway:  s = jω .
-
-  It's a complex number.
-  So by definition it's the sum of a real part and an imaginary part.
-
-    =>    Re(s) = 0    &&    Im(s) = jω
-
-  For the sake of nit-picking,
-  let's make it explicit and re-define:
-
-    s  =  σ + jω
-
-  /*
-    Then the inverse Fourier transform,
-    having  σ = 0 ,
-    becomes a special case of whatever we're building.
-  */
-
-  Ok so now that we have the variable s,
-  ω is just adding confusion.
-  So  X(ω)  should be replaced with a function of s.
-  Say  F(s) .
-  Then Fourier needs  X(ω) = F(s)  and  σ = 0 .
-
-  Now we need to adjust the span of integration and the differentiator
-  so that they account for σ.
-  But we don't know what σ means
-  apart from mathematical rigour ——
-  —— and that it's purely real since it's been defined as  Re(s) .
-  What we do know is that several members of Fourier's integral
-  are only here to compensate for ω being the visible variable
-  while really we integrate with respect to f (the frequency in Hz).
-  We like this property.
-  We should maintain it.
-  So the dummy number σ shouldn't be allowed to get in our way.
-  How?
-
-  Right now:  ds  =  dσ + d2πjf ,
-  the division by 2πj makes it:
-
-      σ + 2πjf         σ
-    d——————————  =  d————— + df
-         2πj          2πj
-
-  We don't like  dσ/2πj , do we?
-  If  σ = 0  then problem solved.
-  But it would be nice to allow it to be non-zero (just in case).
-  We can't touch  2πj , it's a constant.
-  And what does dσ even mean in the first place?
-  ——> The variation of σ by an infinitesimal amount.
-  Ha! So no variation of σ means  dσ = 0 , right?
-  So we need it to be a constant. That's it.
-  And when setting it to zero (implicitly *always* zero)
-  we were in fact already defining a constant.
-  Plus we've named it σ, not  σ(ω)  ——
-  —— so, intuitively, we've always known what we were doing.
-  Great: it's always been a constant, no modification required.
-
-    ds  =  0 + djω    <=>    ds/2πj  =  df
-
-    =>    ok.
-
-  Now the expression of s has two constants: σ and j
-  and one variable: ω.
-  We can keep letting ω take values from —∞ to +∞.
-  It will result in s ranging from:  σ — j∞  to  σ + j∞ .
-
-    Span of integration? —> fixed;
-           Differential? —> fixed;
-            Left to fix? —> walou.
-
-                   σ + j∞
-               1   ⌠
-    ƒ(t)  =  ————— | F(s)exp( st )ds
-              2πj  ⌡
-                   σ - j∞
-
-  Look at what we've just invented! Enjoy.
-  Now quit enjoying because we didn't invent shit.
-  What we've been building is the Mellin's Inversion formula.
-  Or the Bromwich integral.
-  Or the bilateral inverse Laplace transform.
-  "Inverse" (Fourier / Laplace) doesn't make much sense from where we stand.
-  But we need to know what people are referring to
-  when they call these integral transforms by their conventional names.
-
-  //  https://en.wikipedia.org/wiki/Inverse_Laplace_transform
-
-  //  Observations:
-    #  Think graphical:
-         σ is real and constant,
-         so, in the complex plane,
-         it corresponds to a horizontal shift of the span of integration.
-
-    #  if ( X(ω) == F(s)  &&  σ == 0 )
-       {
-        inverse_bilateral_Laplace  =  inverse_Fourier;
-        }
-       else ...
-
-  Now that σ is here, what happens if it's not equal to zero?
-
-  /*
-    Digression: Stupid questions.
-      — Are there stupid questions?    //  (Are there stupid meta-questions? —— sorry couldn't resist.)
-      — Don't know, maybe, don't care.
-
-    Let me ask a stupid question:
-
-      Assuming a question is dumb as fuck,
-      what harm will it do to ask it anyway?
-
-    If you ask a stupid question, you risk looking stupid.
-    If you don't ask it, you risk BEING stupid. —— Your call.
-
-    Fake affirmations are epistemological pollution.
-    There's no affirmation in a question (pretty much by definition).
-
-    My partial biased subjective opinion: there are no stupid questions,
-    but there are insecure people who thrive on demeaning others.
-  */
-
-  What was I saying (I mean writing)?
-  Oh yeah. What happens if  σ ≠ 0 ?
-
-    exp(st)  =  exp(σt + jωt)  =  exp(σt)exp(jωt)
-
-  Notice that it's not only not called  σ(ω)  but also not  σ(t) .
-  So it remains constant for all values of t (constant across time).
-
-  Let's focus on one single value of  ƒ(t) ,
-  that is: we're *inside the integral*
-  so until further notice, t is constant.
-  Then σt is constant.
-  Then  exp(σt)  is constant.
-  Then according to the rules of factorisation,
-  exp(σt)  can be extracted from the integral.
-  We've re-split the variable s and made Laplace's representation impractical.
-  The span of integration can ignore σ
-  and the differentiator was already ignoring it.
-  Then we integrate with respect to jω
-  or if we want to retrieve a familiar expression: with respect to ω.
-  Then the division by j is no longer required:
-
-                         +∞
-                exp(σt) ⌠
-      ƒ(t)  =  ———————— | χ(ω)exp( jωt )dω
-                  2π    ⌡
-                         -∞
-
-  Let's define the signal:
-
-                +∞
-               ⌠                 dω
-      x(t)  =  | χ(ω)exp( jωt ) ————
-               ⌡                 2π
-                -∞
-
-  Then:
-
-    ƒ(t)  =  exp(σt)x(t)
-
-  exp(jωt)  =  cos(ωt) + j sin(ωt)
-  so its real part is bounded in the range [—1 , +1]
-  and its imaginary part is bounded in the range [—j , j] ——
-  —— or [—1 , +1] on the imaginary axis.
-  /*
-    EDIT:
-    Technically, j is not part of the imaginary part:
-    it's the factor that makes it imaginary.
-    So the range is [—1 , +1] on the real axis.
-    I choose intuition over rigour.
-    I'm trying to put visuals in your head, not passing a math exam —— just don't imitate me.
-  */
-  So if we ignore polarity and consider  exp(jωt)  a 2-dimension variable gain,
-  it's technically always an attenuator,
-  for boosting requires gain factors greater than 1.
-  So  exp(jωt)  only contributes to the rate of the oscillations,
-  not the amplitude of the oscillations.
-  (Ok, we knew that already but re-phrasing doesn't hurt.)
-
-  /*
-    By "amplitude" I mean "complex amplitude"
-    which embeds both the real amplitude (magnitude) and the phase.
-
-    EDIT:
-    I'm replacing "amplitude" and "real amplitude" with "magnitude"
-    whenever the original text doesn't suffer from the substitution.
-  */
-
-  So if we were to ignore the oscillations and focus on the amplitude,
-  we could define:
-
-              +∞
-             ⌠       dω
-    A(t)  =  | χ(ω) ————    the complex amplitude (spectrum) of the signal  x(t) .
-             ⌡       2π
-              -∞
-
-  Then, recalling statement [d],
-  the real amplitude of  A(t)  is simply  2·|A(t)| .
-  Its phase would be  arg( A(t) )
-  but since the phase (in radians) is dependent on the angular frequency,
-  the phase of a full non-harmonic signal doesn't make much sense
-  (pull a request if you disagree).
-  /*
-    EDIT from the future:
-    It does in the frequency domain,
-    that's half the purpose of the concept of spectrum...
-    What I meant:
-    we're focusing on σ, which is purely real,
-    and therefore relatively stranger to phase.
-  */
-
-  We can thus define:  α(t)  =  2·exp(σt)|A(t)|  the magnitude of  ƒ(t) .
-
-  /*
-    Proof:
-      //  See BONUS (at the end of this chapter) for a generalisation.
-      Let a, x and y be purely real numbers,
-
-       and:     z  =  x + jy
-                       ________
-      then:   |z|  =  √ x² + y²
-
-       and:    az  =  ax + jay
-                       _____________      ____________
-      then:  |az|  =  √(ax)² + (ay)²  =  √ a²x² + a²y²
-                       _____________      ___    ________
-                   =  √ a² (x² + y²)  =  √ a² · √ x² + y²
-                           ________
-                   =  a · √ x² + y²  =  a·|z|
-  */
-
-  Notice that  X(ω)  is not a function of t.
-  So, in Fourier's integral,
-  the magnitude of each partial is constant over time ——
-  —— more rigorously:
-  we integrate with respect to frequency at one frozen value of time.
-  So  A(t)  is a sum of constants
-  and therefore is itself constant over time.
-  Therefore same goes for  2·|A(t)| .
-  Let's make it obvious by defining:  k  =  2·|A(t)| .
-
-  Then:  α(t)  =  k exp(σt)
-
-  t is linearly growing.
-  /*
-    It's the affine function:  y = x
-      or:   y  =  a₁x + a₀
-    with:  a₁  =  1
-     and:  a₀  =  0
-  */
-  Since σ is constant, σt is also affine.
-  So it's also linear.
-  But whether it's growing, decaying or constant
-  depends on the value of σ.
-
-    case 1:  σ = 0
-      ——>  σt = 0
-      it's constant (more precisely: null)
-      then  exp(σt) = exp(0) = 1
-      and  α(t) = 2·|A(t)|
-      and  Laplace = Fourier
-      (grossly speaking... I mean writing)
-
-    case 2:  σ < 0
-      ——>  σt inherits the sign inversion and becomes linearly decaying over time.
-      then  exp(σt)  is exponentially decaying over time.
-      Since k is an absolute value, it's positive.
-      So it's a positive constant.
-      Then  α(t)  is exponentially decaying over time.
-
-    case 3:  σ > 0
-      ——>  σt keeps t's sign and remains linearly growing over time.
-      then  exp(σt)  is exponentially growing over time.
-      Since k is an absolute value, it's positive.
-      So it's a positive constant.
-      Then  α(t)  is exponentially growing over time.
-
-  We still don't know what σ exactly is.
-  But we know that it makes the magnitude of a signal
-    #  grow exponentially,
-    #  decay exponentially
-    #  or remain constant
-  depending on whether it's positive, negative or zero.
-  And maybe that's all there is to know?
-
-  So if we reunite s,
-  this means that, in its Laplace representation,
-  a signal has an exponentially growing magnitude when  Re(s) > 0 ;
-  an exponentially decaying magnitude when  Re(s) < 0 ;
-  and a constant magnitude when  Re(s) = 0 .
-
-  [Sigma]  https://www.desmos.com/calculator/h8zpw4fkp5
-
-  Another way to come to the same conclusion
-  would have been to consider one (complex) sinusoid in isolation:
-
-   F(s)exp(st)       F(s)
-  —————————————  =  ————— exp(σt)exp(jωt)
-       2πj           2πj
-
-  exp(jωt)  is a periodic 2-dimension attenuator,
-  F(s)/2πj  is a constant,
-  t is linearly growing,
-  then case 1, case 2, case 3 &c.
-  Since σ is constant over time and across all partials,
-  cases 1, 2 and 3 will apply to all partials.
-
-  Why did I ask?
-  Genuine curiosity unrelated to anything practical.
-  (We'll see about that...)
-
-  /*
-    EDIT (about nomenclature):
-
-      I've used a small "f" for inverse Fourier and inverse Laplace,
-      a big "X" for Fourier,
-      and a big "F" for Laplace.
-      These are neither conventional nor completely unconventional.
-      These transforms' functions are usually represented quite freely.
-      Sometimes  ℒ{ f }(s)  represents the Laplace transform
-      and  ℒ ⁻¹{ F }(t)  its inverse.
-      Sometimes Fourier gets:
-
-                𝓕    ^
-        f(t)  <———>  f(ω)
-
-      But really nothing strict or constant.
-      Their respective variables, on the other hand,
-      are strongly standardised:
-
-                        //  s for Laplace,
-        s  =  σ + jω    //  ω for Fourier ——
-                        //  —— this is where the actual consensus lies.
-
-      (... because we're in signal processing; otherwise sometimes ω is 2πξ.)
-  */
-
-  This is where this chapter originally ended.
-  I've removed a confusing and sometimes even erroneous section
-  and replaced it with what follows.
-  It didn't exist when I wrote Chapters II and III.
-  So if you're eager to move on to an actual circuit
-  or worried you'd get overloaded with more trigonometric Calculus,
-  jumping straight to Chapter II won't hurt. (Maybe come back later...)
-  The more comfortable we get with sinusoids and integration,
-  the easier everything filter-related gets.
-  So finishing the chapter won't hurt either.
-
-  Your call.
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│┌───────────────────────────────────────────────────────────────────────────────────────────────┐│
+││                                                                                               ││
+││                                 _U_N_D_E_R_ _R_E_V_I_S_I_O_N_                                 ││
+││                                                                                               ││
+│└───────────────────────────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
 
 
 
 ===================================================================================================
-APPENDIX:  Complex arithmetic
+BONUS:  Complex arithmetic
 ===================================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│┌───────────────────────────────────────────────────────────────────────────────────────────────┐│
+││                                                                                               ││
+││         Not under revision per se, but might benefit from triple check at some point.         ││
+││                                                                                               ││
+│└───────────────────────────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  /*
+    //  Welcoming intrusive pop-up
+    There's one identity that's almost stupidly simple,
+    yet very useful and not as straightforward as I once wished.
+
+       1       j       j
+      ———  =  ———  =  ———  =  —j
+       j       j²     —1
+
+    Algebraically trivial but I remember bugging over "what could the inverse of j be?".
+    Now, just for fun: is j the only solution to  1/x = —x ?
+
+      1/x  =  —x    <=>    —(x²)  =  1
+                                         ____
+      <=>    x²  =  —1    <=>    x  =  ±√ —1   =  ±j
+
+    Oh, ok. So nope. Two solutions:  1/(—j) = j = —(—j) .
+    Still kind of the only solution...
+    (Let's agree on: the only conjugate pair of solutions.)
+  */
 
   Let z₁ and z₂ be complex numbers such that:
 
@@ -1569,9 +1392,13 @@ APPENDIX:  Complex arithmetic
 
     z₂  =  c + jd  =  |z₂|·{ cos(θ₂) + j·sin(θ₂) }
 
-  with:               //
-    θ₁  =  arg(z₁)    //  θ ("theta"), not 0 ("zero")...
-    θ₂  =  arg(z₂)    //
+  with:
+
+    θ₁  =  arg(z₁)
+
+    θ₂  =  arg(z₂)
+
+  (θ ("theta"), not 0 ("zero")...)
 
   //  Product & ratio:
 
@@ -1623,7 +1450,7 @@ APPENDIX:  Complex arithmetic
            =  |z₁·z₂|·│  — sin(θ₁)sin(θ₂)                      │
                       ╰  + j{ cos(θ₁)sin(θ₂) + sin(θ₁)cos(θ₂)  ╯
 
-  Angle sum identity (Chapter VIII, appendix):
+  Angle sum identity (Chapter VII, appendix):
 
     z₁·z₂  =  |z₁·z₂|{ cos(θ₁ + θ₂) + j·sin(θ₁ + θ₂) }
 
@@ -1642,26 +1469,28 @@ APPENDIX:  Complex arithmetic
 
   /*
     That's the inelegant modulus fix mentioned in the "atan2" digression from section #01.
-    We'll build it properly (fix the fix...) in Chapter VII ("Ones and zeroes").
+    We'll build it properly (fix the fix...) in Chapter IV, part B.
 
     [SPOILER]
-                                                //  (where φ is an argument in radians,
-                                                //  or, more usefully:
-                 ╭                         ╮    //  a sum of arguments as big as you like.
-      M(φ)  =  π·│ ( φ/π — 1  mod —2 ) + 1 │    //  This function is required to
-                 ╰                         ╯    //  [SUPER_SPOILER]
-                                                //    plot the phase of high-order cascades
-                                                //  [/SUPER_SPOILER].
+                      ╭                         ╮
+        M[π](φ)  =  π·│ ( φ/π — 1  mod —2 ) + 1 │
+                      ╰                         ╯
+      where φ is an argument in radians,
+      or, more usefully: a sum of arguments as big as you like.
+      This function is required to
+      [SUPER_SPOILER]
+        plot the phase of high-order cascades
+      [/SUPER_SPOILER].
     [/SPOILER]
   */
 
   Now that we know how to fix the argument's modulus,
-  we can safely write:  arg(zⁿ)  =  n arg(z)
+  we can safely write:  arg(zⁿ) = n·arg(z)
   ——  implying the modulus fix (and assuming n is a positive integer).
 
-     z₁       |z₁|exp(jθ₁)       |z₁|
-    ————  =  ——————————————  =  —————— exp( j(θ₁ — θ₂) )
-     z₂       |z₂|exp(jθ₂)       |z₂|
+     z₁      |z₁|exp(jθ₁)     |z₁|
+    ————  =  ————————————  =  ———— exp( j(θ₁ — θ₂) )
+     z₂      |z₂|exp(jθ₂)     |z₂|
 
   This is [O-word_coming] obviously [/O-word_coming] a complex number in exponential form.
 
@@ -1676,7 +1505,7 @@ APPENDIX:  Complex arithmetic
   (still implying modulus fix).
   This demonstration was suspiciously easy.
   I've tried to break it in many ways and had to surrender to this insufferable truth:
-  my maths are solid...
+  my maths is solid...
   The exponential form keeps its promises —— so much that it feels like cheating.
 
   //  Exponentiation
@@ -1700,6 +1529,7 @@ APPENDIX:  Complex arithmetic
   Let's use it.
                 ________
        |z|  =  √ a² + b²
+
     arg(z)  =  atan2(b, a)
 
     z  =  |z|·exp( j·arg(z) )
@@ -1763,12 +1593,13 @@ APPENDIX:  Complex arithmetic
   Do what you want of course but I'm not memorising this.
   The logarithm trick suffices to derive this next time a complex exponent shows up.
   Because they're rather rare in filter design.
+  (EDIT: no they're not.)
   In a different field where they appear a lot,
   memorising these results would make sense.
 
   Not so fast!
-  What if  (—4)ʲ  ?  ln(—4)  is undefined, the trick won't work.
-  (We'll test this assertion in a minute.)
+  What if  (—4)ʲ ?  ln(—4)  is undefined, the trick won't work.
+  (We'll test this assertion in half a second.)
   Which trick?
   Exponential form then the reciprocal of the reciprocal on the absolute value?
   Why wouldn't it?
@@ -1781,8 +1612,8 @@ APPENDIX:  Complex arithmetic
        |—4|  =  √(—4)²  =  4
     arg(—4)  =  π
 
-    —4  =  4 exp(jπ)  =  4·cos(π) + 4j·sin(π)
-        =  4 · —1  +  4j · 0  =  —4
+    —4  =  4·exp(jπ)  =  4·cos(π) + 4j·sin(π)
+        =  4·(—1) + 4j·0  =  —4
 
     (—4)ʲ  =  4ʲexp(jπ)ʲ  =  exp( ln(4ʲ) )exp(—π)
            =  exp(—π)exp( j ln(4) )
@@ -1845,16 +1676,9 @@ APPENDIX:  Complex arithmetic
     Im( ln(ζ) )  =  arg(ζ) + 2nπ
 
   ////  Second remark:
-  Is  ln(—4)  really undefined?
-
-    —4  =  4·exp(—jπ)
-
-    <=>    ln(—4)  =  ln( 4·exp{ j(π + 2nπ) } )
-
-                   =  ln(4) + jπ(1 + 2n)
-
-  It has infinite solutions.
-  If undefined means zero solutions, it couldn't be more wrong.
+  This applies to  ln(—4) —— it too has infinite solutions.
+  If undefined means zero solutions, it couldn't have been more false.
+  (Assuming true and false admit comparatives.)
 
   ////  Third remark:
   Just checking:
@@ -1950,7 +1774,7 @@ APPENDIX:  Complex arithmetic
       ... quarter-circles (π/2 jumps).
 
       Had conjugation been taught this way,
-      Chapter VIII (Stephen Butterworth) would have been
+      Chapter VII (Stephen Butterworth) would have been
       an ice-cream-day-dream-blue-sky-sunshine lazy walk in the park...
       Hence this edit.
   */
@@ -1961,7 +1785,7 @@ APPENDIX:  Complex arithmetic
 /*          "Speak in secret alphabets."                                                         */
 /*                                                      ——  Jim Morrison (Soul Kitchen)          */
 ===================================================================================================
-BONUS:  Greek alphabet
+APPENDIX:  Greek alphabet
 ===================================================================================================
 
   //  https://en.wikipedia.org/wiki/Greek_alphabet
@@ -1980,7 +1804,7 @@ BONUS:  Greek alphabet
   ├─────────┼─────────┼───────────┼───────────┤
   │    Δ    │    δ    │  delta    │  δέλτα    │
   ├─────────┼─────────┼───────────┼───────────┤
-  │    Ε    │    ε    │  epsilon  │  έψιλον   │
+  │    Ε    │  ε ; ϵ  │  epsilon  │  έψιλον   │
   ├─────────┼─────────┼───────────┼───────────┤
   │    Ζ    │    ζ    │  zeta     │  ζήτα     │
   ├─────────┼─────────┼───────────┼───────────┤

@@ -1,0 +1,867 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                      Chapter IV:  Bode plots
+                                              part  B
+###################################################################################################
+/*          "Just expand your conscience, you will be amazed                                     */
+/*           At the lasting beauty of your days"                                                 */
+/*                                                       ——  George Kinney (Starvation)          */
+===================================================================================================
+#06  Working-class mirificum transform ®
+===================================================================================================
+
+  [IN_PROGRESS]
+
+
+
+===================================================================================================
+#07  Working-class trigonometric deform ®
+===================================================================================================
+
+  [IN_PROGRESS]
+
+  But basically:
+
+    \mathcal{WCTD}\left\{f(x)\right\}(x_0,T,\alpha,DC)
+    \;=\;
+    \alpha\cdot
+    f\left(\,
+      \frac{x - x_0}{T}
+    \,\right) + DC
+
+  right?
+
+  [/IN_PROGRESS]
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "Change returns success                                                              */
+/*           Going and coming without error"                                                     */
+/*                                                         ——  Syd Barrett (Chapter 24)          */
+===================================================================================================
+#08  Working-class modulus fix ®
+===================================================================================================
+
+  Third verse, same as the first.
+
+  This section will feel disproportionally long,
+  but it's an opportunity to properly introduce functions
+  that tend to end up quite ubiquitous in computer programming.
+
+  Let's start with min and max.
+  These functions compare two real numbers and output one of them.
+  min outputs the smallest and max outputs the biggest.
+  If the numbers are equal, then they both output the common equal value.
+  So:
+                   ╭ a  if  a ≤ b
+    min(a , b)  =  ┤
+                   ╰ b  if  a ≥ b
+  and:
+                   ╭ a  if  a ≥ b
+    max(a , b)  =  ┤
+                   ╰ b  if  a ≤ b
+  /*
+    Or:
+
+      max(a , b)  =  (a > b) * a  +  (a < b) * b  +  (a == b) * a ;
+
+      min(a , b)  =  (a < b) * a  +  (a > b) * b  +  (a == b) * a ;
+
+    or even:
+
+      max(a , b)  =  (a >= b) * a  +  (a < b) * b ;
+
+      min(a , b)  =  (a <= b) * a  +  (a > b) * b ;
+  */
+
+  Then there's the signum function.
+  It takes one complex variable and divides it by its absolute value.
+  If the variable is zero, various implementations exist;
+  but I strongly recommend the ones that output zero.
+  Why? Empirical discrimination.
+  If there's a use for other implementations, I've never met it.
+  Desmos uses this implementation.
+  Take the exponential form:  z = |z|exp( j·arg(z) ) ,
+  you get:
+               ╭ exp( j·arg(z) )  if  z ≠ 0
+    sgn(z)  =  ┤
+               ╰               0  if  z = 0
+  /*
+    Important corollary:
+
+                 ╭      0  if  z = 0
+      sgn(z)  =  ┤
+                 ╰  z/|z|  if not
+
+      =>  z  =  |z|sgn(z)  ∀ z
+
+    Which suspiciously resemble the complex exponential form.
+
+    In fact:
+
+      sgn(z)  =  exp( j·arg(z) )
+
+                        ln( sgn(z) )
+      =>    arg(z)  =  —————————————
+                             j
+
+    which is undefined at zero, as it should be.
+    Notice that it's undefined whether  sgn(0) = 0  or  sgn(0) = NaN .
+
+    Is zero positive or negative?
+    Either neither or both.
+  */
+
+  If z is real and positive,  arg(z) = 0 ,
+  and:
+
+    exp( j·arg(z) )  =  cos(0) + j·sin(0)  =  1 + j·0  =  1
+
+  (or simply:  e⁰ = 1 )
+
+  If it's real and negative,  arg(z) = π ,
+  and:
+
+    exp( j·arg(z) )  =  cos(π) + j·sin(π)  =  —1 + j·0  =  —1
+
+  So:
+                     ╭ +1  if  Re(z) > 0
+    sgn( Re(z) )  =  ┤  0  if  Re(z) = 0
+                     ╰ —1  if  Re(z) < 0
+
+  A C++ hack for signum with real arguments could be:
+
+    template <typename T>
+    int sgn(T x)
+    {
+      return ( x > T(0) ) - ( x < T(0) ) ;
+    }
+
+  /*
+    x positive  ——>   true — false  =  1 — 0  =  +1
+    x negative  ——>  false — true   =  0 — 1  =  —1
+        x null  ——>  false — false  =  0 — 0  =   0
+  */
+
+  Now the truncating functions.
+  I know four of them: floor, ceil, trunc and round.
+  Say x is a real number.
+  In base 10,
+  x can be considered the sum of its integer part and its decimal part.
+  To include negative numbers, these parts must incorporate x's sign.
+  E.g.:
+
+    x  =  0.70710678  =  0 + .70710678
+        ╭  int(x) = 0
+    =>  ┤
+        ╰  dec(x) = 0.70710678
+
+    x  =  1.61803399...  =  1 + .61803399...
+        ╭  int(x) = 1
+    =>  ┤
+        ╰  dec(x) = 0.61803399...
+
+    x  =  —1000.0001  =  —1000 — .0001
+        ╭  int(x) = —1000
+    =>  ┤
+        ╰  dec(x) = —0.0001
+
+  trunc(x)  simply outputs  int(x) .
+
+  ceil(x)  outputs the the smallest integer greater than or equal to x;
+  if x is negative, that's  int(x) , or  trunc(x) ;
+  if it's positive, that's  int(x) + 1  or  trunc(x) + 1 .
+  (Unless x is an integer: then the output is just x.)
+
+    ceil(x)  =  int(x) + max( sgn( dec(x) ) , 0 )
+
+  round(x)  outputs the closest integer to x.
+  There is a debate over what to do with .5,
+  on which I'll elaborate if I ever use the round function.
+
+  Finally,  floor(x)  outputs the greatest integer less than or equal to x;
+  if x is positive, it's  int(x) , or  trunc(x) ;
+  if it's negative, it's  int(x) — 1 , or  trunc(x) — 1 .
+  (Unless x is an integer: then the output is just x.)
+
+    floor(x)  =  int(x) + min( sgn( dec(x) ) , 0 )
+
+  /*
+    Classically, it is said that:
+      #  ceil truncates towards plus infinity;
+      #  trunc truncates towards zero;
+      #  floor truncates towards minus infinity.
+
+    First time I've stumbled upon these descriptions,
+    I've found them more confusing than helping.
+    Then I've studied truncation intensively
+    and realised how efficient and clever they are.
+
+    From my (non-universal) standpoint: they have poor pedagogical value,
+    but their completeness and conciseness makes them valuable mnemonics
+    once you've clearly grasped the inherent mechanics of the three functions.
+
+    //  Notation
+      floor(x)  is also written  ⌊x⌋ .
+
+      ceil(x)  is also written   ⌈x⌉ .
+  */
+
+  floor is almost the only one invoked in this book.
+  Mainly because it's the only one of the four
+  that systematically preserves the variable's sign.
+  /*
+      round(—0.49)  =  0
+
+      ceil(—0.999)  =  0
+
+      trunc(—0.999)  =  0
+
+      floor(—0.0001)  =  —1
+  */
+  It's inherently bilateral-friendly,
+  and therefore the one required for an implementation of the modulo function,
+  if we want negative moduli to comply with trigonometric periodicity.
+  //  https://en.wikipedia.org/wiki/Modulo#Variants_of_the_definition
+  /*
+    I've arrived at this conclusion while painfully crafting
+    the eponymous Working-class modulus fix.
+    Only to eventually find out that Donald Knuth had already done the hard work.
+    (It's ok, maths is fun, copy/pasting is not.)
+    He promoted his results in Volume 1 of his book "The Art of Computer Programming".
+    Four years later, Dennis Ritchie ignored them.
+    C++'s std::fmod is still using trunc, while std::remainder uses round.
+
+    (Donald Knuth's book is not open source, and I don't own it;
+    this is Wikipedia hear-say —— stay critical.)
+
+    //  https://en.wikipedia.org/wiki/Donald_Knuth
+    //  https://en.wikipedia.org/wiki/The_Art_of_Computer_Programming
+    //  https://en.wikipedia.org/wiki/C_(programming_language)#New_B_and_first_C_release
+    //  https://cplusplus.com/reference/cmath/fmod/
+    //  https://cplusplus.com/reference/cmath/remainder/
+  */
+
+  The modulo function removes from its variable
+  whatever exceeds any integer multiple of its modulus.
+  Which is not problematic as long as everyone remains positive...
+  Say your modulus is 5.
+  Then:
+
+    6  =  1·5 + 1    =>    mod(6 , 5)  =  1
+
+  or:
+
+    102  =  20·5 + 2    =>    mod(102 , 5)  =  2
+
+  or:
+
+    35  =  7·5 + 0    =>    mod(35 , 5)  =  0
+
+  Now what about —13?
+  Is it  —2·5 — 3  or  —3·5 + 2 ?
+
+  The key word is **integer** multiple.
+  If a is an integer multiple of b, then  a/b = n  is an integer.
+  Then, if  d  =  a + c , the modulo function should output c,
+  assuming d is the variable, b is the modulus,  c < b ,
+  and all terms are (temporarily) positive.
+  So we want:
+
+    mod(d , b)  =  c  =  d — a  =  d — b·a/b  =  d — b·n
+
+  Except: how do we extract a?
+  All we know is b and d.
+  How about:
+             a + c
+    d/b  =  ———————  =  a/b + c/b  =  n + c/b
+               b
+
+    c < b    <=>    c/b < 1
+
+  So n is the integer part of  d/b .
+  And if we find n, we get  b·n , which, subtracted from d, gives c.
+  Four candidates.
+  Let's try them on positive numbers first.
+  Let's say the modulus is 3 and the variable is 4.8.
+  We should get  c = 1.8 .
+
+    ceil(4.8/3)  =  ceil(1.6)  =  2
+    2·3  =  6
+    4.8 — 6  =  —1.2  ≠  1.8
+
+    round(4.8/3)  =  round(1.6)  =  2
+    2·3  =  6
+    4.8 — 6  =  —1.2  ≠  1.8
+
+    trunc(4.8/3)  =  trunc(1.6)  =  1
+    1·3  =  3
+    4.8 — 3  =  1.8
+
+    floor(4.8/3)  =  floor(1.6)  =  1
+    1·3  =  3
+    4.8 — 3  =  1.8
+
+  Two candidates: trunc and floor.
+  The next logical step would be to discriminate them against a negative variable.
+  But what exactly do we expect from a negative variable?
+  Let's invent a problem.
+  We're three children selling lemonade to buy cigarettes and beer.
+  At the end of the day, we split the earnings democratically (3 parts),
+  and what's left (the remainder) goes to the treasury.
+  So the earnings are the variable and the modulus is 3.
+  Now let's say it's been a shitty day: zero customer and 7€ invested in lemons;
+  we share a debt: —7.
+  So:  mod(—7 , 3) .
+
+    —7/3  =  —2 — 1/3
+
+  floor gives —3, trunc gives —2.
+
+    —7 — —3·3  =  9 — 7  =  2
+
+    —7 — —2·3  =  6 — 7  =  —1
+
+  If we use trunc, now the treasury has a debt...
+  Maybe that's what we want?
+  There are no bad tools, as long as they're appropriately used.
+
+  Let's invent a problem where we do know what we want.
+  You're circuit-bending a Mellotron.
+  /*
+    The Mellotron is the first sampler ever,
+    if you ignore the Chamberlin and whatever Pierre Schaeffer was doing in the 1930's.
+
+    Its samples are stored on magnetic tapes and played on key-press.
+    It would be the perfect drone machine,
+    if only the samples had been longer than 8 seconds, or better yet: loopable.
+
+    If you've never heard of it,
+    you can try listening to an underground garage band from Liverpool called "the Beatles".
+    You're not into psychedelic pop?
+    Electronic music? —> Jean-Michel Jarre (Maurice's son, yes)
+    Progressive rock? —> King Crimson
+         Death metal? —> Opeth
+             Hip-hop? —> pretty much anything LoFi
+
+    //  https://en.wikipedia.org/wiki/Mellotron
+  */
+  You want the tapes to play infinitely.
+  You take the flute low E, cut the attack and join both ends of the piece of tape.
+  Say the tape's length is 1. So is the playback speed.
+  So when you press the low E on the keyboard during a time of 1,
+  you're back at the beginning of the loop.
+  Any integer number of full loops so far is irrelevant
+  regarding your current position on the tape.
+  Except, woops: you've wired the rotor in reverse:
+  the tape is playing backwards.
+  So, e.g., if you press the key during 0.4,
+  you've moved by —0.4 on the tape.
+  Which is equivalent to +0.6.
+
+  Let's name variables.
+    #  L = 1  is the length of the looped magnetic tape;
+    #  T = 1  is the time required to play the full loop once;
+    #  f = —L/T = —1  is the rotor's speed;
+    #  t is how long you've pressed the key;
+    #  l(t) = ft = —t  is the tape length covered backwards at the end of t;
+  let's temporarily assume that l(0) always resets to zero,
+  (or equivalently: that you've only pressed the key once).
+
+  We want λ(t), the position on the tape.
+  It should always be (non-strictly) positive and (strictly) less than  L = 1 .
+  What we know:
+
+    l(t)  =  —(n + δ)L  =  —n — δ
+
+    n  ϵ  N≥0
+
+    0 ≤ δ < 1
+
+  What we want:
+
+    λ(t)  ϵ  [0 , L[  =  [0 , 1[
+
+    δ = 0    =>    λ(t)  =  λ(n)  =  0
+
+    δ ≠ 0    =>    λ(t)  =  L — δ  =  1 — δ
+
+  Our modulus is  L = 1 .
+  Our variable is  —t  =  l(t)  =  —n — δ .
+
+  //  Using trunc
+  ////  Case 1:  δ = 0
+
+    —t — T·trunc(—t/T)  =  —n — δ — trunc(—n — δ)
+
+    =  —n — trunc(—n)  =  —n — —n  =  0
+
+    Ok.
+
+  ////  Case 2:  δ ≠ 0
+
+    —t — T·trunc(—t/T)  =  —n — δ — trunc(—n — δ)
+
+    =  —n — δ — —n  =  —δ
+
+    Nope.
+
+  //  Using floor
+  ////  Case 1:  δ = 0
+
+    —t — T·floor(—t/T)  =  —n — δ — trunc(—n — δ)
+
+    =  —n — floor(—n)  =  —n — —n  =  0
+
+    Ok.
+
+  ////  Case 2:  δ ≠ 0
+
+    —t — T·floor(—t/T)  =  —n — δ — floor(—n — δ)
+
+    =  —n — δ — (—n — 1)  =  —n — δ + n + 1
+
+    =  1 — δ  =  L — δ
+
+    Ok.
+
+  floor wins.
+
+  Let's clean that up.
+  We can drop the length variables and leave T undefined.
+
+    —t  =  —nT — δT    <=>    —t/T  =  —n — δ
+
+    n  ϵ  N≥0
+
+    0 < δ < T
+
+  and we want  T — δT .
+
+    floor(—t/T)  =  floor(—n — δ)  =  —n — 1
+
+     =>    T·floor(—t/T)  =  —nT — T  =  —t + δT — T
+
+    <=>    T — δT  =  —t — T·floor(—t/T)
+
+  Ok, so we have our general formula:
+
+    mod(x , y)  =  x — y·floor(x/y)
+
+  (Notice that the division by y implies that a modulus of zero outputs  NaN  for all x.)
+
+  Alternative notation:
+
+    x  mod y  =  mod(x , y)
+
+  Technically: left version is regular, and right version is code-friendly.
+  I use both interchangeably depending on which one is clearer in context.
+  Regular version is better at identifying which variable plays which role;
+  dev version can be cleaner when mixed with other terms and nested parenthesis.
+
+  What does it look like on a graph?
+  Let's re-normalise the modulus to 1.
+  Then:
+
+    x  mod 1  =  x — floor(x)
+
+    =  int(x) + dec(x)  —  { int(x) + min( sgn( dec(x) ) , 0 ) }
+
+    =  int(x) + dec(x) — int(x) — min( sgn( dec(x) ) , 0 )
+
+                  ╭  0  if  dec(x) > 0
+    =  dec(x)  —  ┤  0  if  dec(x) = 0
+                  ╰ —1  if  dec(x) < 0
+
+    x  ≥  0    =>    0  ≤  dec(x)  <  1
+
+    x  <  0    =>    —1  <  dec(x)  <  0
+
+              <=>    0  <  dec(x) + 1  <  1
+
+  The range is:  [0 , 1[ .
+  Next:
+
+    a  ϵ  ±N
+
+    a  <  b  <  a + 1    =>    floor(a)  =  floor(b)  =  a
+
+    =>  a — floor(a)  <  b — floor(b)
+
+  It's strictly increasing between integers.
+  Next:
+
+    a  <  ka  <  a + 1    =>    floor(ka)  =  floor(a)  =  a
+
+    <=>    ka — floor(ka)  =  ka — a
+
+             d
+     =>    ————— mod(ka , 1)  =  1
+            dka
+
+  It's linear between integers.
+
+  Or you could just plot it on a graphing calculator app.
+  But remember: once the crypto-fascists and their robocops take over,
+  those who depend on digital tech will die first.
+
+  Now, what if the modulus is not normalised?
+  Let's use a more general approach:
+  let's compare two proportional moduli.
+
+    mod(x , y)  =  x — y·floor(x/y)
+
+    mod(x , ky)  =  x — ky·floor(x/ky)
+
+                     ╭              ╭  x/k  ╮ ╮
+                 =  k│ x/k — y·floor│ ————— │ │
+                     ╰              ╰   y   ╯ ╯
+
+                 =  k·mod(x/k , y)
+
+  If  y = 1 :
+
+    mod(x , k)  =  k·mod(x/k , 1)
+
+  So the unit-modulus is the basic template of all moduli.
+  But more interestingly: *the modulus can be factored out* of the modulo function.
+
+  Curve-wise?
+  You might recognise the Working-class trigonometric deform;
+  specifically: the full isometric special case,
+  where phase and DC offset are null, and amplitude and period are equal.
+
+    ƒ(x)  =  mod(x , 1)
+
+    =>    mod(x , y)  =  WCTD{ ƒ(x) }(0 , y , y , 0)
+
+  So the curves always have the same shape,
+  the modulus is basically a 2D non-deforming zoom factor.
+  Of course we can deform the curve like with any function.
+  Just: always under complete control. Isn't that convenient?
+  And about the range:  mod(ξ , 1)  is in  [0 , 1[ ,
+  if  ξ = x/k , then  mod(x/k , 1)  is in  [0 , 1[ .
+  Since the function is linear and increasing between discontinuities,
+  mod(x , k) = k·mod(ξ , 1)  is in  k·[0 , 1[ = [0 , k[ .
+
+  //  The whole point all along
+  What about negative moduli?
+  Mathematically, no aporia: factor out the negative modulus,
+  reach the factored normalised form (I guess it's its name now),
+  you get a positive unit-modulus, a sign-flipped variable and a negative factor,
+  which flips the range.
+  So:
+
+    k  <  0    =>    mod(x , k)  =  k·mod(x/k , 1)  ϵ  ]k , 0]
+
+  Ok, so it's always negative —— nothing a constant term can't fix;
+  but more interestingly: the upper bound is now included, and the lower one excluded.
+  So, e.g.,  mod(x , —k) + k  (with k positive) can reach k and is never zero,
+  the roles are flipped, and everything else remains identical...
+  Unless flipping everything also made the function decrease between discontinuities.
+  Let's check:
+
+    k < 0    <=>    sgn(k)  =  —1
+
+    <=>    |k|sgn(k)  =  |k|(—1)  =  —|k|  =  k
+
+         ╭  a/k  =  —a/|k|
+     =>  ┤
+         ╰  b/k  =  —b/|k|
+
+    a/k  <  b/k  <  a/k + 1    <=>    —a/|k|  <  —b/|k|  <  —a/|k| + 1
+
+    <=>    —a  <  —b  <  —a + |k|    <=>    a  >  b  >  a — |k|
+
+    a/k  ϵ ±N    =>    floor(b/k)  =  floor(a/k)  =  a/k  =  —a/|k|
+
+    mod(a , k)  =  k( a/k — floor(a/k) )
+
+                          —a
+                =  a — k —————  =  a — sgn(k)(—a)
+                          |k|
+
+                =  a — (—1)(—a)  =  a — a  =  0
+
+    mod(b , k)  =  k( b/k — floor(b/k) )
+
+                          —a
+                =  b — k —————  =  b — sgn(k)(—a)
+                          |k|
+
+                =  b — (—1)(—a)  =  b — a
+
+    a  >  b    <=>    0  >  b — a
+
+  In short:
+
+    a  >  b    <=>    mod(a , k)  >  mod(b , k)
+
+  Generalisation:
+                             ╭  <=>    b  >  c  >  a — |k|
+    b/k  <  c/k  <  a/k + 1  ┤
+                             ╰   =>    floor(c/k)  =  floor(a/k)  =  —a/|k|
+
+    mod(c , k)  =  k( c/k — floor(c/k) )
+
+                          —a
+                =  c — k —————  =  c — sgn(k)(—a)
+                          |k|
+
+                =  c — (—1)(—a)  =  c — a
+
+    b  >  c    <=>   b — a  >  c — a
+
+  In short:
+
+    b  >  c    <=>    mod(b , k)  >  mod(c , k)
+
+  Strictly increasing between discontinuities.
+  /*
+    If you need a decreasing ramp, choose any modulus (positive or negative),
+    then reverse the variable:
+
+      b  >  c    <=>    —b  <  —c
+
+      =>    mod(—b , k)  <  mod(—c , k)
+  */
+
+  Now when would we want that?
+  Well we could keep pretending to tweak that poor innocent Mellotron,
+  and add a "rewind" foot-switch to its faceplate...
+  But I've been advertising the modulus fix so subtly
+  that it would bear unbearable hypocrisy.
+
+  Say we're chaining filters.
+  First stage:
+
+    Y₁(s)  =  H₁(s)X(s)
+
+  Second stage:
+
+    Y₂(s)  =  H₂(s)Y₁(s)  =  H₂(s)H₁(s)X(s)
+
+  Third stage:
+
+    Y₃(s)  =  H₃(s)Y₂(s)  =  H₃(s)H₂(s)H₁(s)X(s)
+
+  Nᵗʰ stage:
+                     N
+    Y[N](s)  =  X(s) ∏ H[k](s)
+                    ᵏ⁼¹
+
+  Assuming X(s) has its phase normalised to zero,
+  then Y[N](s)'s phase is:
+
+          N
+    φ  =  ∑ arg( H[k](s) )
+         ᵏ⁼¹
+
+  This sum could very easily exceed the range ]—π , +π].
+  (The probability grows with N.)
+  Oh, no: a zero-crossing modulus that reaches its upper bound!
+  If only we'd just spent hundreds of lines preparing for this...
+
+  We've found two possible modulo functions:
+    #  positive modulus: ranges from zero (included) to the modulus (excluded)
+    #  negative modulus: ranges from the modulus (excluded) to zero (included)
+
+  We never cross zero as is.
+  Two options:
+    (1)  use a positive modulus and negative DC offset;
+    (2)  use a negative modulus and a positive DC offset.
+
+  Since we want to include the upper bound and exclude the lower one,
+  we want a negative modulus.
+  Let's forget about π and unit-normalise as usual.
+  We want the range:  ]—1 , +1] .
+  1 — —1  =  2  so that's our span, the absolute value of our modulus.
+  We want it negative so —2.
+  mod(x , —2) is in ]—2 , 0] so it needs a DC offset of +1.
+  So:
+
+    mod(x , —2) + 1  ϵ  ]—1 , +1]
+
+  Whatever happens to x won't affect this range:
+  that's how modulo works: anything from outside goes back inside.
+  Ok so we have our modulus.
+
+  Curve-wise?
+
+    mod(x , —2) + 1  =  —2·mod( x/(—2) , 1 ) + 1
+
+  That's the isometric case of the trigonometric deform (plus a DC offset).
+  /*
+    Meaning:
+
+         ╭  x — x₀ ╮
+      α·ƒ│ ——————— │ + DC
+         ╰    T    ╯
+    with  α = T = —2 ,  x₀ = 0  and  DC = 1 .
+  */
+  So the curve is not deformed: it's isometrically re-scaled and vertically offset by +1.
+  So the worse that could have happened is a horizontal offset (x₀).
+  Meaning: if we know one expected output value and one current output value,
+  we can compare them and get the potentially required x₀.
+  Let's go unoriginal: we want zero at zero.
+
+    mod(0 — x₀ , —2) + 1  =  0
+
+    <=>    (0 — x₀) — (—2)floor( (0 — x₀)/(—2) ) + 1  =  0
+
+    <=>    —x₀ + 2·floor(x₀/2)  =  —1
+
+                            x₀ — 1
+    <=>    floor(x₀/2)  =  ———————
+                              2
+  Ok...
+  floor must output an integer, so  (x₀ — 1)/2  must be an integer,
+  so  x₀ — 1  must be even, so x₀ must be odd.
+  x₀ is a value of x, so it's in x's range:  ]—1 , +1] ,
+  which contains exactly one odd number: +1.
+  So:  x₀ = 1 .
+  (Did we just get lucky? Or is unit-normalisation an efficient workflow?)
+
+  Meet the Working-class modulus fix:
+
+    M₁(x)  =  mod( x — 1 , —2 ) + 1
+
+  Since moduli can be factored out, they can be factored in.
+  This is a template.
+  The 1-index represents the absolute value of the range's boundaries.
+  General formula:
+
+    M[k](x)  =  k·M₁(x/k)
+                 ╭                         ╮
+             =  k│ mod( x/k — 1 , — 2) + 1 │
+                 ╰                         ╯
+                 ╭                  ╭ 1 — x/k ╮     ╮
+             =  k│ x/k — 1 + 2·floor│ ——————— │ + 1 │
+                 ╰                  ╰    2    ╯     ╯
+                      │  k — x  │
+             =  x + 2k│ ——————— │
+                      └    2k   ┘
+             ϵ  ]—k , +k]
+
+  Personal recommendation: second line for pen-and-paper calculus; fourth line in C++.
+  You can flip the boundaries' exclusion/inclusion by simply choosing a negative k.
+
+  And regarding phase:
+                 ╭                         ╮
+    M[π](φ)  =  π│ mod( φ/π — 1 , —2 ) + 1 │  ϵ  ]—π , +π]
+                 ╰                         ╯
+  Ok.
+
+  [M_k(x)]  https://www.desmos.com/calculator/vnqmqjh4su
+
+  φ/π can look like a division at first glance,
+  but very often, we get our values in radians as 2π times something,
+  then it reads as "ignore π" rather than "divide by it".
+
+  This function does not replace atan2.
+  You need atan2 to get the argument of a complex number;
+  and its output will come out safely clamped inside this very range;
+  but once you start summing arguments, parallel instances of atan2 won't interact,
+  and the total range often exceeds one boundary or the other more than once ——
+  —— [SPOILER] look at the phase plot of a 20ᵗʰ-order all-pass... [/SPOILER].
+  Stack arguments up to 1000 π and a half if needed,
+  the Working-class modulus fix has you covered.
+
+  //  When π is 1 and 1 is π
+  I'm personally reluctant to using radians as a unit of measure,
+  because:
+    (1)  a radian is a circle,
+           naming it otherwise adds noise, not signal;
+    (2)  in radians:  π = 1/2 ,
+           it makes one of the most fundamental constants of the universe
+           look like a derivative.
+
+  I rather use π as a unit.
+  It's equivalent to normalising it to 1, and sometimes allows light clean algebra.
+  Should you (for some unlikely reason) need to use a software calculator,
+  this normalisation can prevent unnecessary approximations.
+  E.g.:
+
+    π/2  is  1.5707963267948966192313216916397514420985846996875529104874722961539082031431044993140174126710585339910740432566411533235469223...
+
+    1/2  is  .5
+
+  /*
+    Ok, so, since I've written this:
+    I noticed —— while updating Desmos graphs for Chapter II ——
+    —— that I couldn't name a variable τ (tau),
+    because it's hard-coded as ≈ 6.28318530718 ... so 2π ?
+
+    I looked it up and thought "a new number, good idea, let's use it!" ——
+    —— I looked up more and found a bunch of jihadists and all-caps trolls
+    writing their own Wikipedia pages as an attempt to cancel π.
+
+    "I don't like strawberries, no one should have strawberries" ——
+    —— when narcissistic spoiled children imitate what they imagine "clever" looks like...
+
+    These people apparently don't know much about trigonometry,
+    or (bilateral) complex analysis,
+    (especially integration over time where t needs an alias).
+
+    One particular argument about duplicate names:
+    when nomenclature collides within itself, occasional alias or context is the fix...
+    Sorry guys but it works both ways:
+    the general symbol for the imaginary unit is i.
+    In electronics it's j because intensity of the current...
+
+    Since τ is generally used for the time constant of LTI RC circuits,
+    if we use  τ = 2π  as you expect from us,
+    then the cutoff in Hz is:
+                1
+      f_c  =  —————  =  1/τ²  =  1/(RC)²  =  1/4π²  ... ττlogy much?
+               τRC
+
+    I suppose the argument of negative real numbers is τ/2 now...
+    What's your plan regarding the range of atan2?
+
+    Inside any trigonometric function, τ is equivalent to zero.
+    (Congruent modulo... itself.)
+    All hail das Schöne an sich, τὸ καλόν, the Empty concept,
+    for its purity no other could achieve;
+    god is dead, long live god.
+    Much ado about literally nothing.
+
+    When an idea is undeniably good,
+    it doesn't need censorship to establish itself.
+
+    Tyranny is how uninteresting people hijack the attention
+    on which they depend like fragile parasites,
+    and which they couldn't get otherwise.
+    (Be pertinent, or be loud.)
+
+    If one of you actually reads this:
+    your self-glorifying social performance ——
+    —— moronic cry for attention ——
+    —— is the sole reason why I'm not using τ.
+    I genuinely liked the idea at first.
+
+    If I may quote Leonhard Euler:
+         ________
+      — √ exp(jτ) + 1  =  0
+
+    Congratulations: the most beautiful equation is now ugly.
+  */
+
+  Anyway!
+  I'm not fond of radians, I use unit-π as an alternative.
+  If you find my alternative useful, please have it. If not, ok then.
+  /*
+    In the phase-optimised Working-class modulus fix case,
+    it means distributing π:
+
+      M[π](φ)  =  mod( φ — π , —2π ) + π
+
+  */
+  See, Holy Church of the Mighty Tau ? Fascism not required...
+  (We all fight the good fight. Some because good. Some because fight.)

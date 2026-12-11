@@ -1,0 +1,1501 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                    Chapter VI: Ones and zeroes
+                                              part  E
+###################################################################################################
+###################################################################################################
+                   Hello, good evening, and welcome to the middle of the chapter
+###################################################################################################
+
+  We now have two 1-pole filters: 1 HP and 1 LP.
+  We've seen that BLT can be injected:
+    #  in the transfer function
+       (what I've called trapezoidal differentiation),
+    #  in the block diagram
+       (what is typically called trapezoidal integration).
+  If you've tested the code,
+  you now know that both methods work.
+
+  Notice that both methods produced the same denominator:
+  compare:    wc·T/2  (#11)
+     with:    Ω  (#10) .
+
+  What I would strongly suggest:
+  try solving the two remaining options on your own:
+  trapezoidal integration for HP and trapezoidal differentiation for LP.
+  Even null test each implementation against each other.
+  (Same input, same cutoff, same level, parallel routing, opposite polarity)
+
+  HP and LP are not all we can do with one pole.
+  You'll find an all-pass in section #13.
+  /*
+   Not that I consider all-passes contingent:
+   they're a tragically overlooked stereo making tool for instance ——
+   —— hint: mid/side processing;
+   but I will address them in an unconventional way.
+   I'm not pushing AP away: I'm giving it a special place.
+  */
+  And we'll deal with parallel designs in a future chapter.
+
+  Actual higher orders will start appearing in the next chapter: "Stephen Butterworth".
+  But before moving on,
+  we'll address some generalities about time discretisation,
+  which should happen here.
+  In what follows, we'll be using generic second- (or higher-) order transfer functions.
+  We've studied polynomials, it shouldn't be excessively confusing.
+  But if it happens to be,
+  don't get stuck, move on.
+  Maybe come back later.
+  The next three sections are mainly here for the sake of exhaustivity:
+  the next chapters shouldn't rely on them.
+  Everything, starting now, is for the curious reader.
+  /*
+    Maybe give a chance to section #14...
+  */
+
+###################################################################################################
+###################################################################################################
+#12  Is the bilinear transform stable?
+===================================================================================================
+
+  Yes, no, maybe... we don't know.
+  The analogue prototype is stable
+  when all its poles have negative real parts.
+  A pole is a root of the denominator,
+  which is a polynomial in s.
+  So a pole p is a value of  s  =  σ + jω .
+  So  Re(p) < 0  means  σ < 0 .
+  Since  z = exp(sT) = exp(σT + jωT) = exp(σT)exp(jωT) ,
+  |z| = exp(σT)  and  arg(z) = ωT  (Chapter I).
+  And since T is always positive
+  and  exp(x)  is strictly positive and strictly increasing
+  for all real x:
+
+    σ < 0    <=>   σT < 0
+
+    <=>    exp(σT) < 1
+
+    <=>    |z| < 1
+
+  According to the stinky-self-quote theorem,
+  the Working-class BLT gives:
+
+                         2    1 — 1/z
+    BLT{s}  =  S(z)  =  ——— · ———————
+                         T    1 + 1/z
+
+  We want to know whether:
+
+    Re(s) < 0    <=>    Re( S(z) ) < 0
+
+  or, equivalently, whether:
+
+    Re( S(z) ) < 0    <=>    |z| < 1
+
+  Go:
+
+     T           z — 1            T
+    ——— S(z)  =  —————    <=>    ——— S(z)(1 + z)  =  z — 1
+     2           z + 1            2
+
+            T          T
+    <=>    ——— S(z) + ——— S(z)·z + 1 — z  =  0
+            2          2
+
+            T                    T
+    <=>    ——— S(z) + 1  =  z — ——— z
+            2                    2
+
+    <=>    1 + TS(z)/2  =  z( 1 — TS(z)/2 )
+
+                 1 + TS(z)/2     2 + TS(z)
+    <=>    z  =  ———————————  =  —————————
+                 1 — TS(z)/2     2 — TS(z)
+
+  /*
+    //  Another brick in the 4ᵗʰ wall
+      That's just  BLT⁻¹{ S(z) } ...
+      One more shortcut we didn't take.
+      Reasons:
+        #  I wrote the draft for this section
+            long before I decided to patent BLT
+            under the WTF public license;
+        #  I cannot remember if I purposely derived the inverse BLT
+            or if it was a happy accident...
+            Considering my incurable propension to over-explain
+            each semicolon with several levels of nested comments
+            to ensure all the questions no one will ever ask get answered...
+            My bet is on the happy accident...
+        #  Don't read what precedes, it's boring.
+  */
+
+  Let's define:
+    #  σ₂  =  Re( S(z) )
+    #  ω₂  =  Im( S(z) )
+
+          2/T + ( σ₂ + jω₂ )     2/T + σ₂ + jω₂
+    z  =  ——————————————————  =  ——————————————
+          2/T — ( σ₂ + jω₂ )     2/T — σ₂ — jω₂
+
+                   │ 2/T + σ₂ + jω₂ │     |2/T + σ₂ + jω₂|
+    <=>    |z|  =  │ —————————————— │  =  ————————————————
+                   │ 2/T — σ₂ — jω₂ │     |2/T — σ₂ — jω₂|
+  /*
+    Absolute values are real and positive,
+    so |z| and |z|² have the same sign
+    and the same lack of imaginary part;
+    ergo: no need to bother ourselves with a gigantic square root.
+  */
+                    ( 2/T + σ₂ )² + ( +ω₂ )²
+    <=>    |z|²  =  ————————————————————————
+                    ( 2/T — σ₂ )² + ( —ω₂ )²
+
+                    4/T² + 4σ₂/T + σ₂² + ω₂²
+    <=>    |z|²  =  ————————————————————————
+                    4/T² — 4σ₂/T + σ₂² + ω₂²
+  /*
+    We want the square root of this expression
+    to be less than one.
+    So we want this expression to be less than one.
+    So we want the numerator smaller than the denominator.
+  */
+
+    4/T² + 4σ₂/T + σ₂² + ω₂²  <  4/T² — 4σ₂/T + σ₂² + ω₂²
+
+    //  (Subtract redundant terms from both sides)
+
+    <=>   +4σ₂/T  <  —4σ₂/T
+
+    //  (Divide both sides by 4/T, or multiply by T/4.)
+
+    <=>    +σ₂  <  —σ₂    <=>    σ₂ + σ₂  <  0
+
+    <=>    2σ₂  <  0    <=>    σ₂  <  0/2  =  0
+
+  Notice that this demonstration survives
+  if you flip the inequality
+  or replace it with an equality.
+  Therefore:
+    #  Re(s) < 0    <=>    Re( S(z) ) < 0
+    #  Re(s) > 0    <=>    Re( S(z) ) > 0
+    #  Re(s) = 0    <=>    Re( S(z) ) = 0
+
+  So: is the bilinear transform stable?
+  Yes, no, maybe. Depends on the analogue prototype.
+  Bilinear transform preserves stability, instability and marginal stability.
+  All this from failing at drawing a proper trapeze...
+
+  Jolly good, jolly good.
+  But what about cutoff pre-warping?
+  Moving the cutoff moves the poles.
+  Indeed.
+  But if your cutoff is strictly positive,
+  there's nothing  tan(x)  can do about it.
+
+  Unless  x ≥ π/2 ...
+
+    ωc·T/2  ≥  π/2    <=>    2π·fc/2·f_s  ≥  π/2
+
+    <=>    2·fc/f_s  ≥  1    <=>    fc  ≥  f_s/2  =  Nyquist
+
+  Basically: do not try to filter out frequencies that are not there.
+  (Unless you seek chaos of course.)
+
+  And what if there's no analogue prototype?
+  Then I will slowly pronounce:
+  bi_li_ne_ar _ TRA_NS_FO_RM
+  (emphasis on "transform").
+  In that case, your starting point should likely be a function of z.
+  Then check  |z| < 1  and you're good ——
+  —— that is if you want stability,
+  otherwise just flip the inequality.
+
+
+
+===================================================================================================
+#13  Transposed Direct Form II (TDF2)
+===================================================================================================
+
+  We've seen that TDF2 happens when you factorise the z⁻ⁿ elements ——
+  —— which makes the name "transposed" a bit obscure.
+  We'll decrypt the nomenclature and address the other direct forms in section #15.
+  Right now we're considering a generic second-order discretised (BLT) transfer function,
+  and deriving a base algorithm to implement TDF2.
+  Since parameters are undefined,
+  we'll only deal with the sample-processing loop.
+
+             b₀ + b₁z⁻¹ + b₂z⁻²     b₀/a₀ + (b₁/a₀)z⁻¹ + (b₂/a₀)z⁻²
+    H(z)  =  ——————————————————  =  ———————————————————————————————
+             a₀ + a₁z⁻¹ + a₂z⁻²         1 + (a₁/a₀)z⁻¹ + (a₂/a₀)z⁻²
+
+     =>    y + (a₁/a₀)z⁻¹y + (a₁/a₀)z⁻²y  =  (b₀/a₀)x + (b₁/a₀)z⁻¹x + (b₂/a₀)z⁻²x
+
+    <=>    y  =  (b₀/a₀)x + (b₁/a₀)z⁻¹x — (a₁/a₀)z⁻¹y + (b₂/a₀)z⁻²x — (a₂/a₀)z⁻²y
+
+              =  (b₀/a₀)x + { (b₁/a₀)x — (a₁/a₀)y }z⁻¹ + { (b₂/a₀)x — (a₂/a₀)y }z⁻²
+
+  Lets' define:
+
+    ζ₀  =  { (b₁/a₀)x — (a₁/a₀)y }z⁻¹ + { (b₂/a₀)x — (a₂/a₀)y }z⁻²
+     α  =  { (b₁/a₀)x — (a₁/a₀)y }
+     β  =  { (b₂/a₀)x — (a₂/a₀)y }
+
+  Then:
+
+    y  = ( b₀/a₀)x + ζ₀
+
+  and:
+
+    ζ₀  =  αz⁻¹ + βz⁻²  =  ( α + βz⁻¹ )z⁻¹
+
+  Let's also define:
+
+    ζ₁  =  α + βz⁻¹    <=>    ζ₀  =  ζ₁z⁻¹
+
+  So:                                        //  and:
+                      β                      //         ┌───────┐         ┌───────┐
+                      ↑                      //    x ──>│ b₁/a₀ ├──>(+)<──┤ a₂/a₀ │<── y
+         ┌───────┐ +  │  — ┌───────┐         //         └───────┘ +  │  — └───────┘
+    x ──>│ b₂/a₀ ├──>(+)<──┤ a₂/a₀ │<── y    //                      ↓
+         └───────┘         └───────┘         //                      α
+
+  also:                      //  then:
+               α             //         ┌───────┐ +  α  — ┌───────┐
+               │             //    x ──>│ b₁/a₀ ├──>(+)<──┤ a₁/a₀ │<── y
+             + ↓             //         └───────┘    │    └───────┘
+              (+)  ——> ζ₁    //                    + ↓
+               ↑ +           //                     (+)  ——> ζ₁
+            ┌──┴──┐          //                      ↑ +
+            │ 1/z │          //                   ┌──┴──┐
+            └──┬──┘          //                   │ 1/z │
+               ↑             //                   └──┬──┘
+               β             //         ┌───────┐ +  ↑  — ┌───────┐
+                             //    x ──>│ b₂/a₀ ├──>(+)<──┤ a₂/a₀ │<── y
+                             //         └───────┘    β    └───────┘
+
+  Merging the (+) elements and joining redundant instances of x and y:
+
+                     ζ₁                    //
+    x                ↑                y    //  Looks like α has become irrelevant.
+    ↓   ┌───────┐ +  |  — ┌───────┐   ↓    //  It disappeared on its own.
+    o──>│ b₁/a₀ ├──>(+)<──┤ a₁/a₀ │<──o    //  Let's keep it that way.
+    │   └───────┘    ↑ +  └───────┘   │    //  With α gone,
+    │             ┌──┴──┐             │    //  β looks like an intruder.
+    │             │ 1/z │             │    //  For the sake of harmony,
+    │             └──┬──┘             │    //  I suggest the substitution:
+    │   ┌───────┐ +  ↑  — ┌───────┐   │    //
+    └──>│ b₂/a₀ ├──>(+)<──┤ a₂/a₀ │<──┘    //    β  <——  ζ₂
+        └───────┘    β    └───────┘        //
+
+  Then:                          //  and:                      //  so:
+         ┌───────┐               //          ┌─────┐           //         ┌───────┐
+    x ——>│ b₀/a₀ ├──>(+)──> y    //    ζ₁ ──>│ 1/z ├──> ζ₀     //    x ──>│ b₀/a₀ ├──>(+)───> y
+         └───────┘    ↑ +        //          └─────┘           //         └───────┘    ↑ +
+                      │          //                            //                   ┌──┴──┐
+                      ζ₀         //                            //                   │ 1/z │
+                                 //                            //                   └──┬──┘
+                                 //                            //                      ↑
+                                 //                            //                  ζ₁ ─┘
+
+  //  Pick up all the pieces and make an island:
+
+             ┌───────┐
+      x ────>│ b₀/a₀ ├──>(+)────> y
+             └───────┘    ↑ +
+                       ┌──┴──┐
+                       │ 1/z │
+                       └──┬──┘
+                          ↑  ζ₁
+             ┌───────┐ +  │  — ┌───────┐
+    x ──>o──>│ b₁/a₀ ├──>(+)<──┤ a₁/a₀ │<──o<── y
+         │   └───────┘    ↑ +  └───────┘   │
+         │             ┌──┴──┐             │
+         │             │ 1/z │             │
+         │             └──┬──┘             │
+         │                ↑  ζ₂            │
+         │   ┌───────┐ +  │  — ┌───────┐   │
+         └──>│ b₂/a₀ ├──>(+)<──┤ a₂/a₀ │<──┘
+             └───────┘         └───────┘
+
+  //  Closing the loop and embedding the +/— signs directly in the coefficients:
+
+             ┌────────┐                                //
+    x ──>o──>│ +b₀/a₀ ├──>(+)───────────────>o──> y    //
+         │   └────────┘    ↑                 │         //
+         │              ┌──┴──┐              │         //  Before flattening this equation
+         │              │ 1/z │              │         //  in horizontal layout,
+         │              └──┬──┘              │         //  let's define:
+         ↓   ┌────────┐    ↑ ζ₁ ┌────────┐   ↓         //
+         o──>│ +b₁/a₀ ├──>(+)<──┤ —a₁/a₀ │<──o         //    β₀  =  b₀/a₀
+         │   └────────┘    ↑    └────────┘   │         //    β₁  =  b₁/a₀
+         │              ┌──┴──┐              │         //    β₂  =  b₂/a₀
+         │              │ 1/z │              │         //    α₁  =  a₁/a₀
+         │              └──┬──┘              │         //    α₂  =  a₂/a₀
+         │   ┌────────┐    ↑ ζ₂ ┌────────┐   │         //
+         └──>│ +b₂/a₀ ├──>(+)<──┤ —a₂/a₀ │<──┘         //
+             └────────┘         └────────┘             //
+
+  //  Almost there
+
+     y[n]  =  β₀x[n] + ζ₁[n—1]
+    ζ₁[n]  =  β₁x[n] + α₁y[n] + ζ₂[n—1]
+    ζ₂[n]  =  β₂x[n] + α₂y[n]
+
+  Ok.
+  Now imagine this is an algorithm.
+  When we define  y[n] ,
+  ζ₁[n]  has not been updated ——
+  —— so it's still  ζ₁[n—1] .
+  Idem for  ζ₂[n—1]  when defining  ζ₁[n] .
+  So we can simply drop the indexes,
+  and that's it: this is an algorithm.
+
+  //  Copy/paste this?..                              //  If, for some reason
+                                                      //  you need to reset the filter's state
+@sample                                               //  (init, sample rate change, preset load,
+    out  =  beta0 * in  +  zeta1;                     //  order change, type change...),
+  zeta1  =  beta1 * in  +  alpha1 * out  +  zeta2;    //  just set zeta1 and zeta2 to 0.
+  zeta2  =  beta2 * in  +  alpha2 * out;              //  Notice that, in the sample loop,
+                                                      //  with TDF2,
+                                                      //  a 2-pole filter is just three lines.
+  /*
+    Remarks:
+      #  The above algorithm is theoretically valid for first-order filters:
+          you'll have  β₂ = α₂ = ζ₂ = 0 ...
+      #  The variables ζ₁ and ζ₂ are typically named s1 and s2
+          (probably for "s"tate).
+          But I tend to reject this convention.
+          Because s is the variable in the Laplace domain,
+          and I use it for integrators in analogue prototypes' block diagrams.
+          I use ζ because it's the Greek equivalent to the Latin z,
+          which we associate with sample(s) delay.
+          That's just me though.
+          I'm happy to use a consensual convention when there's one,
+          and even happier to use a custom one when not.
+          Beware that ζ is sometimes used
+          for the parameter that I called "D"
+          in the filter "Epikouros" (Chapter III).
+          Try not relying too much on nomenclature: it's unstable.
+          In my biased opinion, memorising patterns is safer.
+      #  Chapter V mentioned Laurent polynomials.
+          You might have noticed that we've started using them:
+          our polynomials in z have negative exponents.
+          Laurent polynomials are not defined when the variable is zero.
+          So theoretically,
+          we should specify  z ≠ 0  for our transfer functions in z.
+          but  exp(sT) ≠ 0  is tautological enough so that we don't.
+          Just because we don't mention the rules we're not breaking,
+          doesn't mean we break them.
+          This might be obvious to some —— but obvious doesn't hurt.
+  */
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "Not all cookbooks are anarchist.                                                    */
+/*           Not all anarchists are cookbook."                                                   */
+/*                                       ——  Anonymous graffiti (some public toilets)            */
+===================================================================================================
+#14  Yet another working-class hero
+===================================================================================================
+
+  //  Alternative pre-warping
+  Disclaimer: I didn't come up with the following idea.
+  It's Robert Bristow-Johnson's technique ——
+  —— and it's exposed at the end of his famous cookbook.
+  That is: *after* the copy/paste-ready closed formulae,
+  RBJ shows us where they come from:
+  not black magic,
+  only Calculus and trigonometry ——
+  —— ok, maybe that's what black magic refers to.
+  This means:
+  his cookbook didn't have to be one ——
+  —— had people read it in full.
+
+  //  https://www.musicdsp.org/en/latest/_downloads/3e1dc886e7849251d6747b194d482272/Audio-EQ-Cookbook.txt
+
+  (As you can see, I didn't come up with the pseudo-code monospace aesthetic either ——
+  —— "opposite of a cookbook"... more like "Through the Looking-Glass".)
+  ((Monospace block diagrams are 100% Working-class block diagrams though.))
+
+  Robert injects BLT into the transfer function
+  in unit-cutoff normalisation.
+  So the substitution is not operated on s,
+  but rather on  s' = s/ωc .
+  For it to work properly,
+  we need s and ωc to be commensurable.
+  We need to rescale  0 < ωc < +∞  as  0 < wc·T < Nyquist .
+  So:
+        lim   =  lim
+      wc—>π/T   ωc—>+∞
+
+  We've already found the formula (#05 and #06):
+
+    wc  =  BLT{j·ωc}/j  = tan( ωc·T/2 )·2/T
+
+  In case you're reading RBJ's cookbook in parallel
+  and wonder why there is no T in his formula:
+  we're using ωc and wc, he's using w0 ——
+  —— which is defined around the beginning ("Then compute a few intermediate variables"),
+  as:
+
+    "  w0 = 2*pi*f0/Fs  "
+
+  which here corresponds to:
+
+    2π·fc/f_s  =  ωc/f_s  =  ωc·T
+
+  then  w0/2  corresponds to  ωc·T/2 .
+  Alles gut.
+
+  What we want is:
+
+    H_d(z)  =  H_a( S(z)/wc )    //  ... double-u, not omega (i.e. pre-warped)
+
+  So:
+
+    RBJ{s'}  =  BLT{s} · j / BLT{j·ωc}  =  S(z)/wc
+
+                    2    1 — z⁻¹
+                   ——— · ———————
+                    T    1 + z⁻¹           1         1 — z⁻¹
+             =    ————————————————  =  ——————————— · ———————
+                    2                  tan(ωc·T/2)   1 + z⁻¹
+                   ——— tan(ωc·T/2)
+                    T
+                              1 — z⁻¹
+             =  cot(ωc·T/2) · ———————
+                              1 + z⁻¹
+
+  Ok, clean.
+  Except the function  tan(x)  tends to infinity when x tends to π/2,
+  so  cot(ωc·T/2)  will give very bad approximations
+  when the cutoff tends to Nyquist.
+  Luckily there are legions of trigonometric identities.
+  So we can likely re-express  cot(x/2)  in terms of cosine and sine.
+  Except...
+               sin(x)                     cos(x)
+    tan(x)  =  ——————    so    cot(x)  =  ——————
+               cos(x)                     sin(x)
+
+  and  sin(0) = 0  means also very bad approximations
+  when the cutoff tends to DC.
+  So the ideal solution should only rely on cosine.
+  Easy:  sin(x)  =  cos(x — π/2)  ... which doesn't fix the DC issue.
+  Looking back at RBJ's solution, he didn't bother with the sine issue.
+  I guess when people accuse traditional BLT of quantisation noise at DC,
+  they do in fact know their shit...
+  Or at least they trust people who do.
+  /*
+    EDIT:
+    As we're about to find out,
+    it's more complicated than that
+    (spoiler: denominators can cancel out...).
+  */
+
+  Never mind.
+
+                 cos(x/2)
+    cot(x/2)  =  ————————
+                 sin(x/2)
+
+  Euler to the rescue.
+  Let's define:
+
+    ξ = x/2  <=>  x = 2ξ
+
+  Let's be bold and try solving both equations at once,
+  using:  exp(jx) = cos(x) + j·sin(x) = ζ .
+  So:
+
+    ζ  =  exp(2jξ)  =  exp(jξ)²
+
+    <=>    cos(2ξ) + j·sin(2ξ)  =  ( cos(ξ) + j·sin(ξ) )²
+
+    <=>    cos(2ξ) + j·sin(2ξ)  =  cos²(ξ) + j·2·cos(ξ)sin(ξ) — sin²(ξ)
+
+  so:
+
+    Re(ζ)  =  cos(2ξ)  =  cos²(ξ) — sin²(ξ)
+    Im(ζ)  =  sin(2ξ)  =  2·cos(ξ)sin(ξ)
+
+  Then:
+
+    — sin²(x/2)  =  cos(x) — cos²(x/2)
+
+    <=>    sin²(x/2)  =  cos²(x/2) — cos(x)
+
+    <=>    1 — cos²(x/2)  =  cos²(x/2) — cos(x)
+
+    <=>    1  —  2 cos²(x/2)  =  — cos(x)
+
+    <=>    2 cos²(x/2)  =  cos(x) + 1
+                           ┌────────────
+                           │ cos(x) + 1
+    <=>    cos(x/2)  =  ±  │ ——————————    [2]
+                          ╲│     2
+  and:
+
+    cos²(x/2)  =  cos(x) + sin²(x/2)
+
+    <=>    1 — sin²(x/2)  =  cos(x) + sin²(x/2)
+
+
+    <=>    2 sin²(x/2)  =  1 — cos(x)
+                           ┌────────────
+                           │ 1 — cos(x)
+    <=>    sin(x/2)  =  ±  │ ——————————    [3]
+                          ╲│     2
+
+  We know that  tan(x)  is positive
+  when  0 < x < π/2  and:
+
+    ωc·T/2  =  π·fc/f_s
+
+  and:
+
+    fc  <  Nyquist  =  f_s/2
+
+  so:
+
+    fc/f_s  <  1/2    <=>    π·fc/f_s  <  π/2
+
+  so we can drop the +/— sign.
+  Then:
+                 ┌──────────────                   //  Same denominator: 2 —— cancels out.
+                 │  1 + cos(x)                     //  Good.
+                 │  ——————————                     //  Getting rid of the square
+                 │      2                          //  root would be very nice.
+    cot(x/2)  =  │ ————————————    ∀  0 < x ≤ π    //  Same factor applied to num. and denom.
+                 │  1 — cos(x)                     //  doesn't break the equality.
+                 │  ——————————                     //  If said factor is num. or denom.
+                ╲│      2                          //  half the sqrt is gone.
+
+  /*
+    Why the range ]0 , π] ?
+
+      1 — cos(0)  =  1 — 1  =  0
+
+    and:
+
+      tan(0/2)  =  tan(0)  =  0    =>    cot(0)  =  1/0
+
+    so both sides of the equation are undefined (because division by zero) at  x = 0 .
+
+    Tangent has a modulus of π, centred at zero;
+    it's strictly increasing inside each period.
+    So between —π and zero, tan(x/2)  is negative,
+    then so is  cot(x/2)  (its inverse).
+    The terms inside our square root cannot go negative,
+    because  cos(x)  is bounded inside [—1 , +1].
+    Then the right-hand terms are always positive and real.
+
+    At  x = π/2 ,
+    tan(x)  reaches the end of a period,
+    it's still increasing (in fact it's always increasing),
+    but it exceeds +∞ and comes back from —∞.
+    So it's negative.
+    Therefore so is  cot(x) .
+    /*
+      Fun fact:
+
+        tan(π/2)  =  sin(π/2)/cos(π/2)  =  1/0  =  +∞    //  ... undefined
+
+      yet:
+
+        cot(π/2)  =  cos(π/2)/sin(π/2)  =  0/1  =  0    //  ...  1/∞  ... defined?
+
+    */
+    If you happen to be interested in a dirty fix that makes this identity hold for all x,
+    I found this (geeking on Desmos):
+
+                   ┌────────────                                //  Then I realised that
+                   │ 1 + cos(x)    ╭                       ╮    //  the convoluted extra term
+      cot(x/2)  =  │ —————————— sgn│ mod( x — π , 2π ) — π │    //  is equivalent to:
+                  ╲│ 1 — cos(x)    ╰                       ╯    //    sgn( sin(x) ) ...
+  */
+
+  Let's multiply the numerator with the denominator
+  and see what happens:
+
+    { 1 — cos(x) }{ 1 + cos(x) }  =  1² + cos(x) — cos(x) — cos²(x)
+
+    =  1 — cos²(x)  =  sin²(x)    —— Perfect.
+
+  This means:
+
+                   sin(x)       1 + cos(x)
+    cot(x/2)  =  ——————————  =  ——————————
+                 1 — cos(x)       sin(x)
+
+  also:
+                 1 + cos(x)
+    cot²(x/2) =  ——————————
+                 1 — cos(x)
+
+  So there's a way of squaring the ratio and yet keeping the denominator intact.
+  When s'² shows up, this'll be good news.
+  That's all we need.
+
+  The analogue transfer function     //  The digital transfer function
+  has the form:                      //  should have the form:
+                                     //
+                b₂s'² + b₁s' + b₀    //               β₀ + β₁z⁻¹ + β₂z⁻²
+    H_a(s')  =  —————————————————    //    H_d(z)  =  ——————————————————
+                a₂s'² + a₁s' + a₀    //                1 + α₁z⁻¹ + α₂z⁻²
+
+  Since  RBJ{s}  (our variable) is a ratio,
+  we will need all 3 exponentiations to have the same denominator.
+  RBJ addressed this before injecting BLT in  H_a(s') ...
+  Just for fun, let's not:
+
+                 ╭             1 — z⁻¹ ╮²                1 — z⁻¹
+               b₂│ cot(ωc·T/2) ——————— │ + b₁cot(ωc·T/2) ——————— + b₀
+                 ╰             1 + z⁻¹ ╯                 1 + z⁻¹
+    H_d(z)  =  ——————————————————————————————————————————————————————
+                 ╭             1 — z⁻¹ ╮²                1 — z⁻¹
+               a₂│ cot(ωc·T/2) ——————— │ + a₁cot(ωc·T/2) ——————— + a₀
+                 ╰             1 + z⁻¹ ╯                 1 + z⁻¹
+
+
+            { 1 + cos(ωc·T) }( 1 — 2z⁻¹ + z⁻² )          sin(ωc·T)(1 — z⁻¹)
+        b₂ ———————————————————————————————————— + b₁ —————————————————————————— + b₀
+                { 1 — cos(ωc·T) }(1 + z⁻¹)²          { 1 — cos(ωc·T) }(1 + z⁻¹)
+    =  ——————————————————————————————————————————————————————————————————————————————
+            { 1 + cos(ωc·T) }( 1 — 2z⁻¹ + z⁻² )          sin(ωc·T)(1 — z⁻¹)
+        a₂ ———————————————————————————————————— + a₁ —————————————————————————— + a₀
+                { 1 — cos(ωc·T) }(1 + z⁻¹)²          { 1 — cos(ωc·T) }(1 + z⁻¹)
+
+                                                                       ╭                      ╮╭       ╮      ╭            ╮╭       ╮²
+           1 — 2z⁻¹ + z⁻² + cos(ωcT) — 2cos(ωcT)z⁻¹ + cos(ωcT)z⁻²      │sin(ωcT) — sin(ωcT)z⁻¹││1 + z⁻¹│      │1 — cos(ωcT)││1 + z⁻¹│
+                                                                       ╰                      ╯╰       ╯      ╰            ╯╰       ╯
+        b₂ —————————————————————————————————————————————————————— + b₁ ————————————————————————————————— + b₀ ————————————————————————
+                          ╭            ╮╭       ╮²                          ╭            ╮╭       ╮²          ╭            ╮╭       ╮²
+                          │1 — cos(ωcT)││1 + z⁻¹│                           │1 — cos(ωcT)││1 + z⁻¹│           │1 — cos(ωcT)││1 + z⁻¹│
+                          ╰            ╯╰       ╯                           ╰            ╯╰       ╯           ╰            ╯╰       ╯
+    =  ————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+                                                                       ╭                      ╮╭       ╮      ╭            ╮╭       ╮²
+           1 — 2z⁻¹ + z⁻² + cos(ωcT) — 2cos(ωcT)z⁻¹ + cos(ωcT)z⁻²      │sin(ωcT) — sin(ωcT)z⁻¹││1 + z⁻¹│      │1 — cos(ωcT)││1 + z⁻¹│
+                                                                       ╰                      ╯╰       ╯      ╰            ╯╰       ╯
+        a₂ —————————————————————————————————————————————————————— + a₁ ————————————————————————————————— + a₀ ————————————————————————
+                          ╭            ╮╭       ╮²                          ╭            ╮╭       ╮²          ╭            ╮╭       ╮²
+                          │1 — cos(ωcT)││1 + z⁻¹│                           │1 — cos(ωcT)││1 + z⁻¹│           │1 — cos(ωcT)││1 + z⁻¹│
+                          ╰            ╯╰       ╯                           ╰            ╯╰       ╯           ╰            ╯╰       ╯
+
+  Things are getting out of sight.
+  Let's define:
+
+    Γ  =  cos(ωc·T)    //  (capital γ —— Gamma)
+    Λ  =  sin(ωc·T)    //  (capital λ —— Lambda)
+
+                 ╭                                ╮     ╭                      ╮     ╭                       ╮
+               b₂│(1 + Γ)z⁻² — (2 + 2Γ)z⁻¹ + 1 + Γ│ + b₁│Λ + Λz⁻¹ — Λz⁻¹ — Λz⁻²│ + b₀│(1 — Γ)(1 + 2z⁻¹ + z⁻²)│
+                 ╰                                ╯     ╰                      ╯     ╰                       ╯
+    H_d(z)  =  ———————————————————————————————————————————————————————————————————————————————————————————————
+                 ╭                                ╮     ╭                      ╮     ╭                       ╮
+               a₂│(1 + Γ)z⁻² — (2 + 2Γ)z⁻¹ + 1 + Γ│ + a₁│Λ + Λz⁻¹ — Λz⁻¹ — Λz⁻²│ + a₀│(1 — Γ)(1 + 2z⁻¹ + z⁻²)│
+                 ╰                                ╯     ╰                      ╯     ╰                       ╯
+                                                                   ╭                                 ╮
+       b₂(1 + Γ)z⁻² — b₂(2 + 2Γ)z⁻¹ + b₂(1 + Γ) + b₁Λ — b₁Λz⁻² + b₀│1 + 2z⁻¹ + z⁻² — Γ — 2Γz⁻¹ — Γz⁻²│
+                                                                   ╰                                 ╯
+    =  ———————————————————————————————————————————————————————————————————————————————————————————————
+                                                                   ╭                                 ╮
+       a₂(1 + Γ)z⁻² — a₂(2 + 2Γ)z⁻¹ + a₂(1 + Γ) + a₁Λ — a₁Λz⁻² + a₀│1 + 2z⁻¹ + z⁻² — Γ — 2Γz⁻¹ — Γz⁻²│
+                                                                   ╰                                 ╯
+       ╭               ╮
+       │b₂(1 + Γ) — b₁Λ│z⁻² — b₂(2 + 2Γ)z⁻¹ + b₂(1 + Γ) + b₁Λ + b₀ + 2b₀z⁻¹ + b₀z⁻² — b₀Γ — 2b₀Γz⁻¹ — b₀Γz⁻²
+       ╰               ╯
+    =  —————————————————————————————————————————————————————————————————————————————————————————————————————
+       ╭               ╮
+       │a₂(1 + Γ) — a₁Λ│z⁻² — a₂(2 + 2Γ)z⁻¹ + a₂(1 + Γ) + a₁Λ + a₀ + 2a₀z⁻¹ + a₀z⁻² — a₀Γ — 2a₀Γz⁻¹ — a₀Γz⁻²
+       ╰               ╯
+
+       ╭                          ╮      ╭                       ╮      ╭                          ╮
+       │b₂(1 + Γ) — b₁Λ + b₀ — b₀Γ│z⁻² + │2b₀ — 2b₀Γ — b₂(2 + 2Γ)│z⁻¹ + │b₂(1 + Γ) + b₁Λ + b₀ — b₀Γ│
+       ╰                          ╯      ╰                       ╯      ╰                          ╯
+    =  —————————————————————————————————————————————————————————————————————————————————————————————
+       ╭                          ╮      ╭                       ╮      ╭                          ╮
+       │a₂(1 + Γ) — a₁Λ + a₀ — a₀Γ│z⁻² + │2a₀ — 2a₀Γ — a₂(2 + 2Γ)│z⁻¹ + │a₂(1 + Γ) + a₁Λ + a₀ — a₀Γ│
+       ╰                          ╯      ╰                       ╯      ╰                          ╯
+
+       ╭                           ╮      ╭                       ╮      ╭                           ╮
+       │b₂(1 + Γ) — b₁Λ + b₀(1 — Γ)│z⁻² + │2b₀(1 — Γ) — 2b₂(1 + Γ)│z⁻¹ + │b₂(1 + Γ) + b₁Λ + b₀(1 — Γ)│
+       ╰                           ╯      ╰                       ╯      ╰                           ╯
+    =  ———————————————————————————————————————————————————————————————————————————————————————————————
+       ╭                           ╮      ╭                       ╮      ╭                           ╮
+       │a₂(1 + Γ) — a₁Λ + a₀(1 — Γ)│z⁻² + │2a₀(1 — Γ) — 2a₂(1 + Γ)│z⁻¹ + │a₂(1 + Γ) + a₁Λ + a₀(1 — Γ)│
+       ╰                           ╯      ╰                       ╯      ╰                           ╯
+
+       ╭                           ╮   ╭                       ╮      ╭                           ╮
+       │b₀(1 — Γ) + b₁Λ + b₂(1 + Γ)│ + │2b₀(1 — Γ) — 2b₂(1 + Γ)│z⁻¹ + │b₀(1 — Γ) — b₁Λ + b₂(1 + Γ)│z⁻²
+       ╰                           ╯   ╰                       ╯      ╰                           ╯
+    =  ———————————————————————————————————————————————————————————————————————————————————————————————
+       ╭                           ╮   ╭                       ╮      ╭                           ╮
+       │a₀(1 — Γ) + a₁Λ + a₂(1 + Γ)│ + │2a₀(1 — Γ) — 2a₂(1 + Γ)│z⁻¹ + │a₀(1 — Γ) — a₁Λ + a₂(1 + Γ)│z⁻²
+       ╰                           ╯   ╰                       ╯      ╰                           ╯
+
+        b₀(1 — Γ) + b₁Λ + b₂(1 + Γ)        b₀(1 — Γ) — b₂(1 + Γ)          b₀(1 — Γ) — b₁Λ + b₂(1 + Γ)
+        ——————————————————————————— + 2 ——————————————————————————— z⁻¹ + ——————————————————————————— z⁻²
+        a₀(1 — Γ) + a₁Λ + a₂(1 + Γ)     a₀(1 — Γ) + a₁Λ + a₂(1 + Γ)       a₀(1 — Γ) + a₁Λ + a₂(1 + Γ)
+    =  ———————————————————————————————————————————————————————————————————————————————————————————————————
+                              a₀(1 — Γ) — a₂(1 + Γ)          a₀(1 — Γ) — a₁Λ + a₂(1 + Γ)
+                     1 + 2 ——————————————————————————— z⁻¹ + ——————————————————————————— z⁻²
+                           a₀(1 — Γ) + a₁Λ + a₂(1 + Γ)       a₀(1 — Γ) + a₁Λ + a₂(1 + Γ)
+
+  I don't see how we could simplify more
+  without committing to a less generic analogue prototype ——
+  —— which Robert Bristow-Johnson did.
+  We might come back at this equation and finish the job,
+  once we have resonating filters and parallel processing.
+  In the mean time,
+  the following cheat sheet extends RBJ's topology to any 2-pole prototype:
+
+                             fc            Hz
+    ωc·T  =  2π·fc/f_s  =  ——————  =  2 ————————
+                           f_s/2π       SRATE_PI
+  (see #10 and #11)
+
+             ╭            ╮                  ╭            ╮
+           b₀│1 — cos(ωcT)│ + b₁sin(ωcT) + b₂│1 + cos(ωcT)│
+             ╰            ╯                  ╰            ╯
+    β₀  =  ————————————————————————————————————————————————
+             ╭            ╮                  ╭            ╮
+           a₀│1 — cos(ωcT)│ + a₁sin(ωcT) + a₂│1 + cos(ωcT)│
+             ╰            ╯                  ╰            ╯
+
+                     ╭            ╮     ╭            ╮
+                   b₀│1 — cos(ωcT)│ — b₂│1 + cos(ωcT)│
+                     ╰            ╯     ╰            ╯
+    β₁  =  2 ————————————————————————————————————————————————
+               ╭            ╮                  ╭            ╮
+             a₀│1 — cos(ωcT)│ + a₁sin(ωcT) + a₂│1 + cos(ωcT)│
+               ╰            ╯                  ╰            ╯
+
+             ╭            ╮                  ╭            ╮
+           b₀│1 — cos(ωcT)│ — b₁sin(ωcT) + b₂│1 + cos(ωcT)│
+             ╰            ╯                  ╰            ╯
+    β₂  =  ————————————————————————————————————————————————
+             ╭            ╮                  ╭            ╮
+           a₀│1 — cos(ωcT)│ + a₁sin(ωcT) + a₂│1 + cos(ωcT)│
+             ╰            ╯                  ╰            ╯
+
+                     ╭            ╮     ╭            ╮
+                   a₀│1 — cos(ωcT)│ — a₂│1 + cos(ωcT)│
+                     ╰            ╯     ╰            ╯
+    α1  =  2 ————————————————————————————————————————————————
+               ╭            ╮                  ╭            ╮
+             a₀│1 — cos(ωcT)│ + a₁sin(ωcT) + a₂│1 + cos(ωcT)│
+               ╰            ╯                  ╰            ╯
+
+             ╭            ╮                  ╭            ╮
+           a₀│1 — cos(ωcT)│ — a₁sin(ωcT) + a₂│1 + cos(ωcT)│
+             ╰            ╯                  ╰            ╯
+    α₂  =  ————————————————————————————————————————————————
+             ╭            ╮                  ╭            ╮
+           a₀│1 — cos(ωcT)│ + a₁sin(ωcT) + a₂│1 + cos(ωcT)│
+             ╰            ╯                  ╰            ╯
+
+  ╭───────────────────────────────────────────────────────────────────────────────────╮
+  │ This can look messy at first sight, but many recurring terms can be pre-computed. │
+  │ Cosine and sine can be set first.                                                 │
+  │ Then  1 — cos  and  1 + cos .                                                     │
+  │                                                                                   │
+  │ I've normalised α₀ to 1, so all coefficients share the same denominator.          │
+  │                                                                                   │
+  │ The analogue prototype's transfer function uses the unit-cutoff normalisation,    │
+  │ so there's a strong probability that several analogue coefficients will be = 1.   │
+  │                                                                                   │
+  │ The α coefficients have common terms in their numerator.                          │
+  │                                                                                   │
+  │ For LP filters, you'll likely have:  b₀ = 1  and  b₁ = b₂ = 0 . &c.               │
+  │                                                                                   │
+  │ β₀ = β₂  ...                                                                      │
+  │                                                                                   │
+  │ Looking back at RBJ's cookbook,                                                   │
+  │ it seems that he divided the numerator and the denominator by 2 ——                │
+  │ —— probably to get rid of the factor 2 in β₁ and α₁,                              │
+  │ and to avoid a factor 4 in α₁, due to the topology he's implementing.             │
+  │ This is pure normalisation:                                                       │
+  │ it doesn't break the equality (perhaps better approximation?).                    │
+  ╰───────────────────────────────────────────────────────────────────────────────────╯
+
+  NEEDS TESTING ——
+    ——  but only if you don't trust maths:
+    I've checked each RBJ type against the cheat sheet,
+    and the sole difference (if any) was always the 2/2 normalisation.
+    For low- and high-shelves, RBJ bypasses the normalisation,
+    and our cheat sheet applies verbatim.
+    So I feel relatively safe stating: tested, working.
+    (Because, you know... it's RBJ's Cookbook...)
+
+  /*
+    Normalising every coefficient according to α₀
+    is one possible optimisation —— the one used by RBJ.
+    But we could also normalise the numerator and the denominator separately
+    by factoring out  β₀/α₀ ,
+    and using:  β₁/β₀  and  β₂/β₀  in the denominator,
+    and:  α₁/α₀  and  α₂/α₀  in the numerator.
+    Just make sure that β₀ is non-zero.
+    EDIT:
+      In fact, I've re-re-read the cookbook
+      and RBJ makes this very suggestion in the beginning.
+  */
+  /*
+    About the bad approximation at DC:
+      Apparently, DC wasn't meant as "low-frequency input signal";
+      rather: "low cutoff-frequency".
+      Indeed:
+
+        ωc —> 0    =>    cos(ωcΤ) —> 1
+
+        =>    1 — cos(ωcT) —> #$&?¤§ ~ ε
+
+      Now look at our coefficients and appreciate the disaster.
+      EDIT:
+        While deriving  cot(x/2)  in terms of cosine ans sine,
+        we've already come across what we need to fix this:
+        equations [2] and [3].
+
+        The goal here is to retrieve RBJ's coefficients,
+        so we'll leave them as is.
+        If this doesn't meet your expectations,
+        then I'm deeply sorry.
+
+        To inform you that it happens in two sections.
+  */
+
+  Robert says:
+  " The most straight forward implementation would be the 'Direct Form 1' ".
+  Maybe.
+  DF1 is indeed the raw formula you get after unpacking the transfer function.
+  (Factorise out the z⁻¹ and z⁻² elements and you get TDF2 ——
+  —— see the beginning of #13 or, better yet: #15 if you're interested in DF1).
+  But straightforward for humans means twice the number of previous states in memory for CPUs.
+
+  I'm not interested in the DF1 vs TDF2 controversy.
+  (Although you'll notice that I chose TDF2 ——
+  —— for practical, not ideological reasons:
+  3-line-2-pole filters are convenient and I'm happy with their sound.)
+  RBJ says "most straight forward".
+  Not "mandatory", let alone "eternal"...
+  /*
+    In fact, he adds:
+      "probably both the best and the easiest method
+       to implement in the 56K and other fixed-point
+       or floating-point architectures
+       with a double wide accumulator" ...
+     Meaning: if you're in the late 90's / early 00's, use DF1.
+     He provided free open-source tools to the people.
+     Please, let's not blame him for not walking them through the 4 direct forms in detail.
+     (What kind of weirdo would do that anyway?)
+  */
+  Traditional BLT doesn't inherently come with DF1.
+  RBJ's "cookbook" does.
+  This fake association is the result of massive pavlovian copy/pasting of his work.
+  He gave all the details required to make sense of his formulae ——
+  —— yet people took the name "cookbook" seriously.
+
+  Compare sections #13 and #14.
+  You already know how to implement RBJ filters using TDF2.
+  I'm very happy with TDF2.
+  I strongly doubt this book will ever use any different direct form.
+  Therefore I cannot move on to the next chapter
+  before covering the direct forms we won't be using.
+  Otherwise "never" is the time when you'll get to meet them.
+  (Or "elsewhere" is the place...)
+
+  People have made money out of this cookbook for a decade or two,
+  then they turned to a different fashion trend,
+  and started ungratefully bashing Robert Bristow-Johnson.
+  It's properly disgusting.
+  My first filter was an RBJ filter.
+  (Two generations could wear this T-shirt.)
+  Robert is a working-class hero.
+
+  Look at the denominator of RBJ's transfer functions.
+  What is the coefficient a₀ ——
+  —— if not the instantaneous feedback gain?
+  Ready for blasphemy?
+
+  RBJ filters are ZDF filters.
+
+
+
+===================================================================================================
+#15  DF2, DF1 & TDF1
+===================================================================================================
+
+  //  DF2
+  Direct Form II is occult to me.
+  //  https://en.wikipedia.org/wiki/Digital_biquad_filter#Direct_form_2
+  I understand the math.
+  But it starts with "assume the substitution..." —— why the fuck would I do that?
+  To me it feels like solving the problem requires knowing the solution in advance ——
+  —— top-down thinking trickery, I suppose.
+  It reduces the number of delay blocks.
+  Which is beneficial of course.
+  But why use a convoluted pre-assumption
+  when you have access to simple tools like factorisation?
+  DF2 is presented as a "natural" equation from which TDF2 gets derived.
+  You've seen (#10) how obtaining TDF2 straight from DF1 takes two lines
+  (and doesn't require [n—4] intermediate steps).
+  "Factorised Direct Form I" —— of that I could make sense.
+
+  Ok, I think I've got it.
+  Pardon the anger: I hate not understanding.
+  The idea behind DF2 is: separate the poles from the zeroes:
+
+             b₀ + b₁z⁻¹ + b₂z⁻²             1
+    H(z)  =  ——————————————————  =  ————————————————— ( b₀ + b₁z⁻¹ + b₂z⁻² )
+              1 + a₁z⁻¹ + a₂z⁻²     1 + a₁z⁻¹ + a₂z⁻²
+
+  then:
+                    x            //
+    y_p  =  —————————————————    //  ("p" for "p"oles)
+            1 + a₁z⁻¹ + a₂z⁻²    //
+
+  and:
+
+    y  =  y_p ( b₀ + b₁z⁻¹ + b₂z⁻² )
+
+  whence:
+
+    y_p ( 1  +  a₁ z⁻¹  +  a₂ z⁻² )  =  x
+
+    <=>    y_p  =  x — a₁·y_p·z⁻¹ — a₂·y_p·z⁻²
+
+                =  x + ( —a₁·y_p·z⁻¹ + —a₂·y_p·z⁻² )
+
+  So:
+                                                      //  Just add x to the output
+                                                      //  and we can close the loop:
+    ╭─────────────╮                                   //
+    │ —a₁ y_p z⁻¹ │                          y_p      //    x ──>(+)────────────>o──> y_p
+    │      +      │                           ↓       //          ↑              ↓
+    │ —a₂ y_p z⁻² │                        ┌──┴──┐    //          │           ┌──┴──┐
+    ╰─────────────╯                        │ 1/z │    //          │           │ 1/z │
+           ↑                               └──┬──┘    //          │           └──┬──┘
+           │  —a₁ y_p z⁻¹  ┌─────┐   y_p z⁻¹  ↓       //          │    ┌─────┐   ↓
+          (+)<─────────────┤ —a₁ │<───────────o       //         (+)<──┤ —a₁ │<──o
+           ↑               └─────┘            ↓       //          ↑    └─────┘   ↓
+           │                               ┌──┴──┐    //          │           ┌──┴──┐
+           │                               │ 1/z │    //          │           │ 1/z │
+           │                               └──┬──┘    //          │           └──┬──┘
+           │  —a₂ y_p z⁻²  ┌─────┐   y_p z⁻²  ↓       //          │    ┌─────┐   ↓
+           └───────────────┤ —a₂ │<───────────o       //          └────┤ —a₂ │<──o
+                           └─────┘                    //               └─────┘
+
+  Jolly good, that's half of it.
+  Now:
+
+    y  =  b₀ y_p  +  b₁ y_p z⁻¹  +  b₂ y_p z⁻²
+
+  or:
+                      ┌─────┐
+    y_p ──>o─────────>│ +b₀ ├────────────>(+)——> y
+           ↓          └─────┘ +b₀ y_p      ↑
+        ┌──┴──┐                            │
+        │ 1/z │                            │
+        └──┬──┘                            │
+           ↓ y_p z⁻¹  ┌─────┐ +b₁ y_p z⁻¹  │
+           o─────────>│ +b₁ ├────────────>(+)
+           ↓          └─────┘              ↑
+        ┌──┴──┐                            │
+        │ 1/z │                            │
+        └──┬──┘                            │
+           ↓ y_p z⁻²  ┌─────┐ +b₂ y_p z⁻²  │
+           o─────────>│ +b₂ ├──────────────┘
+                      └─────┘
+  Merging:
+                            y_p    ┌─────┐
+    x ──>(+)──────────>o───────>o─>│ +b₀ ├─>(+)──> y
+          ↑            ↓        ↓  └─────┘   ↑
+          │         ┌──┴──┐  ┌──┴──┐         │
+          │         │ 1/z │  │ 1/z │         │
+          │         └──┬──┘  └──┬──┘         │
+          │   ┌─────┐  ↓        ↓  ┌─────┐   │
+         (+)<─┤ —a₁ │<─o δ    ξ o─>│ +b₁ ├─>(+)
+          ^   └─────┘  ↓        ↓  └─────┘   ^
+          │         ┌──┴──┐  ┌──┴──┐         │
+          │         │ 1/z │  │ 1/z │         │
+          │         └──┬──┘  └──┬──┘         │
+          │   ┌─────┐  ↓        ↓  ┌─────┐   │
+          └───┤ —a₂ │<─o ζ    λ o─>│ +b₂ ├───┘
+              └─────┘              └─────┘
+
+  The points δ and ξ are equivalent (y_p z⁻¹);
+  the points ζ and λ are also equivalent (y_p z⁻²).
+  We can merge more:
+                                               //  y[n]  =  b₀ ψ[n]  +  b₁ ψ[n—1]  +  b₂ ψ[n—2]
+                       ψ  ┌─────┐              //
+    x ──>(+)──────────>o─>│ +b₀ ├─>(+)——> y    //  ψ[n]  =  x[n]  —  a₁ ψ[n—1]  —  a₂ ψ[n—2]
+          ↑            ↓  └─────┘   ↑          //
+          │         ┌──┴──┐         │          //  ψ[n]  needs to be defined before  y[n] :
+          │         │ 1/z │         │          //  otherwise  ψ[n]  in the expression
+          │         └──┬──┘         │          //  of  y[n]  will still be  ψ[n—1] ;
+          │   ┌─────┐  ↓  ┌─────┐   │          //  also  x[n]  is absent from  y[n] 's expression ——
+         (+)<─┤ —a₁ │<─o─>│ +b₁ ├─>(+)         //  —— our output cannot ignore our input.
+          ↑   └─────┘  ↓  └─────┘   ↑          //  When updating  ψ[n] , we use  ψ[n—1] ,
+          │         ┌──┴──┐         │          //  which, at this point, is still equivalent to  ψ[n] .
+          │         │ 1/z │         │          //  So if we write:  ψ₀  =  x  —  a₁ ψ₀  —  a₂ ψ₁,
+          │         └──┬──┘         │          //  ψ₀ on the left hand will mean  ψ[n] ,
+          │   ┌─────┐  ↓  ┌─────┐   │          //  and  ψ[n—1]  on the right hand.
+          └───┤ —a₂ │<─o─>│ +b₂ ├───┘          //  So ψ₀ will take the value of  ψ[n]
+              └─────┘     └─────┘              //  and  ψ[n—1]  will be lost.
+
+  If we write:  ψ₀  =  x — a₁ψ₁ — a₂ψ₂
+  we don't loose information but we also don't update ψ₁ and ψ₂.
+  In fact this expression only means something if they've already been updated.
+  So...
+
+  //  Copy/paste this...
+
+@sample
+  psi2  =  psi1;
+  psi1  =  psi0;
+  psi0  =  in  -  a1 * psi1  -  a2 * psi2;
+   out  =  b0 * psi0  +  b1 * psi1  +  b2 * psi2;
+
+
+  Direct Form II makes sense now.
+  Only the name remains confusing (for me I mean).
+  So I've done some digging and came up with this hypothesis:
+  The numbers 1 and 2 simply mean "came first" and "came second".
+  Then "transposed" means:
+  "obtained by swapping input and output and making the necessary adjustments".
+  /*
+    the name "TDF2" got me confused
+    because I look at discrete differential equations
+    with the Z-transform in mind.
+    Therefore I see one-sample delays as multiplications (by z⁻¹).
+    From this perspective,
+    TDF2 is just a cleaned-up (simplified, factorised) DF1...
+  */
+  Necessary adjustments meaning:
+    #  arrows change direction;
+    #  nodes become plus signs;
+    #  plus signs become nodes;
+    #  minus signs are problematic, that's why they're embedded in the gains.
+
+  //  https://ccrma.stanford.edu/~jos/fp/Transposed_Direct_Forms.html
+
+  We've got the recipe for turning DF1 into TDF1.
+  Ok, let's do just that.
+
+              b₀ + b₁z⁻¹ + b₂z⁻²
+    H(z)  =  ————————————————————
+               1 + a₁z⁻¹ + a₂z⁻²
+
+    <=>    y( 1 + a₁z⁻¹ + a₂z⁻² )  =  x( b₀ + b₁z⁻¹ + b₂z⁻² )
+
+    <=>    y  +  a₁ y z⁻¹  +  a₂ y z⁻²  =  b₀ x  +  b₁ x z⁻¹  +  b₂ x z⁻²
+
+    <=>    y  =  b₀ x  +  b₁ x z⁻¹  +  b₂ x z⁻²  —  a₁ y z⁻¹  —  a₂ y z⁻²
+
+  Ok, this is Direct Form I.
+  The associated algorithm is basically equivalent to the formula
+  (just come up with clever names for previous inputs and outputs) ——
+  —— for instance (copy/paste this...):
+
+@sample
+  out   =  b0 * in  +  b1 * xn_1  +  b2 * xn_2  +  a1 * yn_1  +  a2 * yn_2;
+  xn_2  =  xn_1;
+  xn_1  =  in;
+  yn_2  =  yn_1;
+  yn_1  =  out;
+
+
+  For TFD1 we need a block diagram to swap.
+  Since different time delays have different coefficients,
+  we need to apply the delays before the coefficients.
+  DF1 is the raw, non-simplified form.
+  So if we see four powers of z in the equation,
+  we'll have four 1/z elements in the block diagram.
+
+              ┌─────┐
+    x ───>o──>│ +b₀ ├──> +b₀x       //                         o───> y
+          ↓   └─────┘               //                         ↓
+       ┌──┴──┐                      //                      ┌──┴──┐
+       │ 1/z │                      //                      │ 1/z │
+       └──┬──┘                      //                      └──┬──┘
+    xz⁻¹  ↓   ┌─────┐               //               ┌─────┐   ↓  yz⁻¹
+          o──>│ +b₁ ├──> +b₁xz⁻¹    //    —a₁yz⁻¹ <──┤ —a₁ │<——o
+          ↓   └─────┘               //               └─────┘   ↓
+       ┌──┴──┐                      //                      ┌──┴──┐
+       │ 1/z │                      //                      │ 1/z │
+       └──┬──┘                      //                      └──┬──┘
+    xz⁻²  │   ┌─────┐               //               ┌─────┐   │  yz⁻²
+          └──>│ +b₂ ├──> +b₂xz⁻²    //    —a₂yz⁻² <──┤ —a₂ │<──┘
+              └─────┘                                └─────┘
+
+  We have the five terms of the right—hand equation.
+  We just need to sum them all:
+
+              ┌─────┐
+    x ———>o——>│ +b₀ ├──>(+)────────────>o———> y    //
+          ↓   └─────┘    ↑              ↓          //  So this is Direct Form I's equation in 2D.
+       ┌──┴──┐           │           ┌──┴──┐       //
+       │ 1/z │           │           │ 1/z │       //  Now, in order for us to obtain its transposed form,
+       └──┬──┘           │           └──┬──┘       //  we have to:
+          ↓   ┌─────┐    │    ┌─────┐   ↓          //
+          o──>│ +b₁ ├──>(+)<──┤ —a₁ │<──o          //    #  move x to the right and y to the left;
+          ↓   └─────┘    ↑    └─────┘   │          //
+       ┌──┴──┐           │           ┌──┴──┐       //    #  swap (+) signs and nodes;
+       │ 1/z │           │           │ 1/z │       //
+       └──┬──┘           │           └──┬──┘       //    #  flip every arrow's direction.
+          │   ┌─────┐    │    ┌─────┐   │          //
+          └──>│ +b₂ ├──>(+)<──┤ —a₂ │<──┘          //
+              └─────┘         └─────┘              //
+  Go:
+               ┌─────┐   ψ                         //
+    y <──(+)<──┤ +b₀ │<——o<────────────(+)<── x    //    y  =  b₀ ψ  +  ( ( +b₂ ψ z⁻¹  +  +b₁ ψ ) z⁻¹ )
+          ↑    └─────┘   |              ↑          //
+       ┌──┴──┐           |           ┌──┴──┐       //       =  b₀ ψ  +  b₁ ψ z⁻¹  +  b₂ ψ z⁻²
+       │ 1/z │           |           │ 1/z │       //
+       └──┬──┘           |           └──┬──┘       //    ψ  =  x  +  ( ( —a₂ ψ z⁻¹  +  —a₁ ψ ) z⁻¹ )
+          ↑    ┌─────┐   ↓   ┌─────┐    ↑          //
+         (+)<──┤ +b₁ │<──o──>┤ —a₁ ├──>(+)         //       =  x  —  a₂ ψ z⁻²  —  a₁ ψ z⁻¹
+          ↑    └─────┘   |   └─────┘    ↑          //
+       ┌──┴──┐           |           ┌──┴──┐       //  This equation is strictly equivalent to DF2.
+       │ 1/z │           |           │ 1/z │       //  Apparently, the difference is that we're supposed
+       └──┬──┘           |           └──┬──┘       //  to store four states ——
+          ↑    ┌─────┐   ↓   ┌─────┐    ↑          //  —— one per delay element.
+          └────┤ +b₂ │<──o──>│ —a₂ ├────┘          //  So the coefficients are applied destructively,
+               └─────┘       └─────┘               //  so to speak (I mean write).
+
+  Let's flip the block diagram horizontally
+  and use ζ₁, ζ₂, ζ₃ and ζ₄ instead of ψ:
+
+                             ┌─────┐
+    x ──>(+)────────────>o──>│ +b₀ ├──>(+)──> y    //
+          ↑              │   └─────┘    ↑          //  y  =  ( x + ζ₁z⁻¹ ) · +b₀ + ζ₃z⁻¹
+       ┌──┴──┐           │           ┌──┴──┐       //
+       │ 1/z │           │           │ 1/z │       //  <=>    y[n]  =  b₀( x[n] + ζ₁[n—1] ) + ζ₃[n—1]
+       └──┬──┘           │           └──┬──┘       //
+      ζ₁  ↑    ┌─────┐   ↓   ┌─────┐    |  ζ₃      //  ζ₁  =  ( x + ζ₁z⁻¹ ) · —a₁ + ζ₂z⁻¹
+         (+)<──┤ —a₁ │<──o──>│ +b₁ ├──>(+)         //
+          ↑    └─────┘   │   └─────┘    ↑          //  <=>    ζ₁[n]  =  ζ₂[n—1] —  a₁( x[n] + ζ₁[n—1] )
+       ┌──┴──┐           │           ┌──┴──┐       //
+       │ 1/z │           │           │ 1/z │       //  ζ₂  =  ( x + ζ₁z⁻¹ ) · —a₂
+       └──┬──┘           │           └──┬──┘       //
+      ζ₂  ↑    ┌─────┐   ↓   ┌─────┐    ↑  ζ₄      //  <=>    ζ₂[n]  =  —a₂( x[n] + ζ₁[n—1] )
+          └────┤ —a₂ │<──o──>│ +b₂ ├────┘          //
+               └─────┘       └─────┘
+
+  ζ₂[n]  needs  ζ₁[n—1]  and  ζ₁[n]  needs  ζ₂[n—1] .
+  We need to store one of them in a temporary variable before updating it,
+  so that the other keeps access to its previous state.
+  x[n]  +  ζ₁[n—1]  is present in three expressions.
+  If we start the algorithm by storing  x + ζ₁ ,
+  we'll have  x[n]  +  ζ₁[n—1]  available for all three formulae ——
+  —— if we use a temporary variable, we can update it safely.
+
+    ζ₃  =  ( x + ζ₁z⁻¹ ) · +b₁ + ζ₄z⁻¹
+
+    <=>    ζ₃[n]  =  b₁( x[n] + ζ₁[n—1] ) + ζ₄[n—1]
+
+    ζ₄  =  ( x + ζ₁z⁻¹ ) · +b₂    <=>    ζ₄[n]  =  b₂( x[n] + ζ₁[n—1] )
+
+  The temporary variable just discussed will allow to compute ζ₃ and ζ₄ without issue,
+  as long as ζ₃ gets computed first:
+  indeed ζ₃ requires ζ₄'s previous state, but not vice versa.
+
+  //  Copy/paste this...
+
+@sample
+  tmp    =  in + zeta1;
+  out    =  b0 * tmp  +  zeta3;
+  zeta1  =  zeta2  -  a1 * tmp;
+  zeta2  =  -a2 * tmp;
+  zeta3  =  b1 * tmp  +  zeta4;
+  zeta4  =  b2 * tmp;
+
+
+  Is it even valid?
+
+    y  =  b₀( x + ζ₁z⁻¹ ) + ζ₃z⁻¹    <=>    y — ζ₃z⁻¹  =  b₀( x + ζ₁z⁻¹ )
+
+           y — ζ₃z⁻¹                         y — ζ₃z⁻¹
+    <=>    —————————  =  x + ζ₁z⁻¹    <=>    ————————— — x  =  ζ₁z⁻¹
+              b₀                                b₀
+
+                     y — ( b₁(x + ζ₁z⁻¹) + ζ₄z⁻¹ )z⁻¹ — b₀x
+    <=>    ζ₁z⁻¹  =  ——————————————————————————————————————
+                                       b₀
+
+                     y — ( b₁(x + ζ₁z⁻¹) + { b₂(x + ζ₁z⁻¹) }z⁻¹ )z⁻¹ — b₀x
+    <=>    ζ₁z⁻¹  =  —————————————————————————————————————————————————————
+                                               b₀
+
+    <=>    b₀ζ₁z⁻¹  =  y — { b₁x + b₁ζ₁z⁻¹ + (b₂x + b₂ζ₁z⁻¹)z⁻¹ }z⁻¹ — b₀x
+
+    <=>    b₀ζ₁z⁻¹  =  y — ( b₁x + b₁ζ₁z⁻¹ + b₂xz⁻¹ + b₂ζ₁z⁻² )z⁻¹ — b₀x
+
+    <=>    b₀ζ₁z⁻¹  =  y — b₁xz⁻¹ — b₁ζ₁z⁻² — b₂xz⁻² — b₂ζ₁z⁻³ — b₀x
+
+    <=>    b₀ζ₁z⁻¹ + b₁ζ₁z⁻² + b₂ζ₁z⁻³  =  y — b₀x — b₁xz⁻¹ — b₂xz⁻²
+
+    <=>    ζ₁z⁻¹( b₀ + b₁z⁻¹ + b₂z⁻² )  =  y — x( b₀ + b₁z⁻¹ + b₂z⁻² )
+
+                     y — x( b₀ + b₁z⁻¹ + b₂z⁻² )             y
+    <=>    ζ₁z⁻¹  =  ———————————————————————————  =  —————————————————— — x
+                         b₀ + b₁z⁻¹ + b₂z⁻²          b₀ + b₁z⁻¹ + b₂z⁻²
+
+
+    ζ₁z⁻¹  =  { ζ₂z⁻¹ — a₁(x + ζ₁z⁻¹) }z⁻¹  =  ζ₂z⁻² — a₁xz⁻¹ — a₁ζ₁z⁻²
+
+    <=>    ζ₁z⁻¹ + a₁ζ₁z⁻²  =  ζ₂z⁻² — a₁xz⁻¹
+
+    <=>    ζ₁z⁻¹( 1 + a₁z⁻¹ )  =  { —a₂(x + ζ₁z⁻¹) }z⁻² — a₁xz⁻¹
+
+                               =  —a₂xz⁻² — a₂ζ₁z⁻³ — a₁xz⁻¹
+
+    <=>    ζ₁z⁻¹( 1 + a₁z⁻¹ ) + a₂ζ₁z⁻³  =  —x( a₁z⁻¹ + a₂z⁻² )
+
+    <=>    ζ₁z⁻¹( 1 + a₁z⁻¹ + a₂z⁻² )  =  —x( a₁z⁻¹ + a₂z⁻² )
+
+                        x( a₁z⁻¹ + a₂z⁻² )
+    <=>    ζ₁z⁻¹  =  — ———————————————————
+                        1 + a₁z⁻¹ + a₂z⁻²
+
+                   y                    x( a₁z⁻¹ + a₂z⁻² )
+     =>    —————————————————— — x  =  — ——————————————————
+           b₀ + b₁z⁻¹ + b₂z⁻²           1 + a₁z⁻¹ + a₂z⁻²
+
+                    y                 x( a₁z⁻¹ + a₂z⁻² )
+    <=>    ——————————————————  =  x — ——————————————————
+           b₀ + b₁z⁻¹ + b₂z⁻²         1 + a₁z⁻¹ + a₂z⁻²
+
+                                  x( 1 + a₁z⁻¹ + a₂z⁻² ) — x( a₁z⁻¹ + a₂z⁻² )
+                               =  ———————————————————————————————————————————
+                                              1 + a₁z⁻¹ + a₂z⁻²
+
+                   y              x + a₁xz⁻¹ + a₂xz⁻² — a₁xz⁻¹ — a₂xz⁻²
+    <=>    ——————————————————  =  —————————————————————————————————————
+           b₀ + b₁z⁻¹ + b₂z⁻²              1 + a₁z⁻¹ + a₂z⁻²
+
+                                         x
+                               =  —————————————————
+                                  1 + a₁z⁻¹ + a₂z⁻²
+
+                     1                       1
+    <=>    y ——————————————————  =  x —————————————————
+             b₀ + b₁z⁻¹ + b₂z⁻²       1 + a₁z⁻¹ + a₂z⁻²
+
+            y      b₀ + b₁z⁻¹ + b₂z⁻²
+    <=>    ———  =  ——————————————————  =  H(z)
+            x       1 + a₁z⁻¹ + a₂z⁻²
+
+  What was the question again?
+  Oh yeah: is it even valid? —— Yep.
+  BUT: TDF1 is a nightmare.
+  It could be split in two halves (left and right) just like DF2.
+  Which means:
+  it also separates the poles from the zeroes ——
+  —— the numerator from the denominator.
+  I wouldn't recommend using Transposed Direct Form I
+  or Direct Form II.
+  The pass-band magnitude is usually a factor 1.
+  Which means that the numerator and the denominator
+  compensate each other to find equilibrium at unity.
+  If you split them,
+  you'll likely multiply a very big number with a very small number
+  (or the other way around)
+  just to get a factor 1...
+  Unless your design somehow has a numerator and a denominator
+  both close to equality across the whole spectrum ——
+  —— I don't see how this can be good for numeral approximation.
+
+
+  Nomenclature reform proposition
+  (working-class "Form reform act"):
+
+     DF1  <———  "Raw form"
+    TDF2  <———  "Factorised raw form"
+    TDF1  <———  "Split form"
+     DF2  <———  "Factorised split form"
+
+  Now THAT makes sense!
+  Don't worry: I'll stick to TDF2 and keep calling it TDF2.
+
+
+
+===================================================================================================
+#16  All shall pass
+===================================================================================================
+
+  You have reached the end of the chapter with no end.
+  Your tenacity is about to get rewarded:
+  I've promised you an All-pass filter...
+  We're doing a multimode filter.
+  Remember (Chapter V) how there are actually two possible AP?
+  Our filter will have both, and LP, and HP.
+
+                ┌────────────────────>(+)──> y₄    //
+                │                      ↑ —         //  y₁ is the High—pass output.
+                o───> y₁               │           //
+                ↑                      │           //  y₂ is the Low—pass output.
+                │   ┌────┐   ┌─────┐   │           //
+    x ──>(+)───>o——>│ ωc ├──>│ 1/s ├──>o───> y₂    //  y₃  =  LP — HP
+          ↑ —   |   └────┘   └─────┘   │           //  is the "regular" All—pass output.
+          │     ↓ —                    │           //
+          o───>(+)──> y₃               │           //  y₄  =  HP — LP
+          ↑                            │           //  is the "working—class" All—pass output.
+          │                            │           //
+          └────────────────────────────┘           //
+
+  Let's trapezoise this MOFO (Mixture-Optimised-Four-Output).
+
+                ┌──────────────────────────>(+)──> y₄    //  ζ  =  y₁·ωc·T/2 + y₂
+                │                            ↑ —         //
+                o———> y₁                     │           //  <=>    ζ — y₂  =  y₁·ωc·T/2
+                ↑                            │           //
+                │   ┌────────┐               │           //  y₂  =  y₁·ωc·T/2 + ζz⁻¹
+    x ──>(+)───>o──>│ ωc T/2 ├──>o───>(+)<───o───> y₂    //
+          ↑ —   │   └────────┘   │     ↑     │           //  <=>    y₂ — ζz⁻¹  =  y₁·ωc·T/2
+          │     ↓ —              │  ┌──┴──┐  │           //
+          o────>o──> y₃          │  │ 1/z │  │           //   =>    ζ — y₂  =  y₂ — ζz⁻¹
+          ↑                      │  └──┬──┘  │           //
+          │                      │     |     ↓           //  <=>    ζ  =  y₂ — ζz⁻¹ + y₂
+          │                      └───>(+)<───o           //
+          │                            ζ     │           //  <=>    ζ  =  2y₂ — ζz⁻¹
+          └──────────────────────────────────┘           //
+
+    y₁  =  x — y₂    <=>    x  =  y₁ + y₂
+
+    <=>   y₂  =  (x — y₂)ωc·T/2 + ζz⁻¹  =  x·ωc·T/2 — y₂·ωc·T/2 + ζz⁻¹
+
+    <=>    y₂ + y₂·ωc·T/2  =  x·ωc·T/2 + ζz⁻¹
+
+    <=>   y₂( 1 + ωc·T/2 )  =  x·ωc·T/2 + ζz⁻¹
+
+                  x·ωc·T/2 + ζz⁻¹
+    <=>    y₂  =  ———————————————
+                    1 + ωc·T/2
+
+    y₃  =  y₂ — y₁  =  y₂ — (x — y₂)  =  y₂ — x + y₂
+
+        =  2y₂ — x
+
+    y₄  =  y₁ — y₂  =  —( y₂ — y₁ )  =  —y₃
+
+
+  //  Copy/paste this...
+
+@init
+  SRATE_PI  =  SRATE / $pi;
+
+@slider
+  g1  =  tan(Hz / SRATE_PI);            //  Hz is the cutoff in Hertz.
+  g2  =  1 / (1 + g1);
+
+@sample
+   yLP  =  (g1 * in  +  delta) * g2;
+   tmp  =  2 * yLP;
+  zeta  =  tmp  -  zeta;
+   yHP  =  in  -  yLP;
+  yAP1  =  tmp  -  in;                  //  or:  yAP1  =  yLP  -  yHP;
+  yAP2  =  -1 * yAP1;                   //  or:  yAP2  =  yHP  -  yLP;
+
+  [needs bode plots]
+  [[does it?]]
+
+
+
+===================================================================================================
+#17  1-pole RBJ
+===================================================================================================
+
+  [[NEEDS  1 — cos(ωc·T)  FIX  =>  REBOOT?]]
+
+  When I started implementing filters in DSP algorithms, all I knew was RBJ.
+  And I understood shit about the math.
+  So copy/paste or pass...
+  The "cookbook" covers pretty much all the filter types I knew,
+  as long as they were linear biquads (order 2).
+  Which means that my cascades had to be of even order.
+  Which was very frustrating.
+  Let's fix that.
+
+  A generic 1-pole analogue transfer function,
+  in unit-cutoff normalisation,
+  looks like:
+                b₁s' + b₀
+    H_a(s')  =  —————————
+                a₁s' + a₀
+
+  Recalling:
+                                                    1 — z⁻¹
+    RBJ{s'}  =  BLT{s}·j/BLT{jωc}  =  cot(ωc·T/2) · ———————
+                                                    1 + z⁻¹
+                    sin(ωc·T)(1 — z⁻¹)
+             =  ——————————————————————————
+                { 1 — cos(ωc·T) }(1 + z⁻¹)
+
+  Then:
+
+    H_d(z)  =  RBJ{H_a(s')}  =  H_a( RBJ{s'} )
+
+
+               sin(ωcT)(1 — z⁻¹)
+        b₁ ————————————————————————— + b₀
+           { 1 — cos(ωcT) }(1 + z⁻¹)
+    =  ———————————————————————————————————
+               sin(ωcT)(1 — z⁻¹)
+        a₁ ————————————————————————— + a₀
+           { 1 — cos(ωcT) }(1 + z⁻¹)
+
+
+            sin(ωcT) — sin(ωcT)z⁻¹        { 1 — cos(ωcT) }(1 + z⁻¹)
+        b₁ ————————————————————————— + b₀ —————————————————————————
+           { 1 — cos(ωcT) }(1 + z⁻¹)      { 1 — cos(ωcT) }(1 + z⁻¹)
+    =  —————————————————————————————————————————————————————————————
+            sin(ωcT) — sin(ωcT)z⁻¹        { 1 — cos(ωcT) }(1 + z⁻¹)
+        a₁ ————————————————————————— + a₀ —————————————————————————
+           { 1 — cos(ωcT) }(1 + z⁻¹)      { 1 — cos(ωcT) }(1 + z⁻¹)
+
+
+       b₁sin(ωcT) — b₁sin(ωcT)z⁻¹ + b₀( 1 + z⁻¹ — cos(ωcT) — cos(ωcT)z⁻¹ )
+    =  ———————————————————————————————————————————————————————————————————
+       a₁sin(ωcT) — a₁sin(ωcT)z⁻¹ + a₀( 1 + z⁻¹ — cos(ωcT) — cos(ωcT)z⁻¹ )
+
+       b₁sin(ωcT) — b₁sin(ωcT)z⁻¹ + b₀ + b₀z⁻¹ — b₀cos(ωcT) — b₀cos(ωcT)z⁻¹
+    =  ————————————————————————————————————————————————————————————————————
+       a₁sin(ωcT) — a₁sin(ωcT)z⁻¹ + a₀ + a₀z⁻¹ — a₀cos(ωcT) — a₀cos(ωcT)z⁻¹
+
+       { b₀ — b₀cos(ωcT) + b₁sin(ωcT) } + { b₀ — b₀cos(ωcT) — b₁sin(ωcT) }z⁻¹
+    =  ——————————————————————————————————————————————————————————————————————
+       { a₀ — a₀cos(ωcT) + a₁sin(ωcT) } + { a₀ — a₀cos(ωcT) — a₁sin(ωcT) }z⁻¹
+
+       b₀{ 1 — cos(ωcT) } + b₁sin(ωcT) + { b₀( 1 — cos(ωcT) ) — b₁sin(ωcT) }z⁻¹
+    =  ————————————————————————————————————————————————————————————————————————
+       a₀{ 1 — cos(ωcT) } + a₁sin(ωcT) + { a₀( 1 — cos(ωcT) ) — a₁sin(ωcT) }z⁻¹
+
+
+        b₀{ 1 — cos(ωcT) } + b₁sin(ωcT)   b₀{ 1 — cos(ωcT) } — b₁sin(ωcT)
+        ——————————————————————————————— + ——————————————————————————————— z⁻¹
+        a₀{ 1 — cos(ωcT) } + a₁sin(ωcT)   a₀{ 1 — cos(ωcT) } + a₁sin(ωcT)
+    =  ——————————————————————————————————————————————————————————————————————
+                          a₀{ 1 — cos(ωcT) } — a₁sin(ωcT)
+                      1 + ——————————————————————————————— z⁻¹
+                          a₀{ 1 — cos(ωcT) } + a₁sin(ωcT)
+
+           b₀{ 1 — cos(ωcT) } + b₁sin(ωcT)
+    β₀  =  ———————————————————————————————
+           a₀{ 1 — cos(ωcT) } + a₁sin(ωcT)
+
+           b₀{ 1 — cos(ωcT) } — b₁sin(ωcT)
+    β₁  =  ———————————————————————————————
+           a₀{ 1 — cos(ωcT) } + a₁sin(ωcT)
+
+           a₀{ 1 — cos(ωcT) } — a₁sin(ωcT)
+    α₁  =  ———————————————————————————————
+           a₀{ 1 — cos(ωcT) } + a₁sin(ωcT)
+
+
+  [ IN PROGRESS]

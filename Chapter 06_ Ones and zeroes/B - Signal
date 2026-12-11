@@ -1,0 +1,526 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                    Chapter VI: Ones and zeroes
+                                              part  B
+###################################################################################################
+/*          "Streaming through the starlit sky                                                   */
+/*           Travelling by telephone                                                             */
+/*           Hey ho, here we go                                                                  */
+/*           Ever so high."                                                                      */
+/*                                                            ——  Syd Barrett (Flaming)          */
+===================================================================================================
+#03  Vaticinium ex eventu (1/2)
+===================================================================================================
+
+  Let's express the process of sampling using grown-up maths.
+  Paul Dirac's delta function
+  //  Chapter V, part B, or C... Coming soon -ish.
+  has the ability to collapse all terms in an integral,
+  and only keep a unit-square at the origin.
+  Well not exactly a square, a rectangle of horizontal side dt (or dx or whatever),
+  and vertical side  1/dt .
+  The area is  dt(1/dt) = dt/dt = 1 , which indeed reduces to a unit-square.
+  There are several ways of conceiving and defining it;
+  so let's recall our definition:
+
+    δ(t ≤ —dt)  =  0
+
+    δ(0)  =  1/dt
+
+    δ(t > 0)  =  0
+
+        ╭    0
+        │   ⌠
+        │   | δ(t)dt  =  δ(0)dt  =  dt/dt  =  1
+        │   ⌡
+        │   —dt
+    =>  ┤
+        │   +∞            0
+        │   ⌠            ⌠
+        │   | δ(t)dt  =  | δ(t)dt  =  1
+        │   ⌡            ⌡
+        ╰   —∞           —dt
+
+  Looks like the perfect sampler.
+  Thanks to our re-parametrised zero (Chapter V),
+  we get the ready impulse at zero.
+  (Meaning: we can use this left Riemann sum,
+  while keeping pretending to only ever use right Riemann sums.)
+  ((Call it latency compensation.))
+
+  Now if T is our sampling period,
+  then we get samples at integer multiples of T:  t = nT .
+  Not just zero.
+  Since:
+
+    t  =  nT    <=>    t — nT  =  0
+
+  using  t — nT  instead of t in our Dirac sampler will produce an impulse at  t = nT .
+  Now we need to define n.
+  Well it's just any integer. Or rather all integers.
+  Let's go brute-force:
+  how do we know that t is an integer multiple of T?
+  We test all of them:
+
+    +∞               ╭  1/dt  if  t = t  mod T
+     ∑ δ(t — nT)  =  ┤
+    n=—∞             ╰     0  otherwise
+
+  This function is called a Dirac comb,
+  //  https://en.wikipedia.org/wiki/Dirac_comb
+  and notated:
+
+              +∞
+    Ш_T(t)  =  ∑ δ(t — nT)
+              n=—∞
+
+  It has other names, amongst which: "Sha function",
+  after the cyrillic letter serving as its symbol,
+  chosen for its visual resemblance with a comb.
+  (Sometimes III is used instead of Ш.)
+  ((Comb because in the time domain, the impulse train looks like a comb.))
+
+  /*
+    Since:
+
+      t  =  nT    <=>    t/T  =  n
+
+      <=>    t/T — n  =  0
+
+    we could use the basic version:  Ш(t/T) .
+  */
+
+  Now if  x(t)  is our analogue (pre-sampling) signal,
+  and we multiply it with our Dirac comb,
+  we get:
+                      +∞
+    x(t)Ш(t/T)  = x(t) ∑ δ(t/T — n)
+                      n=—∞
+
+                   ╭  x(t)/dt  if  t/T ϵ ±N
+                =  ┤
+                   ╰        0  if not
+
+                  +∞
+                =  ∑ x(nT)δ(t/T — n)
+                  n=—∞
+
+  Since t is constant inside the infinite sum,
+  Paul Dirac's delta function guarantees that the output is always  x(nT)/dt  (if not zero),
+  with  nT = T·floor(t/T) .
+
+  This division by dt is annoying.
+  Integrating over time could give us a Fourier transform and bare useful data;
+  but we would be varying t, whose being constant is what holds the equations together.
+  It would take all real values, which includes all integers, so all values of n.
+  The infinite sum would stop comparing t and T and start accumulating infinite non-zero values.
+  The integral might blow up. The derivation might lead nowhere.
+  Six might turn out to be nine. All the hippies might cut off all their hair.
+  I don't mind. I don't care.
+  This all sounds far better than giving up.
+
+  Let's call our sampled signal  y(t) .
+  And let's be super optimistic and declare this upcoming Fourier transform:
+  the Fourier transform of  y(t) .
+  And let's call it  Y(ω) .
+  Let's also do things normally for once and use an infinitely small dω,
+  so that  π/dω = ∞  and the integration goes to infinity in both directions.
+  (At this point we're testing stuff, the femtoscope would likely just add noise,
+  non-significant digits.)
+  ((EDIT: bad move. Never mind, let's crash before we fix.))
+
+             +∞
+             ⌠
+    Y(ω)  =  | x(t)Ш(t/T)exp(—jωt)dt
+             ⌡
+             —∞
+
+             +∞
+             ⌠ +∞
+          =  |  ∑ x(nT)δ(t/T — n)exp(—jωt)dt
+             ⌡ n=—∞
+             —∞
+
+  Guido to the rescue?
+  ////  Sum inside
+  The integral will swipe the full real axis and have t take all real values.
+  If the value taken is not an integer multiple of T,
+  the inner sum outputs zero;
+  if it is, it outputs one term.
+  So the full equation has one term per possible integer —— somewhat defined infinity...
+  ////  Sum outside
+  At each step: the sum will attribute one value to n.
+  It will be constant inside the integral.
+  Then  t = nT  will have a unique solution.
+  So one term per sum step.
+  One step per possible integer —— somewhat defined infinity...
+
+  Both cases output all possible  x(nT)exp(—jωnT) ,
+  where the only variable is n;
+  plus a shit-ton of zeroes.
+
+  A Fubini-swap will mainly re-arrange these zeroes:
+  instead of shared between the sum and the integral,
+  they'll all be in the integral.
+  Whatever the result is, it's one and the same.
+
+                     +∞
+            +∞       ⌠
+    Y(ω)  =  ∑ x(nT) | δ(t/T — n)exp(—jωt)dt
+            n=—∞     ⌡
+                     —∞
+            +∞
+          =  ∑ x(nT)exp(—jωnT)
+            n=—∞
+
+            +∞
+          =  ∑ x(nT)exp(—j2πnTf)
+            n=—∞
+
+  Ok stop.
+  We're in the frequency domain: f is the variable and T is a constant.
+  It's wired in reverse and deeply disturbing;
+  but this is a Fourier series.
+  /*
+    Temporarily take  2πT = ω₀  and  f = t .
+    Then:
+
+      +∞                 +∞
+       ∑ exp(—j2πnTf)  =  ∑ exp(—jnω₀t)
+      n=—∞               n=—∞
+
+            +∞ ╭                          ╮
+      =  1 + ∑ │ exp(—jnω₀t) + exp(jnω₀t) │
+            n=1╰                          ╯
+
+               +∞
+      =  DC + 2 ∑ cos(nω₀t)
+               n=1
+
+    Do you see it now?
+    (Reverse all substitutions.)
+  */
+  A periodic motif repeated in infinitu.
+  That's our spectrum.
+  It repeats itself forever across frequencies.
+  Its fundamental what's-usually-a-frequency-but-here-in-fact-is-a-period
+  is T, the sampling period.
+  Its period is the sampling frequency.
+  Wired in reverse and deeply disturbing... Have we broken something?
+
+  [_DESMOS_HERE_]
+
+  Let's test two frequencies:  f₁ , and  f₂  =  f₁ + k·f_s  =  f₁ + k/T .
+  (k is an integer.)
+
+               +∞
+    Y(2πf₁)  =  ∑ x(nT)exp(—j2πnTf₁)
+               n=—∞
+
+               +∞
+    Y(2πf₂)  =  ∑ x(nT)exp( —j2πnT(f₁ + k/T) )
+               n=—∞
+
+               +∞
+             =  ∑ x(nT)exp( —j2πnTf₁ — j2πnTk/T)
+               n=—∞
+
+               +∞
+             =  ∑ x(nT)exp(—j2πnTf₁)exp(—j2πnk)
+               n=—∞
+
+  nk  is a product of integers, so also an integer,
+  so:
+
+    2πnk  mod 2π  =  0
+
+  and since:
+
+    exp(—j2πnk)  =  cos(2πnk) — j·sin(2πnk)
+
+                 =  cos(0) — j·sin(0)
+
+                 =  1
+  Then:
+
+    Y(2πf₁)  =  Y(2πf₂)
+
+  So yes: this series is broken.
+  Because assuming this somehow converges ——
+  —— very high frequency having very low energy, oscillations cancelling happily, who knows? ——
+  this is nonsensical: our amplitude is blended with a pseudo-infinity of parasites.
+  They're called aliasing artefacts.
+  They're what happens when you try sampling over Harry Nyquist's frequency we found earlier.
+  That's  f_s/2 .
+  So what if  f₂  =  f₁ + k·f_s/2  =  k/2T ?
+  (k is still an integer.)
+
+    exp(—j2πnTf₂)  =  exp( —j2πnT(f₁ + k/2T) )
+
+                   =  exp(—j2πnTf₁)exp(—j2πnTk/2T)
+
+                   =  exp(—j2πnTf₁)exp(—jπ)ⁿᵏ
+
+                   =  exp(—j2πnTf₁)(—1)ⁿᵏ
+  So:
+
+    Y(2πf₂)  =  ±Y(2πf₁)
+
+  Ok, so let's assume that our original  x(t)  had properly been filtered,
+  so that its spectrum is contained inside zero and Nyquist,
+  and it thus satisfies the Nyquist criterion.
+  Then our sampled spectrum still repeats itself,
+  but it's no longer polluted with aliasing artefacts.
+  The discontinuities introduced by the sampling process have generated harmonics,
+  but they're at least ±f_s away.
+  So integer multiples of the sample rate alias at zero (DC),
+  thus becoming the center of the next (or previous) bilateral motif,
+  which is f_s long, so that its bottom partial is ±f_s/2 (Nyquist) below (or above) that.
+  So if our spectrum stops at Nyquist,
+  it stops exactly where the melting pot would have begun.
+  We've polluted infinite irrelevant spectral bands,
+  but since they were previously empty, pollution doesn't go the other way around.
+
+  Let's express Nyquist in rad/s.
+
+    ω_s  =  2πf_s  =  2π/T
+
+    Nyquist  =  ω_s/2  =  (2π/T)/2  =  π/T
+
+  So in the initial  x(t) , we had:  X(ω > π/T) = X(ω < —π/T) = 0 .
+  If  x(t)  is our pre-sampling analogue signal's inverse Fourier transform,
+  then:
+             +π/T
+             ⌠               dω
+    x(t)  =  | X(ω)exp(jωt) ————
+             ⌡               2π
+             —π/T
+
+                    +π/T
+                    ⌠                dω
+    =>    x(nT)  =  | X(ω)exp(jωnT) ————
+                    ⌡                2π
+                    —π/T
+  and:
+                  +π/T
+              +∞  ⌠                dω
+    Y(ω_p)  =  ∑  | X(ω)exp(jωnT) ———— exp(—j ω_p nT)
+             n=—∞ ⌡                2π
+                  —π/T
+
+                  +π/T
+              +∞  ⌠        ╭             ╮  dω
+            =  ∑  | X(ω)exp│j(ω — ω _p)nT│ ————
+             n=—∞ ⌡        ╰             ╯  2π
+                  —π/T
+
+  Fubini-swap?
+  /*
+    Before that: look at the integral.
+    —ω_p offsets the zero, like a phase shift but in the frequency domain,
+    where  —ω_p·T = —2π·f_p·T  is analogous to  φ = —ωt₀ = —2πft₀  in the time domain.
+    Whenever:
+
+      ω  >  π/T    <=>    ω — ω_p  >  π/T — ω_p
+
+      <=>    f — f_p  >  1/2T — f_p
+
+      <=>    f  >  f_s/2
+
+      <=>    f — f_s  >  —f_s/2
+
+      <=>    ω — ω_s  >  —π/T
+
+      <=>    ω — ω_p — ω_s  >  —π/T — ω_p
+
+    we're back in the integration span from the other end.
+    Flip the signs and it bounces in the other direction.
+    Look again at the integral:
+    you should see the aliasing mirror effect as a ping-pong game,
+    the long s is the table, each boundary is a player, ω is the ball.
+    Except, not exactly.
+    The ping-pong analogy is not mine, it's quite common.
+    But here the ball doesn't bounce back from player 2 to player 1,
+    when it reaches player 2, it teleports back to player 1 instantaneously,
+    or whatever the word should become in the frequency domain...
+    (DC-offsetly? 1/0 => forneverly?..)
+    You're watching the discontinuity of the modulo function (a sawtooth wave).
+    And our perception, along with bilateral Fourier,
+    forbidding to perceive negative frequencies as such,
+    the result is the absolute value of a sawtooth wave: a triangle wave.
+    Basically:  arccos( cos(f) ) .
+    /*
+      Sorry, can't resist:
+      when the modulus is infinite,
+      a bilateral modulo function, (e.g.: our Working-class modulus fix),
+      is continuous on the Riemann sphere.
+
+      More generally: the discontinuity of modulo,
+      or  tan(x) , or  cot(x) , or sec(x) , or  csc(x) ...
+      disappears if your time axis is a loop.
+    */
+  */
+  //  Fubini-swap
+  ////  Integral inside
+  Inside the integral, all there is is a complex sinusoid.
+  Each term's absolute value (real and imaginary part alike) will never exceed  X(ω₁)dω₁/2π .
+  And the span is finite.
+  So the integral outputs a finite value. It may be huge, but still finite.
+  With dω infinitesimal, it may not even be huge.
+  Then the sum stacks one declination of this finite potentially huge stuff per possible integer.
+  ////  Sum inside
+  Now we stack all integer declinations for one value of ω,
+  and over, and over... until the upper bound is reached.
+  We get each integer declination of possible value inside our span.
+  Ok, same.
+  Basically: two sums in a 2-dimension table, rows are finite, columns are infinite.
+  Turn the table by π/4, now rows are infinite and columns are finite,
+  but still the same table with all its cells.
+
+               +π/T
+               ⌠     +∞    ╭            ╮  dω
+    Y(ω_p)  =  | X(ω) ∑ exp│j(ω — ω_p)nT│ ————
+               ⌡     n=—∞  ╰            ╯  2π
+               —π/T
+
+  Ok, now the sum is yet another Fourier series.
+  This time with unit- and therefore equal amplitudes,
+  so we're stacking real cosines with peak amplitude = 2 and phase = 0,
+  (still in the frequency domain).
+  /*
+    //  In case you don't see it:
+    Let  ω₃  =  ω — ω_p  =  2πf₃ .
+    Then:
+
+      +∞    ╭            ╮    +∞
+       ∑ exp│j(ω — ω_p)nT│  =  ∑ exp(j2πnTf₃)
+      n=—∞  ╰            ╯    n=—∞
+
+             ╭ exp(j2πTf₃)  ╮   ╭ exp(j2π2Tf₃)  ╮   ╭ exp(j2π3Tf₃)  ╮
+      =  1 + ┤      +       ├ + ┤       +       ├ + ┤       +       ├ + ...
+             ╰ exp(—j2πTf₃) ╯   ╰ exp(—j2π2Tf₃) ╯   ╰ exp(—j2π3Tf₃) ╯
+
+            +∞ ╭                             ╮
+      =  1 + ∑ │exp(j2πnTf₃) + exp(—j2πnTf₃) │
+            ⁿ⁼¹╰                             ╯
+
+              +∞
+      =  1 + 2 ∑ cos(2πnTf₃)
+              ⁿ⁼¹
+  */
+  But let's leave it in exponential form.
+  Because it weirdly resemble the inverse Fourier transform of Paul Dirac's delta function.
+  Look:
+                         +∞
+                         ⌠
+    Δ(ω)  =  F{δ(t)}  =  | δ(t)exp(—jωt)dt  =  e⁰dt/dt  =  1
+                         ⌡
+                         —∞
+                           +∞
+                           ⌠           dω
+    δ(t)  =  F⁻¹{Δ(ω)}  =  | exp(jωt) ————
+                           ⌡           2π
+                           —∞
+  is basically:
+
+    +∞
+     ∑ exp(j2πnTf₃)
+    n=—∞
+
+  where the differential would be missing,
+  and zeroes would be stuffed between non-integer multiples of T.
+  So a Riemann sum with non-infinitesimal differential T,
+  lacking a factor T.
+  So there's a solid probability that this sum can be expressed in terms of  δ(T) ,
+  or perhaps with some other variable.
+  Dividing by T is quite trivial. But how do we stuff the zeroes in the integral?
+  Whenever  f₃ = 1/T = f_s :
+
+    2πnTf₃  mod 2π  =  2πn  mod 2π  =  0
+
+    =>    exp(j2πnTf₃)  =  exp(0)  =  1
+
+  (or cos(0) = 1 ).
+  So we're stacking an infinity of 1 at each integer multiple of the sampling rate.
+  (Offset by ω_p in rad/s or f_p in Hz.)
+  /*
+    If we want to remain true to the grid-resolution u-ι framework introduced in Chapter I,
+    where differentials are treated like regular numbers,
+    I'd better pause and clarify:
+    infinity here is a limit representing the the maximal time in our current workflow.
+    Say the sum goes from —N to +N, then:
+
+      2NT  =  2π/dω    <=>    N  =  π/dωT
+
+    Since dω tends to zero, this tends to infinity.
+    (Also: 2N, not  2N + 1 , because right Riemann sum.)
+    I'll keep infinity for convenience, but since we've defined  δ(0) = 1/dt ,
+    while it's classically defined as infinity (the limit when dt tends to zero),
+    some apparent paradoxes might pop up,
+    but they would solely be notation slop and not broken logic (hopefully).
+  */
+  These infinite spikes sure remind of the Dirac comb from earlier.
+  The question is: what's between the spikes?
+  Bilateral symmetrical stack of complex sinusoids cancels sine because odd.
+  So this is a stack of cosines (also, we've actually checked algebraically).
+  Cosine has a second extremum mid-period:  cos(π) = —1 ,
+  but since half the harmonics are odd and half are even,
+  the middle of the fundamental will alternate between plus and minus one at each harmonic;
+  it averages to zero.
+  Infinite partials means that every harmonic is also a fundamental,
+  e.g. there will be 11, and 22, and 33, &c.
+  So all mid-periods will average to zero.
+  Infinite partials also means that all possible middles will exist.
+  Apparently: nothing between the spikes: they're infinitely tall and infinitely thin.
+  In our current framework that would be dω wide, and 1/dω high.
+  That last comment shouldn't have been a comment:
+  If  N = π/dωT , and our spikes are  2N = 2π/dωT  high,
+  that's  δ(something)2π/T ...
+
+  Still: how do we stuff the zeroes in the inverse Fourier transform of the delta function?
+
+
+
+===================================================================================================
+#04  Commercial break
+===================================================================================================
+
+  [IN_PROGRESS]
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "τὸ μὲν γὰρ αὐτοῦ γέγονε καὶ οὐκ ἔστιν,                                              */
+/*           τὸ δὲ μέλλει καὶ οὔπω ἔστιν.                                                        */
+/*           ἐκ δὲ τούτων καὶ ὁ ἄπειρος καὶ ὁ ἀεὶ λαμβανόμενος χρόνος σύγκειται."                */
+/*                                         ——  Αριστοτέλης (Φυσικής ἀκρόασις, IV, 10)            */
+/*                                                                                               */
+/*          "τὸ δὲ νῦν οὐ μέρος·                                                                 */
+/*           μετρεῖ τε γὰρ τὸ μέρος, καὶ συγκεῖσθαι δεῖ τὸ ὅλον ἐκ τῶν μερῶν·                    */
+/*           ὁ δὲ χρόνος οὐ δοκεῖ συγκεῖσθαι ἐκ τῶν νῦν."                                        */
+/*                                                                         —— ad loc.            */
+/*                                                                                               */
+/*          "ἔστω γὰρ ἀδύνατον ἐχόμενα εἶναι ἀλλήλων τὰ νῦν, ὥσπερ στιγμὴν στιγμῆς."             */
+/*                                                                         —— ad loc.            */
+/*          "οὐδενὸς γὰρ διαιρετοῦ πεπερασμένου ἓν πέρας ἔστιν,                                  */
+/*           οὔτε ἂν ἐφ' ἓν ᾖ συνεχὲς οὔτε ἂν ἐπὶ πλείω·                                         */
+/*           τὸ δὲ νῦν πέρας ἐστίν, καὶ χρόνον ἔστι λαβεῖν πεπερασμένον."                        */
+/*                                                                         —— ad loc.            */
+===================================================================================================
+#05  Vaticinium ex eventu (2/2)
+===================================================================================================
+
+  [IN_PROGRESS]
+
+
+
+===================================================================================================
+#06  Vaticinium ex eventu (3/2)
+===================================================================================================
+
+  [IN_PROGRESS]

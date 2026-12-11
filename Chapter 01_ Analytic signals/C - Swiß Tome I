@@ -1,0 +1,1697 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                    Chapter I: Analytic signals
+                                              part  C
+###################################################################################################
+/*          "Does this guy know how to party or what?"                                           */
+/*                                                       ——  Mike Myers (Wayne's World)          */
+===================================================================================================
+#09  Swiß connection  (1/4)
+     Παροδος: Jakob Bernoulli and the Rheingold fever
+===================================================================================================
+
+  ZWISCHENSPIEL.
+  Lento subito  alla "I want you" ——> "Here comes the sun"
+
+  The Bernoulli family spent four generations migrating from Antwerp (now in Belgium) ——
+  —— where Protestants were persecuted by Christ lovers for loving Christ
+  (because, as everyone knows, vernacular languages are Pagan:
+  the Nazorean used to preach in the tongue of Jupiter, Mars, Bacchus...).
+  In 1622, they became citizens of Switzerland.
+
+  Let's talk about banks.
+
+  17ᵗʰ-century intellectuals, like "Benoît de Spinoza",
+  had much fun translating their first name
+  according to the language in which they were currently writing
+  (remanences of this fashion persisted as late as Wolfgang Gottlieb Mozart
+  or Louis de Beethoven or even Fryderyk Chopin).
+
+  Let's talk about Jacobus / Jakob / Jacques / James Bernoulli, first of the names.
+
+  //  https://en.wikipedia.org/wiki/Jacob_Bernoulli
+
+  Besides being an eminent mathematician
+  after whom numbers are named,
+  //  https://en.wikipedia.org/wiki/Bernoulli_number
+  and having Leibniz as a pen pal,
+  and being a prominent protagonist in the genesis of Calculus, and &c...
+  Jakob Bernoulli made it to Elysium for (notably) coming up with...
+
+  //  ... the most greediest differential equation ever
+  Our initial state:  $₀  is a handful of moola.
+  For a few more dead presidents, we'll have to wait for a period T,
+  at the end of which a compound interest of rate x (or  100·x % )
+  gets computed and gives:
+
+    $(t = T)  =  $₀ + x·$₀  =  $₀·(1 + x)
+
+  (E.g. if the rate is 5%, then  x = 0.05 , &c.)
+
+  T's dimension is time,
+  it has a duration of course;
+  but that's not how we're using it: it's our unit of measure —— it's always 1.
+  Just like 1 second is always 1 when you measure time in seconds.
+  It could be Plank time or one Olympiad and a third ——
+  —— not relevant:  T = 1T .
+
+  Nothing happens inside our function at values of t that are not integer multiples of T.
+  So our time variable is virtually discrete:
+
+    $(t)  =  ${ t — (t  mod T) }  =  $( T·floor(t/T) )
+
+  Using T as a unit allows to simplify as:
+
+    $(t)  =  $( floor(t) )
+
+  Then we have:
+
+    $(0)  =  $₀
+
+    $(1)  =  $(0)·(1 + x)  =  $₀·(1 + x)
+
+    $(2)  =  $(1)·(1 + x)  =  $₀·(1 + x)(1 + x)  =  $₀·(1 + x)²
+
+    $(3)  =  $(2)·(1 + x)  =  $₀·(1 + x)²·(1 + x)  =  $₀·(1 + x)³
+
+    ...
+
+    $(n)  =  $(n — 1)·(1 + x)  =  $₀·(1 + x)ⁿ
+
+  with:  n  =  floor(t)
+
+  Now, Jakob's crazy idea:
+  what if we apply the same linear division to x and T?
+  That is:
+  we divide the period T in sub-periods of equal duration:
+
+    dt  =  T/ι    where ι is some strictly positive integer.
+
+  And at the end of each sub-period dt,
+  we compute a fraction  x/ι  of the final compound interest.
+  Or  x·dx  if we define  dx = 1/ι = dt/T.
+  /*
+    Why use dx since it's apparently equal to dt?
+    Two reasons:
+      # Dimensional consistency.
+         dt's dimension is time,
+         while x is a dimension-less rate and δ is a dimension-less integer;
+         x·dt  would be time.
+         A ratio of dimension-less quantities cannot produce time.
+      # General validity.
+         dx and dt have the same numerical value now,
+         because we chose  T = 1 .
+         We're not dropping this assumption, but it's nonetheless one special case.
+         If we want a general formula, we must prepare it for a non-unit T.
+
+    EDIT:
+    I thought initially that defining dt and dx would help with the later results.
+    As it turns out: ι is more useful as is.
+    So we'll keep our expressions in terms of ι,
+    but knowing how it generates dx and dt is not completely useless.
+    So I'll leave their above declarations in place.
+    Just don't worry too much if we happen to end up not using them.
+  */
+
+  Then our time variable is still pseudo-discrete
+  but the period —— the modulus —— has become:
+
+    $(t)  =  ${ t — (t  mod dt) }  =  $( dt·floor(t/dt) )
+
+          =  ${ t — (t  mod T/ι) }  =  $( T·floor(ιt/T)/ι )
+
+          =  ${ t — (t  mod 1/ι) }  =  $( floor(ιt)/ι )
+
+  (Chapter IV, part B if mod and floor are a problem.)
+  Or rather:
+  our function's domain is discontinuous:
+  $(t)  is undefined at:  t ≠ floor(ιt)/ι .
+  Or (without the double negation):
+  it's defined at:  t = floor(ιt)/ι .
+
+  E.g.:  ι = 3  =>  dt = T/ι = 1/3  and  dx = 1/ι = 1/3
+
+    $(t = dt)  =  $(1/3)  =  $₀·(1 + x/3)
+
+               =  $₀·(1 + x/ι)ᶥᵗ
+
+    (... since  t = dt = 1/ι  =>  ιt = ι/ι = 1 )
+
+    $(t = 2dt)  =  $(dt)·(1 + x/3)  =  $₀·(1 + x/3)²
+
+                =  $₀·(1 + x/ι)ᶥᵗ
+
+    (... since  t = 2dt = 2/ι  =>  ιt = 2ι/ι = 2 )
+
+    $(t = 3dt)  =  $(2dt)·(1 + x/3)  =  $₀·(1 + x/3)³
+
+                    =  $₀·(1 + x/ι)ᶥᵗ
+
+    (... since  t = 3dt = 3/ι  =>  ιt = 3ι/ι = 3 )
+
+    $(t = 4dt)  =  $(3dt)·(1 + x/3)  =  $₀·(1 + x/3)⁴
+
+                =  $₀·(1 + x/ι)ᶥᵗ
+
+    (... since  t = 4dt = 4/ι  =>  ιt = 4ι/ι = 4 )
+
+    &c.
+
+  Apparently:
+
+    $(t)  =  $₀·(1 + x/ι)ᶥᵗ    ∀  t  =  floor(ιt)/ι
+
+  Before restricting the domain to real positive numbers,
+  let's check:
+
+    $(t = —dt)·(1 + x/ι)  =  $(0)  =  $₀
+
+    <=>    $(t = —dt)  =  $₀/(1 + x/ι)  =  $₀·(1 + x/ι)⁻¹
+
+                       =  $₀·(1 + x/ι)ᶥᵗ
+
+    (... since  t = —dt = —1/ι  =>  ιt = —ι/ι = —1 )
+
+  By induction: ok.
+  (Meaning: negative time might break the laws of physics (EDIT: does it?),
+  but not the exponent in our formula.)
+
+  Now, Jakob's actual verbatim crazy idea:
+
+    "Creditor quidam ita convenit cum debitore suo,
+     ut singulis momentis pars proportionalis usurae annuae annumeretur sorti,
+     quaeritur quantum ipsi finito anno debeatur?"
+
+  //  https://www.antoineportes.com/workingClassFilterDesign/sources/Bernoulli_Jakob__Mediatio_CL__c.1685.pdf
+
+  "Usurae annuae" because he chose  T = 1 year ,
+  but only to make the problem realistic:  1 [whatever]  will do —— no change here.
+  Now: "singulis momentis" means time is continuous...
+  Re-using our extent terminology: dt tends to zero —— or: ι tends to infinity.
+  "Quantum [...] debeatur" sounds like an amount of money,
+  but Jakob never mentions our $₀ —— so it's in fact a rate,
+  which is equivalent to normalising $₀ to 1.
+  /*
+    EDIT:
+    It's a bit more tricky than that in fact.
+    We'll deal with 17ᵗʰ-century bankers' accounting system when actually solving the problem.
+  */
+  So we want  $(t = T = 1)/$₀  with ι tending to infinity.
+  (that is: t tends to continuity).
+  So:
+         $(t = T = 1)         ╭         ╮ιt
+     lim ————————————  =  lim │ 1 + x/ι │
+    ι—>∞      $₀         ι—>∞ ╰         ╯
+
+  /*
+    //  Pause, digression, entr'acte, time out, whatever
+      We'll keep walking the exact steps of Jakob Bernoulli in a minute,
+      because: what's more fun than maths? ——
+      —— maths + historical accuracy... right?
+      BUTT.
+      Jakob's fictional situation contained everything the world needed
+      to be changed forever;
+      except he (Jakob) restricted the problem so much,
+      that it didn't happen before the next generation;
+      probably more concerned about the solution than about the problem,
+      he chose answer over question: bad move, never do that.
+      By asking "quantum ipsi finito anno debeatur",
+      instead of "quantum ipsi aliquo tempore debeatur",
+      he prevented himself from realising what he had just found.
+      Let's fix that.
+
+      So far, we've been building the following problem:
+      how much cash do we have at any time, for any initial value,
+      if we compute the compound interest continuously,
+      at any rate, for a unit-period?
+
+      That's a three-variable function:
+        #  time (t)
+        #  rate (x)
+        #  initial state ($₀)
+
+      Since $₀ is nothing but a static scaling factor,
+      it's not really problematic, and we can ignore it.
+      So:
+                         ╭         ╮ιt
+        ƒ(x , t)  =  lim │ 1 + x/ι │
+                    ι—>∞ ╰         ╯
+
+      Two variables: x and t.
+      Three approaches:
+        (1)  Freeze x, normalise it to 1 (100%) and focus on t;
+        (2)  Freeze t, normalise it to 1 and focus on x.
+        (3)  Freeze and normalise both: instead of a function we'll get a constant number.
+
+      Ok, so, two functions:
+
+                     ╭         ╮ιx
+        J(x)  =  lim │ 1 + 1/ι │
+                ι—>∞ ╰         ╯
+                     ╭         ╮ι
+        B(x)  =  lim │ 1 + x/ι │
+                ι—>∞ ╰         ╯
+      /*
+        I've removed all dimensions and made the problem purely numerical,
+        not my first intent but the notation was clustered and confusing;
+        new functions with new names, so not invalid.
+        Once we want dimensions again, we'll figure out a way to recover them.
+      */
+
+      and the number:
+
+        J(1)  =  B(1)  =  ƒ(1 , 1)  =  $(t = 1 , x = 1)/$₀
+
+                ╭         ╮ι
+        =   lim │ 1 + 1/ι │
+           ι—>∞ ╰         ╯
+
+      Jakob went with approach (3).
+  */
+
+  How exactly did he do?
+  Well he had access to a ready-to-serve theorem, which we don't know yet...
+  This is going to be a pretty long digression.
+
+  One last thing:
+  the limit notation applied to a 17ᵗʰ-century problem is anachronic.
+  Let's re-phrase our equations.
+  ι is an infinitely large integer.
+
+                             ╭      1  ╮ᶥ
+  Then Jakob's number is:    │ 1 + ——— │
+                             ╰      ι  ╯
+
+  Let's temporarily call this number я (as in Якоб).
+
+
+  /*
+    Two post-ultimate things.
+    Notice that:
+
+      J(x)  =  яˣ  =  B(1)ˣ
+
+    and:
+               ╭      1  ╮0·ι
+      J(0)  =  │ 1 + ——— │    =  1⁰  =  1
+               ╰      ι  ╯
+
+               ╭      0  ╮ι
+      B(0)  =  │ 1 + ——— │   =  1ᶥ  =  1
+               ╰      ι  ╯
+
+    Both functions share the same outputs at 0 and at 1.
+    (Respectively: 1 and я.)
+  */
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "Put down your books and pick up a gun,                                              */
+/*           We're gonna have a whole lotta fun.                                                 */
+/*           And it's 1, 2, 3, what are we fightin' 4?"                                          */
+/*                         ——  Country Joe McDonald (I-feel-like-I'm-fixin'-to-die rag)          */
+===================================================================================================
+#10  Swiß connection  (2/4)
+     Επεισοδια: Homo economicus and the convergent timelines
+===================================================================================================
+
+  /*
+    Super off-topic:
+      While checking the correct spelling of the opening quote's song's title,
+      I learnt that Country Joe had died in March (2026).
+      Gimme a R, gimme a I, gimme a P.
+  */
+
+  Factorials, binomial coefficients, the binomial theorem
+  and perhaps a tad of geometric series.
+  Exactly as fun as it sounds.
+
+  Say you have 3 objects:
+
+    ( $  £  € )
+
+  and you want to arrange them in a specific order ——
+  —— but you don't know what configuration to pick.
+  In fact you don't even know the possible configurations
+  amongst which to pick —— or how many of them there are.
+  Let's find out.
+  Each of the three objects could be put first.
+  Then each of the two remaining ones could be put second.
+  So each first object comes with 2 possibilities.
+  Two arrangements per object, three objects, this gives:
+
+    x₃  =  2·3  =  6
+
+  Indeed:
+    (1)  ( $  £  € )
+    (2)  ( $  €  £ )
+    (3)  ( £  $  € )
+    (4)  ( £  €  $ )
+    (5)  ( €  $  £ )
+    (6)  ( €  £  $ )
+
+  Ok.
+  Now you have 4 objects:
+
+    ( Χ Α Ο Σ )
+
+  Four possible first,
+  then three possible second,
+  then two possible third,
+  then one possible fourth.
+  So one fourth per two third per three second per four first:
+
+    x₄  =  1·2·3·4  =  x₃·4  =  6·4  =  24
+
+  Indeed:
+
+    ΧΑΟΣ  ΧΑΣΟ  ΧΟΑΣ  ΧΟΣΑ  ΧΣΑΟ  ΧΣΟΑ
+    ΑΧΟΣ  ΑΧΣΟ  ΑΟΧΣ  ΑΟΣΧ  ΑΣΧΟ  ΑΣΟΧ
+    ΟΧΑΣ  ΟΧΣΑ  ΟΑΧΣ  ΟΑΣΧ  ΟΣΧΑ  ΟΣΑΧ
+    ΣΧΑΟ  ΣΧΟΑ  ΣΑΧΟ  ΣΑΟΧ  ΣΟΧΑ  ΣΟΑΧ
+
+  Ok.
+  Now you have n objects.
+  n possible first,
+  n — 1  possible second,
+  n — 2  possible third,
+  ...
+  down to 1 possible nth.
+  So:
+
+    n(n — 1)(n — 2) ... 1
+
+    (the product of all strictly positive integers up to n)
+
+  It's called "n factorial" and notated:  n! .
+
+  //  https://en.wikipedia.org/wiki/Factorial
+
+  Special case:  you have zero object.
+  It's called the empty set, notated  { }  or ∅,
+  and it has one possible configuration.
+  //  https://en.wikipedia.org/wiki/Empty_set
+  So:
+              ╭  n       ╮
+    n!  =  max│  ∏ ν , 1 │    with:  n ϵ N≥0
+              ╰ ν=1      ╯
+  /*
+    ϵ means "belongs to" or "is in".
+    N is the set of "natural numbers" —— i.e. positive integers.
+    Whether it includes zero can be ambiguous.
+    N>0 solves this ambiguity by explicitly excluding zero;
+    N≥0 by explicitly including it.
+    N>0 is equivalent to Z⁺, but the letter Z,
+    in complex analysis, is a bit ubiquitous;
+    plus it could be a capital zeta, how would you know?
+    Let's not add to the noise: I'll avoid mentioning the set Z,
+    and write "integer" in plain text as much as possible.
+    //  https://en.wikipedia.org/wiki/Natural_number
+    /*
+      EDIT:
+      Since I've written this, I've found that:
+        #  ±N  for integers,
+        #  ±N — 0  for non-zero integers,
+        #  N>0  for strictly positive integers,
+        #  N≥0  for non-strictly positive integers,
+        #  —N<0  for strictly negative integers,
+        #  —N≤0  for non-strictly negative integers,
+      is a satisfyingly straightforward and unequivocal semiotic system that bypasses Z.
+
+      Also:
+      there's this thing called the empty product that makes the max function useless
+      in the above formula.
+    */
+  */
+
+  Ok.
+  Back to 4 objects.
+  Let's say you want to pick any two in the set,
+  and wander how many configurations are available.
+  That's 4 possible first,
+  then 3 possible second.
+  So:  4·3 = 12  possible configurations.
+  Indeed:
+
+    ΧΑ  ΑΧ  ΟΧ  ΣΧ
+    ΧΟ  ΑΟ  ΟΑ  ΣΑ
+    ΧΣ  ΑΣ  ΟΣ  ΣΟ
+
+  But now,
+  let's say you don't care about order:
+  you just want to know how many distinct (unordered) pairs you can extract.
+  Since a pair has 2 possible configurations,
+  half of the 12 ordered sets will be equivalent unordered sets.
+  So 6.
+
+  More generally,
+  as we've seen while defining factorials,
+  1 unordered set of n elements
+  contains n! ordered sets of the same n elements.
+  So what if you want k unordered sets out of n elements?
+  First,
+  let's find out how many ordered sets of k elements
+  are in a set of n elements.
+  n — 0  possible 1st,
+  n — 1  possible 2nd,
+  n — 2  possible 3rd,
+  n — 3  possible 4th,
+  ...
+  n — (k — 1)  possible kth.
+  Ok, so:
+
+    n(n — 1)(n — 2)(n — 3) ... ( n — k + 1 )
+
+  That's n!, except lacking the factors from  n — k  to 1.
+  So n! lacking a factor  (n — k)!  ...
+
+             n!
+  So:    —————————
+          (n — k)!
+
+  Ok, but these sets have order.
+  We don't want order. We want a dustbin to grow flowers.
+  How many combinations are redundant, once unordered?
+  Each set of k elements has k! distinct ordered and 1 unordered combination(s).
+  We're looking for a factor x such that  k!/x = 1 .
+  So:  x = k!
+  Ok.
+  With n and k undefined, we don't know what we want,
+  but we know how to get it.
+  It's pronounced "n choose k" and notated:
+
+                   n!                        //
+               —————————                     //
+    ╭ n ╮       (n — k)!           n!        //  https://en.wikipedia.org/wiki/Binomial_coefficient
+    │   │  =  ———————————  =  ———————————    //
+    ╰ k ╯          k!          k!(n — k)!    //
+
+  It's also called a binomial coefficient.
+
+  Notable values are:
+
+    ╭ n ╮          n!          n!
+    │   │  =  ———————————  =  ———  =  1
+    ╰ 0 ╯      0!(n — 0)!      n!
+
+    ╭ n ╮          n!           n!       n!
+    │   │  =  ———————————  =  —————  =  ———  =  1
+    ╰ n ╯      n!(n — n)!      n!0!      n!
+
+    ╭ n ╮          n!             n!
+    │   │  =  ———————————  =  —————————  =  n
+    ╰ 1 ╯      1!(n — 1)!      (n — 1)!
+
+    ╭   n   ╮               n!                   n!             n!
+    │       │  =  —————————————————————  =  ———————————  =  —————————  =  n
+    ╰ n — 1 ╯      (n — 1)!(n — n + 1)!      (n — 1)!1!      (n — 1)!
+
+    ╭   n   ╮               n!                   n!         ╭ n ╮
+    │       │  =  —————————————————————  =  ———————————  =  │   │
+    ╰ n — k ╯      (n — k)!(n — n + k)!      (n — k)!k!     ╰ k ╯
+
+  /*
+    Meaning:
+      # 1 combination of zero element (the empty set),
+      # 1 combination of all elements,
+      # as many combinations of one element as there are elements,
+      # as many combinations excluding one element as there are elements.
+      # last one's a bit less intuitive, but no matter how many items we select,
+        we always reject the difference between this number and the total number of items,
+        from this perspective, selecting k or rejecting  n — k  is the same process:
+        it outputs two groups;
+        from this perspective: selecting and rejecting are just two labels for one process.
+        (The four first identities are all special cases of the last one —— you can check.)
+
+      Nothing shocking, but I like testing my formulae with evident results.
+      I've found that we're more easily fooled by a fallacious plain text demonstration
+      than by faulty simple arithmetic.
+      "
+       —— What is it, Major Lawrence, that attracts you personally to the desert?
+       —— It's clean.
+      "
+  */
+
+  /*
+    //  Alternative expression
+    n!/(n — k)!  is the product of all integers from one up to n (so n factors),
+    divided by all integers from one up to  n — k  (so  n — k  factors).
+    All the factors in  (n — k)!  are also in n!.
+    So all this division does is cancelling these factors.
+    So amongst the n factors of n!,  n — k  are cancelled.
+    So  n — (n — k)  =  n — n + k  =  k  remain.
+    Then k! has k factors.
+    So:
+
+      ╭ n ╮      n!/(n — k)!
+      │   │  =  ————————————
+      ╰ k ╯          k!
+
+    has k factors in both its numerator and its denominator.
+    The greatest factor in n! cancelled by  (n — k)!  is  n — k ,
+    so the ones remaining are all the integers from  n — k + 1  up to n.
+    So:
+
+      ╭ n ╮      n     n — 1     n — 2           n — k + 1
+      │   │  =  ——— · ——————— · ——————— · ... · ———————————
+      ╰ k ╯      1       2         3                 k
+
+                k  n — m + 1
+             =  ∏ ———————————
+               ᵐ⁼¹     m
+
+    (Empty products gives 1 for  k = 0 , alles gut.)
+  */
+
+  The nomenclature and notation we're using now
+  weren't fully established before the early 19th century,
+  But factorials and binomial coefficients have been used on several continents,
+  at least since Piṅgala (c. 3ʳᵈ or 2ⁿᵈ century BCE, India)
+  //  https://en.wikipedia.org/wiki/Pingala
+  who found our exact formula
+  after developing a statistical algorithm
+  for word length and syllable weight (laghu and guru) in Sanskrit poetry.
+  Factorials were used even before that.
+  Not as a mathematical entity of interest per se,
+  but as an intuitive way of anticipating division.
+  Πλάτων (Plato), in his Laws, for instance,
+  writes that the ideal community should have 5040 members.
+  That's 7! —— which ensures divisibility by all positive integers up to seven.
+
+  Now let's say X is a member of a set of length n.
+  The unordered combinations of k elements in n either contain X or not,
+  no third option —— so it's a cosmic sum;
+  so n choose k is equal to the number of combinations of k elements
+  that contain X, plus the ones that don't.
+  The ones that don't are easy to express: we removed X from n,
+  so  n — 1  elements remain, so that's n minus one choose k.
+  Now how many combinations of k elements contain X?
+  One place is taken by X and it won't move.
+  So  k — 1  are free.
+  X won't be there twice, so we choose amongst  n — 1  elements...
+  That's n minus one choose k minus one.
+  So:
+
+    ╭ n ╮     ╭ n — 1 ╮   ╭ n — 1 ╮
+    │   │  =  │       │ + │       │
+    ╰ k ╯     ╰   k   ╯   ╰ k — 1 ╯
+
+  Factorials are nothing but fun, of course.
+  But they consume paper at an alarming rate.
+  This identity allows to bypass them,
+  as it provides a sequential algorithm to generate binomial coefficients
+  out of simple additions.
+  It's valid for n at least 2, k at least 1, and of course k at most n.
+  So:
+
+    ╭ 0 ╮          0!            1        1
+    │   │  =  ———————————  =  ——————  =  ———  =  1
+    ╰ 0 ╯      0!(0 — 0)!      (0!)²      1²
+
+    ╭ 1 ╮          1!           1         1
+    │   │  =  ———————————  =  ——————  =  ———  =  1
+    ╰ 0 ╯      0!(1 — 0)!      0!·1!      1²
+
+    ╭ 1 ╮          1!            1        1
+    │   │  =  ———————————  =  ——————  =  ———  =  1
+    ╰ 1 ╯      1!(1 — 1)!      1!·0!      1²
+
+  Then, since  k = 0  and  k = n  will give 1 for all n,
+  we can put the sequence in a table,
+  and get...
+
+   n       │
+   ↓  k —> │  0     1     2     3     4     5     6     7     8     &c.
+  ─────────┼────────────────────────────────────────────────────────────
+   0       │  1    ─╮
+           │        ↓
+   1       │  1  +  1    ─╮
+           │        =     ↓
+   2       │  1  +  2  +  1    ─╮
+           │        =     =     ↓
+   3       │  1  +  3  +  3  +  1    ─╮
+           │        =     =     =     ↓
+   4       │  1  +  4  +  6  +  4  +  1    ─╮
+           │        =     =     =     =     ↓
+   5       │  1  +  5  +  10 +  10 +  5  +  1    ─╮
+           │        =     =     =     =     =     ↓
+   6       │  1  +  6  +  15 +  20 +  15 +  6  +  1    ─╮
+           │        =     =     =     =     =     =     ↓
+   7       │  1  +  7  +  21 +  35 +  35 +  21 +  7  +  1    ─╮
+           │        =     =     =     =     =     =     =     ↓
+   8       │  1  +  8  +  28 +  56 +  70 +  56 +  28 +  8  +  1
+           │
+   &c.     │
+
+  ... a right isosceles infinite triangle on which we'll elaborate next section
+  (right now, we don't have brakes).
+
+  Sometimes great advances in mathematics take a good sleep and a light meal
+  (what the Ancient called "divine inspiration") ——
+  —— sometimes they take a pattern spreading over centuries
+  and enough erudition to notice it...
+  Yep, a bit depressing: no reliable deterministic algorithm is unacceptable,
+  one that takes literal centuries to compile is a proper damnation ——
+  —— at least there's science in the future.
+
+  Anyway, watch that:
+
+    (a + b)⁰  =  1
+    (a + b)¹  =  1·a   +  1·b
+    (a + b)²  =  1·a²  +  2·ab   +   1·b²
+    (a + b)³  =  1·a³  +  3·a²b  +   3·ab²   +   1·b³
+    (a + b)⁴  =  1·a⁴  +  4·a³b  +   6·a²b²  +   4·ab³   +   1·b⁴
+    (a + b)⁵  =  1·a⁵  +  5·a⁴b  +  10·a³b²  +  10·a²b³  +   5·ab⁴   +  1·b⁵
+    (a + b)⁶  =  1·a⁶  +  6·a⁵b  +  15·a⁴b²  +  20·a³b³  +  15·a²b⁴  +  6·ab⁵  +  1·b⁶
+    &c.
+
+  Looks familiar?
+
+  (Again: no brakes, detailed derivations ——> next section.)
+
+                 ╭ 0 ╮         0 ╭ 0 ╮
+    (a + b)⁰  =  │   │a⁰b⁰  =  ∑ │   │a⁽⁰⁻ᵏ⁾bᵏ
+                 ╰ 0 ╯        ᵏ⁼⁰╰ k ╯
+
+                 ╭ 1 ╮       ╭ 1 ╮         1 ╭ 1 ╮
+    (a + b)¹  =  │   │a¹b⁰ + │   │a⁰b¹  =  ∑ │   │a⁽¹⁻ᵏ⁾bᵏ
+                 ╰ 0 ╯       ╰ 1 ╯        ᵏ⁼⁰╰ k ╯
+
+                 ╭ 2 ╮       ╭ 2 ╮       ╭ 2 ╮         2 ╭ 2 ╮
+    (a + b)²  =  │   │a²b⁰ + │   │a¹b¹ + │   │a⁰b²  =  ∑ │   │a⁽²⁻ᵏ⁾bᵏ
+                 ╰ 0 ╯       ╰ 1 ╯       ╰ 2 ╯        ᵏ⁼⁰╰ k ╯
+
+                 ╭ 3 ╮       ╭ 3 ╮       ╭ 3 ╮       ╭ 3 ╮         3 ╭ 3 ╮
+    (a + b)³  =  │   │a³b⁰ + │   │a²b¹ + │   │a¹b² + │   │a⁰b³  =  ∑ │   │a⁽³⁻ᵏ⁾bᵏ
+                 ╰ 0 ╯       ╰ 1 ╯       ╰ 2 ╯       ╰ 3 ╯        ᵏ⁼⁰╰ k ╯
+
+  Ok, that should be enough intuition. Induction unlocked.
+  It sure seems like:
+
+                 n ╭ n ╮
+    (a + b)ⁿ  =  ∑ │   │a⁽ⁿ⁻ᵏ⁾bᵏ
+                ᵏ⁼⁰╰ k ╯
+
+  It holds at least from  n = 0  to  n = 6 .
+  (We've just checked.)
+  If you crave a nerdy proof, you'll find two of 'em there:  https://en.wikipedia.org/wiki/Binomial_theorem#Proofs
+  I'll give a shot at a fully prosaic one.
+  /*
+    EDIT:
+    My "prosaic" proof is Wikipedia's combinatorial proof.
+    I just didn't understand it when I wrote this.
+    (The upcoming character/string analogy is even common to both.)
+  */
+  Bottoms up!
+
+  Assuming we don't clean up the product's distribution,
+  e.g.:
+
+    (a + b)⁴  =  (a + b)(a + b)(a + b)(a + b)
+
+              =  (aa + ab + ba + bb)(a + b)(a + b)
+
+              =  (aaa + aab + aba + abb + baa + bab + bba + bbb)(a + b)
+
+              =   aaaa + aaab + aaba + aabb + abaa + abab + abba + abbb
+                + baaa + baab + baba + babb + bbaa + bbab + bbba + bbbb
+
+              stop
+
+  we get every possible **ordered** 4-character combination of a and b.
+  /*
+    Also: yes, it looks like binary algebra, I've noticed, thank you very much.
+    Can we focus now please?
+  */
+  If we generalise by replacing 4 with any positive integer,
+  each occurrence of  (a + b)  in the serial product  (a + b)ⁿ(a + b)
+  multiplies all the terms of  (a + b)ⁿ  by a and b.
+  So it doubles the number of terms.
+  And each new factor  (a + b)  doubles it again.
+  Then  (a + b)ᶜ(a + b)ᵈ  has 2ᵈ times the number of terms in  (a + b)ᶜ ;
+  or 2ᶜ times the number of terms in  (a + b)ᵈ .
+  Since  (a + b)⁰ = 1  has one term (that is 2⁰ term),
+  (a + b)ⁿ = (a + b)⁰(a + b)ⁿ  will have  1·2ⁿ = 2⁽⁰⁺ⁿ⁾ = 2ⁿ  terms.
+  /*
+    Nomenclature break:
+    Let's call the terms of the expanded sum "strings",
+    and each occurrence of a or b in a string "character".
+    E.g.:  baab is a string formed by the four characters b, a, a and b.
+  */
+  Ok. About the number of characters per string:
+  start with  a + b , that is two strings of length one,
+  multiply that by itself, there's two possible ordered combinations per string,
+  that is two possible first characters, and two possible second characters.
+  Distributivity guarantees that no matter how many times we repeat the process,
+  each new pair of characters will append itself to each and every extant string.
+  So not only does the iteration doubles the number of strings,
+  it increases all strings by one character.
+  Then, since  (a + b)¹  =  a + b  has one-character strings,
+  (a + b)ⁿ  has 2ⁿ strings of n characters.
+
+  Just like before, when we were constructing binomial coefficients,
+  we don't care about order —— but moreover: the elements in our set are not all distinct.
+  So 2ⁿ is too many strings.
+  Indeed, e.g.:
+
+    aabb = abab = abba = baab = baba = bbaa = a²b²
+
+  Each new  (a + b)  factor appends a distinct character to the extant strings,
+  so if the extant strings are all distinct, the new ones also are.
+  Since  n = 1  gives  a + b  (ergo: distinct),
+  all possible ordered combinations are here once (i.e. iff, kinda).
+  So there will always be exactly one string containing only occurrences
+  of one single character *per character*.
+  So 2.
+  The length is n, so that's aⁿ and bⁿ.
+  So these terms' coefficients will always be 1.
+  (That's n choose n or n choose zero.)
+  These strings are also automatically the only ones not having any occurrence
+  of one of the two characters,
+  so a⁰ and b⁰ only happen once, so coeff = 1,
+  and in fact these terms are conflated with the previous ones ( aⁿ = aⁿb⁰  and  bⁿ = a⁰bⁿ ).
+  These are the extreme terms (first and last).
+
+  More generally:
+  each string having n characters, all being a or b,
+  if a string has k instances of a, it necessarily has  n — k  instances of b, and vice versa.
+  So a⁽ⁿ⁻ᵏ⁾ and bᵏ are always in the same strings,
+  then once we collapse the algebraically equivalent ones and give them coefficients,
+  these strings will share the same coefficients.
+  We exponentiate a from n down to zero, and b follows complementarily,
+  so we can ignore b (or a) and know how many terms with coefficients we'll get:  n + 1 .
+  (Why  n + 1  and not n? Because there's a 0ᵗʰ power that takes one slot.)
+  Meaning:
+
+    (a + b)ⁿ  =  aⁿ + ξ[1]a⁽ⁿ⁻¹⁾b + ξ[2]a⁽ⁿ⁻²⁾b² + ... + ξ[n—2]a²b⁽ⁿ⁻²⁾ + ξ[n—1]ab⁽ⁿ⁻¹⁾ + bⁿ
+
+                 n
+              =  ∑ ξ[k]a⁽ⁿ⁻ᵏ⁾bᵏ
+                ᵏ⁼⁰
+  where  ξ[k]  are the coefficients for which we're looking,
+  and  ξ[0] = ξ[n] = 1 .
+  Sweet symmetry.
+  It really starts looking like we're getting somewhere.
+
+  Ok. Let's flip our perspective:
+  a string of n characters has n available slots.
+  Now let's say k of these slots are occupied by an instance of b.
+  Asking how many distinct strings contain k instances of b
+  is equivalent to asking how many ways there are to arrange k slots out of n slots.
+  So how many distinct ordered subsets of k elements can a set of n elements produce.
+  [ACHTUNG] For now, algebraically equivalent strings are not collapsed,
+  meaning, e.g.  aabba  and  baaab  are still considered distinct. [/ACHTUNG]
+
+  Forget that instances of b are instances of b.
+  Let's treat them as distinct elements ——  b[1], b[2], b[3], ... , b[n] if you will.
+  This will feel familiar.
+  First slot in the string takes one element, n possibilities,  n — 1  elements remain.
+  Second slot takes one amongst  n — 1  elements and leaves  n — 2  available.
+  Third chooses one amongst  n — 2 .
+  4  —>  n — 3  possible elements,
+  5  —>  n — 4  &c.,
+  6  —>  n — 5  ...
+  ... do you see the pattern?
+  k  —>  n — (k — 1)
+
+  So n possibilities times  n — 1  possibilities times  n — 2  possibilities, &c.
+  down to  n — k + 1  possibilities.
+  So  n!  missing the factors from 1 to  n — k .
+
+             n!
+  So:    —————————
+          (n — k)!
+
+  In case you didn't follow,
+  this is the number of ordered strings containing k instances of b
+  (and thus  n — k  instances of a).
+  Algebraically, they're all equal to  a⁽ⁿ⁻ᵏ⁾bᵏ .
+  A subset of k instances of b is a set of k elements.
+  It has k! distinct ordered sets.
+  That is k! algebraically equivalent strings.
+  That's k! times too many strings...
+
+                  n!
+              —————————
+               (n — k)!           n!         ╭ n ╮
+    ξ[k]  =  ———————————  =  ———————————  =  │   │
+                  k!          k!(n — k)!     ╰ k ╯
+
+  Oh, so that's why they're called binomial coefficients!
+
+  We've just proven the binomial theorem (in plain prosaic syntax as promised),
+  how about we write it down?
+
+                 n ╭ n ╮
+    (a + b)ⁿ  =  ∑ │   │a⁽ⁿ⁻ᵏ⁾bᵏ
+                ᵏ⁼⁰╰ k ╯
+
+  Where n is a (non-strictly) positive integer.
+  There's a generalised version where n is real... but later, ok?
+
+  We've turned a product of sums into a sum of products.
+  Sweet symmetry, sweet symmetry.
+
+  /*
+    //  For nerds only
+    Since  2  =  1 + 1 , and  1⁽ⁿ⁻ᵏ⁾1ᵏ = 1 :
+
+             n ╭ n ╮
+      2ⁿ  =  ∑ │   │
+            ᵏ⁼⁰╰ k ╯
+
+    Which means: in the triangle from earlier,
+    all cells of any row of index n add up to 2ⁿ.
+  */
+
+  Also: re-read the demonstration, replace b with a and a with b,
+  you'll find that the series reads in both directions
+  (meaning that the coefficients are symmetrical, as visible in the triangle from earlier).
+  Plus we've already shown that:
+
+    ╭   n   ╮     ╭ n ╮
+    │       │  =  │   │
+    ╰ n — k ╯     ╰ k ╯
+
+  So:
+
+     n ╭ n ╮             n ╭ n ╮
+     ∑ │   │a⁽ⁿ⁻ᵏ⁾bᵏ  =  ∑ │   │aᵏb⁽ⁿ⁻ᵏ⁾
+    ᵏ⁼⁰╰ k ╯            ᵏ⁼⁰╰ k ╯
+
+  Which is not incredibly surprising, considering commutativity:
+
+    (a + b)ⁿ  =  (b + a)ⁿ
+
+  Sweet symmetry, sweet symmetry, sweet symmetry.
+  This all could have probably been shorter ——
+  —— except, guess what: I like symmetry.
+
+  Ok so now that we have access to the binomial theorem,
+  we can solve Jakob's problem.
+
+  //  Editorial feedback loop: the meta-asymptote
+  But if we really want to walk his steps,
+  we're also going to need one tiny infinite geometric series.
+
+  I'm assuming you're familiar with Zeno's paradoxes.
+  If not, check Wikipedia or Chapter IV, #02.
+  If you don't care, you should be able to follow anyway.
+
+  Take a segment of length x₀.
+  Cut it in half.
+  You get two segments of length  x₀/2 = x₀/2¹ .
+  Cut one in half.
+  You get two segments of length  x₀/4 = x₀/2² .
+  Cut one in half.
+  You get two segments of length  x₀/8 = x₀/2³ .
+
+  You can go on infinitely before reaching the end of the full initial segment,
+  that is before covering the distance x₀.
+  So the infinite sum of all fractions:
+
+     x₀    x₀    x₀    x₀    x₀
+    ——— + ——— + ——— + ——— + ——— + ......
+     2¹    2²    2³    2⁴    2⁵
+
+       ∞              ∞
+    =  ∑ x₀/2ᵏ  =  x₀ ∑ 2⁻ᵏ
+      ᵏ⁼¹            ᵏ⁼¹
+
+  is equal to x₀.
+  But don't trust me,
+  trust your intuition (in the most Kantian sense):
+
+  [Zeno's asymptote]  https://www.desmos.com/calculator/y4u0auy04r
+
+                                  ∞
+  This can be generalised as:     ∑ 2⁻ᵏ  =  1
+                                 ᵏ⁼¹
+          ∞
+  or:     ∑ 2⁻ᵏ  =  2
+         ᵏ⁼⁰
+
+  Of course there are algebraic demonstrations of this identity
+  (in fact, we'll algebraically develop a more general form in Chapter V),
+  but algebra does not validate geometric intuition.
+  Geometric intuition validates algebra.
+  /*
+    Angle sum identity, squeeze theorem, Pythagorean theorem...
+    Their proofs are geometric.
+    Erase them from human memory and enjoy what's left of algebra.
+  */
+  Reality dictates what is real.
+  Reject my principle if you don't like it.
+  It might very well be nothing more than an opinion, or a materialist dogma.
+  (Good luck refuting a tautology, though.)
+
+  Ok, one more, just for fun.
+  Skip to section #13 if you don't like digressions.
+
+  Take a segment of known length. Let's normalise it to 1.
+  Cut it in three equal parts.
+  Save the the first third on the side, keep the second third,
+  and drop everything else (in the present 3-case, that just means the last third).
+  The middle of the initial segment is the middle of the second third (the one you kept).
+
+  Now cut this third in three equal parts.
+  Save the first ninth (third of a third) on the side, keep the second,
+  drop what's left.
+  The middle of the initial segment is now the middle of the middle ninth.
+
+  Cut that again, you get three twenty-seventh (third of a third of a third, 3⁻³)
+  with the middle in the middle.
+
+  Keep going as such: cut in three, store first, keep second, drop the rest.
+  You're squeezing 1/2 from both sides, always closer, never actually reaching it.
+
+  At some point you'll get a third so small that it's of zero width.
+  Except this infinitely small is *literally* infinitely small.
+  So it will take infinite iterations.
+  Sure:
+     ∞          1         1
+     ∑ 3⁻ᵏ  =  ———  =  ———————
+    ᵏ⁼¹         2       3 — 1
+
+  just like, right before:
+     ∞                  1
+     ∑ 2⁻ᵏ  =  1  =  ———————
+    ᵏ⁼¹               2 — 1
+
+  and, yes, there's a pattern.
+  But once we'll have polynomial long division in Chapter V,
+  we'll address it properly...
+  ... was the original plan.
+
+  Let's generalise that.
+  Our initial segment has a length x and each step adds the previous one divided by k.
+  The accumulated sum is:
+
+    S[k](x) = x/k + x/k² + x/k³ + x/k⁴ + x/k⁵ + x/k⁶ ...
+
+  Or, if we don't like divisions, we can define  w = 1/k  (as in "why not?").
+  Plus the sum doesn't have to be infinite, we can index the steps with, say, n.
+  Then  1/kⁿ = (1/k)ⁿ = wⁿ  <=>  x/kⁿ = xwⁿ .
+  The accumulated sum becomes:
+
+    S[w][n](x)  =  xw + xw² + xw³ + ... + xwⁿ
+
+                   n
+                =  ∑ xwᵛ
+                  ᵛ⁼¹
+  And the initial infinite sum becomes the special case where n is infinite.
+
+  Now let's say we're not shortening the segment, but extending it.
+  Meaning: our iterative algorithm is not what remains of x,
+  rather what's added to it.
+  The full initial segment ( x = xw⁰ ) is step number zero;
+  which offsets the sum so that the nᵗʰ step adds xwⁿ⁻¹ and not xwⁿ.
+
+  This new accumulated sum is:
+
+                  n—1        n
+    Σ[w][n](x)  =  ∑ xwᵛ  =  ∑ xwᵛ⁻¹  =  S[w][n](x) / w
+                  ᵛ⁼⁰       ᵛ⁼¹
+
+    <=>    S[w][n](x)  =  w·Σ[w][n](x)
+
+  Now if we subtract S[w][n](x) from Σ[w][n](x),
+  we get:
+
+    Σ[w][n](x) — S[w][n](x)  =  Σ[w][n](x) — w·Σ[w][n](x)
+
+    =  (1 — w)·Σ[w][n](x)
+
+      n—1        n
+    =  ∑ xwᵛ  —  ∑ xwᵛ  =  xw⁰ — xwⁿ  =  x(1 — wⁿ)
+      ᵛ⁼⁰       ᵛ⁼¹
+
+  or, in case you prefer the ellipsis notation:
+
+       ╭  x + xw + xw² + ... + xwⁿ⁻² + xwⁿ⁻¹
+    =  ┤
+       ╰    — xw — xw² — ... — xwⁿ⁻² — xwⁿ⁻¹ — xwⁿ
+
+    =  x — xwⁿ  =  x(1 — wⁿ)
+
+  (Same result.)
+  So, assuming  w ≠ 1 :
+
+    (1 — w)·Σ[w][n](x)  =  x(1 — wⁿ)
+
+                             1 — wⁿ
+    <=>    Σ[w][n](x)  =  x ———————
+                             1 — w
+
+  (We could have subtracted the other way around and ended up with
+  wⁿ — 1  and  w — 1  instead of, respectively,  1 — wⁿ  and  1 — w .)
+
+  This is the general formula of the geometric series.
+  //  https://en.wikipedia.org/wiki/Geometric_series
+  Our x is traditionally a and our w is traditionally r,
+  (as in "ratio", but used as a factor —— f is already "function" and "frequency",
+  hence "why not?").
+  /*
+    I might have just spoiled Chapter V...
+    Couldn't resist. Future me will be mad at present me.
+
+    EDIT: Indeed.
+  */
+  x (or a) is called the initial term;
+  w (or r) is called the common ratio.
+  (Which can be confusing: x is the constant term that can be factored out,
+  while w's exponent keeps increasing.)
+
+  /*
+    If the common ratio w happens to be 1, we can no longer divide by  1 — w  =  0 .
+    But:
+
+      Σ[1][n](x)  =  x + x·1 + x·1² + x·1³ + ... + x·1ⁿ⁻¹
+
+                    n—1
+                  =  ∑ x  =  nx
+  */                ᵛ⁼⁰
+
+  Dividing a segment in proportionally decreasing parts
+  is what brought us here.
+  It's a family of special cases.
+  And it gets its own general formula:
+                                       n
+    1/k + 1/k² + 1/k³ + ... + 1/kⁿ  =  ∑ (1/k)ᵛ
+                                      ᵛ⁼¹
+
+    =  S[1/k][n](1)  =  Σ[1/k][n+1](1) — (1/k)⁰
+
+        1 — 1/kⁿ⁺¹         1 — 1/kⁿ⁺¹
+    =  ——————————— — 1  =  —————————— — 1
+         1 — 1/k            (k — 1)/k
+
+       k — k/kⁿ⁺¹   k — 1
+    =  —————————— — —————
+          k — 1     k — 1
+
+       k — k⁻ⁿ — k + 1      1 — k⁻ⁿ
+    =  ———————————————  =  ————————
+            k — 1            k — 1
+
+  If the series is an infinite sum, it means that n is infinitely large.
+  Then  k⁻ⁿ = 1/kⁿ  is literally infinitesimal (∞ᵗʰ, or  1/∞ = 0 ).
+  (Assuming  k > 1 .)
+  Then:  1 — k⁻ⁿ  =  1 — 0  =  1 .
+  /*
+    That's Euler's syntax.
+    Not super legal by today's standards.
+    One would rather use the limit notation, or hyperreal numbers and standard parts.
+    //  https://en.wikipedia.org/wiki/Hyperreal_number
+    //  https://en.wikipedia.org/wiki/Standard_part_function
+    Different semiotics, same logic.
+    Logic is what matters.
+  */
+  Then:
+
+     ∞           1
+     ∑ k⁻ᵛ  =  —————
+    ᵛ⁼¹        k — 1
+
+  So:
+
+    1/2 + 1/4 + 1/8 + 1/16 + ...  =  1/(2 — 1)  =  1
+
+    1/3 + 1/9 + 1/27 + 1/81 + ...  =  1/(3 — 1)  =  1/2  =  0.5
+
+    1/4 + 1/16 + 1/64 + 1/256 + ...  =  1/(4 — 1)  =  1/3
+
+    1/5 + 1/25 + 1/125 + 1/625 + ...  =  1/(5 — 1)  =  1/4  =  0.25
+
+    1/6 + 1/36 + 1/216 + 1/1296 + ...  =  1/(6 — 1)  =  1/5  =  0.2
+
+    1/7 + 1/49 + 1/343 + 1/2401 + ...  =  1/(7 — 1)  =  1/6
+
+    &c.
+
+  Just add 1 back if you want the infinite sum to start at  ν = 0  (i.e.  1/k⁰ = 1 ).
+  (The difference is shorten vs. extend the segment.)
+  /*
+    You'll get:
+
+       ∞
+       ∑ k⁻ᵛ  =  1 + 1/(k — 1)  =  (k — 1 + 1)/(k — 1)  =  k/(k — 1)
+      ᵛ⁼⁰
+
+    Or:
+                                                   k
+      1/k⁰ + 1/k¹ + 1/k² + 1/k³ + 1/k⁴ + ...  =  —————
+                                                 k — 1
+    So, e.g.:
+
+      3/2  =  1.5  =  1 + 1/3 + 1/9 + 1/27 + 1/81 + ...
+
+      4/3  =  1 + 1/4 + 1/16 + 1/64 + 1/256 + ...
+
+      5/4  =  1.25  =  1 + 1/5 + 1/25 + 1/125 + 1/625 + ...
+
+      6/5  =  1.2  =  1 + 1/6 + 1/36 + 1/216 + 1/1296 + ...
+
+      7/6  =  1 + 1/7 + 1/49 + 1/343 + 1/2401 + ...
+
+      &c.
+  */
+  (These values simply multiply x when the length is not normalised to 1.)
+  ((Which means that any of these infinite series can take advantage of distributivity
+  to express any real number.))
+
+  And why exactly do we care?
+  Oh but we absolutely don't.
+  I said "just for fun" right from the start...
+  I wasn't joking. Fun is the upmost serious matter.
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "This is what they've done                                                           */
+/*           This is your religion                                                               */
+/*           The apostles were eleven                                                            */
+/*           Now there's a sod in Heaven"                                                        */
+/*                                                       ——  Johnny Rotten (Religion I)          */
+===================================================================================================
+#11  Swiß connection (3/4)
+     Στασιμον: Blaise Pascal and the last temptation
+===================================================================================================
+
+  Let's first get rid of the easy one: we have binomial powers to develop.
+  Namely:
+
+    (a + b)²  =  (a + b)(a + b)  =  aa + ab + ba + bb
+
+              =  a² + 2ab + b²
+
+    (a + b)³  =  (a + b)²(a + b)  =  (a² + 2ab + b²)(a + b)
+
+              =  a²a + a²b + 2aba + 2abb + b²a + b²b
+
+              =  a³ + a²b + 2a²b + 2ab² + ab² + b³
+
+              =  a³ + 3a²b + 3ab² + b³
+
+    (a + b)⁴  =  (a + b)³(a + b)  =  (a³ + 3a²b + 3ab² + b³)(a + b)
+
+              =  a³a + a³b + 3a²ba + 3a²bb + 3ab²a + 3ab²b + b³a + b³b
+
+              =  a⁴ + a³b + 3a³b + 3a²b² + 3a²b² + 3ab³ + ab³ + b⁴
+
+              =  a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴
+
+    (a + b)⁵  =  (a + b)⁴(a + b)  =  (a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴)(a + b)
+
+              =  a⁴a + a⁴b + 4a³ba + 4a³bb + 6a²b²a
+                 + 6a²b²b + 4ab³a + 4ab³b + b⁴a + b⁴b
+
+              =  a⁵ + a⁴b + 4a⁴b + 4a³b² + 6a³b²
+                 + 6a²b³ + 4a²b³ + 4ab⁴ + ab⁴ + b⁵
+
+              =  a⁵ + 5a⁴b + 10a³b² + 10a²b³ + 5ab⁴ + b⁵
+
+    (a + b)⁶  =  (a + b)⁵(a + b)  =  (a⁵ + 5a⁴b + 10a³b² + 10a²b³ + 5ab⁴ + b⁵)(a + b)
+
+              =  a⁵a + a⁵b + 5a⁴ba + 5a⁴bb + 10a³b²a + 10a³b²b
+                 + 10a²b³a + 10a²b³b + 5ab⁴a + 5ab⁴b + b⁵a + b⁵b
+
+              =  a⁶ + a⁵b + 5a⁵b + 5a⁴b² + 10a⁴b² + 10a³b³
+                 + 10a³b³ + 10a²b⁴ + 5a²b⁴ + 5ab⁵ + ab⁵ + b⁶
+
+              =  a⁶ + 6a⁵b + 15a⁴b² + 20a³b³ + 15a²b⁴ + 6ab⁵ + b⁶
+  Ok.
+
+  [IN_PROGRESS]
+
+
+
+===================================================================================================
+#12  Swiß connection (3.5/4)
+     Σχολιον B: Evermore nearly there
+===================================================================================================
+
+  //  In infinitu
+  Binomial powers as finite series.
+  Finite numbers as infinite series.
+  A plug and a socket.
+  There has to be a connection.
+
+  Let's re-express our binomial coefficients.
+  Starting with  (k > 0)! :
+
+    k!  =  1·2·3·4· ... ·k
+
+  Now:
+        n!         1·2·3·...(n — k — 1)(n — k)(n — k + 1)...(n — 1)n
+    —————————  =  ———————————————————————————————————————————————————
+     (n — k)!      1·2·3·...(n — k — 1)(n — k)
+
+               =  (n — 0)(n — 1)(n — 2)...(n — (k — 1))
+  Then:
+
+    ╭ n ╮      n!/(n — k)!
+    │   │  =  —————————————
+    ╰ k ╯           k!
+
+               (n — 0)(n — 1)(n — 2)...(n — (k — 1))
+           =  ——————————————————————————————————————
+                  1     ·2     ·3   ...     ·k
+
+  Now what if we allow k to exceed n?
+  Say  k  =  n + 1 :
+
+     n!/(n — k)!       (n — 0)(n — 1)...(n — (n + 1) + 1)
+    —————————————  =  —————————————————————————————————————
+          k!              1     ·2   ...     (n + 1)
+
+  There's:
+
+    n — (n + 1) + 1  =  n — n — 1 + 1  =  0
+
+  in the numerator.
+  So this all collapses to zero.
+  We can let k grow as much as it wants,
+  this term will always cancel the numerator,
+  as long as  k > n .
+
+  So in the binomial theorem:
+
+                 n ╭  k n — ν + 1 ╮
+    (a + b)ⁿ  =  ∑ │  ∏ ————————— │aⁿ⁻ᵏbᵏ
+                ᵏ⁼⁰╰ ᵛ⁼¹    ν     ╯
+
+  the sum doesn't have to stop at  k = n .
+  Any further term will add zero to the result.
+  And we can add as many zeroes as we want without breaking the equality.
+  Why not an infinity then?
+
+                 ∞ ╭  k  n — ν + 1 ╮
+    (a + b)ⁿ  =  ∑ │  ∏ —————————— │aⁿ⁻ᵏbᵏ
+                ᵏ⁼⁰╰ ᵛ⁼¹     ν     ╯
+
+  Götterdämmerung! It's been an infinite series all along...
+
+  Do we really need a *and* b?
+  You've probably guessed, from Jakob Bernoulli's compound problem,
+  that we're about to take n infinitely large.
+  Then  aⁿ⁻ᵏ  becomes a to the infinite power for all k,
+  and the equality breaks:  (a + b)ⁿ  would be infinite for all a and b,
+  which is false if you consider the counter-example:
+    #  a = 1000
+    #  b = —999
+    #  a + b  =  1
+    #  (a + b)ⁿ  =  1  for all n (finite, infinite or even null)
+
+  (Theoretically, infinite terms should fix the explosion,
+  but we would be blindly trusting algebra for lack of a better option.)
+  /*
+    Just for fun:
+
+      (1000 — 999)³  =  1000³ + 3·1000²(—999) + 3·1000(—999)² + (—999)³
+
+      =  1,000,000,000 + 3,000,000(—999) + 3000(—999)² + (—999)³
+
+      3,000,000(—999)  =  3(1 — 1000)1,000,000
+                       =  —(3000 — 3)1,000,000  =  —2997·1,000,000
+                       =  —2,997,000,000
+
+      3000(—999)²  =  3(1 — 1000)²1000
+                   =  3(1 — 2000 + 1000²)1000
+                   =  3(1,000,000 — 2000 + 1)1000
+                   =  3(998,001)1000
+                   =  2,994,003·1000  =  2,994,003,000
+
+      (—999)³  =  (1 — 1000)³  =  1 + 3(—1000) + 3(—1000)² + (—1000)³
+               =  1 — 3000 + 3,000,000 — 1,000,000,000
+               =  —(3000 — 1) — (1,000,000,000 — 3,000,000)
+               =  —(2999 + 997,000,000)  =  —997,002,999
+
+      (1000 — 999)³
+      =  1,000,000,000 — 2,997,000,000 + 2,994,003,000 — 997,002,999
+      =  3,994,003,000 — (2,997,000,000 + 997,002,999)
+      =  3,994,003,000 — 3,994,002,999
+      =  1
+
+    Ok.
+  */
+
+  But if  a = 1 , then  aⁿ⁻ᵏ = 1  for all n and all k,
+  the equation is fixed.
+  Two options:
+
+    a + b  =  a(1 + b/a)
+
+    <=>    (a + b)ⁿ  =  ( a(1 + b/a) )ⁿ  =  aⁿ(1 + b/a)ⁿ
+
+  then aⁿ can be factored out.
+  This option is pretty standard but I don't like it very much.
+  Because, so far, nothing prevented a from being zero;
+  now  b/a  does.
+  Second option:
+
+    c  =  a + b — 1
+
+    <=>    a + b  =  1 + c
+
+  First option might be preferable depending on context,
+  because a and b remain both visible and:
+
+    (b/a)ᵏ  =  bᵏa⁻ᵏ
+
+  which is rather clean, while:
+
+    cᵏ  =  (a + b — 1)ᵏ
+
+  and we still don't have a trinomial theorem.
+  It really falls down to: do you need  a = 0  to remain open?
+
+  I'll use  (1 + x)ⁿ  and let you decide whether  x  =  a + b — 1 ,
+  or  x = b/a .
+  Updated formula:
+
+                 ∞ ╭  k n — ν + 1 ╮
+    (1 + x)ⁿ  =  ∑ │  ∏ ————————— │xᵏ    [14]
+                ᵏ⁼⁰╰ ᵛ⁼¹    ν     ╯
+
+  Now let's tweak n.
+  Earlier we found:
+                                                1 — ξᵛ
+    ƒ[ν](ξ)  =  1 + ξ + ξ² + ξ³ + ... + ξᵛ  =  ———————
+                                                1 — ξ
+  If we take:
+
+      ν  =  ∞  ╮                      1
+               ├  =>    ƒ[∞](ξ)  =  —————  =  (1 — ξ)⁻¹
+    |ξ|  <  1  ╯                    1 — ξ
+
+  Then:
+
+    x  =  —ξ    <=>    ξ  =  —x
+                                    ∞
+    =>    ƒ[∞](ξ)  =  (1 + x)⁻¹  =  ∑ (—x)ᵏ
+                                   ᵏ⁼⁰
+  That's  (1 + x)ⁿ  with  n = —1 .
+  Now what would our binomial coefficient look like, using this value?
+
+    (n — 0)(n — 1)(n — 2)...(n — k + 1)     (—1)(—2)(—3)...(—k)
+    ———————————————————————————————————  =  ———————————————————
+       1     ·2     ·3   ...    ·k            1  ·2  ·3 ... ·k
+
+    =  (—1)(—1)(—1)...(—1)  =  (—1)ᵏ
+
+          (n — 0)(n — 1)(n — 2)...(n — k + 1)
+    =>    ——————————————————————————————————— xᵏ  =  (—1)ᵏxᵏ  =  (—x)ᵏ
+             1     ·2     ·3   ...    ·k
+
+  Ok, formula [14] applies to  n = —1 .
+  If we take  x = 1 ,
+  we'll get an infinite alternation of +1 and —1,
+  so zero or one, depending on where infinity ends (which it doesn't),
+  while we should get  1/2 , so we'll stick to  |ξ| = |x| < 1 .
+
+  Let's define:
+                             (1 + x)⁻¹
+    ƒ₂(x)  =  (1 + x)⁻²  =  ——————————
+                             (1 + x)
+
+              ∞   (—x)ᵏ
+           =  ∑  ———————
+             ᵏ⁼⁰ (1 + x)
+
+     (—x)ᵏ                               ∞
+    ———————  =  (—x)ᵏ(1 + x)⁻¹  =  (—x)ᵏ ∑ (—x)ᵛ
+    (1 + x)                             ᵛ⁼⁰
+                ∞                ∞
+             =  ∑ (—x)ᵏ(—x)ᵛ  =  ∑ (—x)ᵏ⁺ᵛ
+               ᵛ⁼⁰              ᵛ⁼⁰
+
+                    ∞ ╭  ∞         ╮
+    =>    ƒ₂(x)  =  ∑ │  ∑ (—x)ᵏ⁺ᵛ │
+                   ᵏ⁼⁰╰ ᵛ⁼⁰        ╯
+
+    =  1 + (—x) + (—x)² + (—x)³ + (—x)⁴ + (—x)⁵ + ...
+         + (—x) + (—x)² + (—x)³ + (—x)⁴ + (—x)⁵ + ...
+                + (—x)² + (—x)³ + (—x)⁴ + (—x)⁵ + ...
+                        + (—x)³ + (—x)⁴ + (—x)⁵ + ...
+                                + (—x)⁴ + (—x)⁵ + ...
+                                        ......
+
+    =  1 + 2(—x) + 3(—x)² + 4(—x)³ + 5(—x)⁴ + 6(—x)⁵ + ...
+
+       ∞
+    =  ∑ (k + 1)(—x)ᵏ
+      ᵏ⁼⁰
+
+  Ok, let's compare stuff:
+  (remember:  n = —1 )
+
+    (n — 0)(n — 1)(n — 2)...(n — k + 2)(n — k + 1)
+    ——————————————————————————————————————————————
+       1     ·2     ·3   ...  (k — 1)      ·k
+
+        (—2)(—3)(—4)...(—k)( —(k + 1) )
+    =  ————————————————————————————————
+          2  ·3  ·4 ... ·k
+
+    =  (—1)(—1)(—1)...(—1)( —(k + 1) )  =  (—1)ᵏ⁻¹(k + 1)(—1)
+
+    =  (k + 1)(—1)ᵏ
+
+          (n — 0)(n — 1)(n — 2)...(n — k + 1)
+    =>    ——————————————————————————————————— xᵏ  =  (k + 1)(—1)ᵏxᵏ
+             1      2      3   ...     k
+
+          =  (k + 1)(—x)ᵏ
+
+  Ok.
+
+  By the same logic:
+                                 ∞ ╭  ∞                ╮
+    ƒ₃(x)  =  ƒ₂(x)(1 + x)⁻¹  =  ∑ │  ∑ (k + 1)(—x)ᵏ⁺ᵛ │
+                                ᵏ⁼⁰╰ ᵛ⁼⁰               ╯
+
+    =  1 + 1(—x) + 1(—x)² + 1(—x)³ + 1(—x)⁴ + 1(—x)⁵ + ...
+         + 2(—x) + 2(—x)² + 2(—x)³ + 2(—x)⁴ + 2(—x)⁵ + ...
+                 + 3(—x)² + 3(—x)³ + 3(—x)⁴ + 3(—x)⁵ + ...
+                          + 4(—x)³ + 4(—x)⁴ + 4(—x)⁵ + ...
+                                   + 5(—x)⁴ + 5(—x)⁵ + ...
+                                            ......
+
+    =  1 + 3(—x) + 6(—x)² + 10(—x)³ + 15(—x)⁴ + 21(—x)⁵ + ...
+
+  And that's our pattern! Cool cool cool.
+  The coefficients are the third diagonal in Pascal's triangle.
+  The one that goes:
+
+    ╭ 2 ╮       ╭ 3 ╮       ╭ 4 ╮       ╭ 5 ╮
+    │   │  ——>  │   │  ——>  │   │  ——>  │   │  ——>  &c.
+    ╰ 0 ╯       ╰ 1 ╯       ╰ 2 ╯       ╰ 3 ╯
+
+  With  n = —3  and k increasing from zero to infinity,
+  and including the powers of —1 ,
+  that's:
+
+        ╭ —n — 1 + k ╮
+   (—1)ᵏ│            │
+        ╰      k     ╯
+
+  At  n = —2 , we had:  [1 , 2 , 3 , 4 , 5 , ...] ,
+  the second diagonal;
+  before that, at  n = —1 , [1 , 1 , 1 , 1 , 1 , ...] ,
+  the first diagonal.
+  Remember how we've built the triangle,
+  we've used the identity:
+
+    ╭ n ╮     ╭ n — 1 ╮   ╭ n — 1 ╮
+    │   │  =  │       │ + │       │
+    ╰ k ╯     ╰   k   ╯   ╰ k — 1 ╯
+
+           ╭ n + 1 ╮     ╭ n ╮   ╭   n   ╮
+    <=>    │       │  =  │   │ + │       │
+           ╰ k + 1 ╯     ╰ k ╯   ╰ k + 1 ╯
+
+  to extract the algorithm: "shift right, sum down".
+  If  C[n][k]  are the table cells in the triangle,
+  that's:
+
+    C[n+1][k+1]  =  C[n][k] + C[n][k+1]
+
+  with  C[0][0] = 1 .
+  Right, then down, will bring you to the South-East corner.
+  There's a shorter path.
+  It seems that the diagonals are the core generative engine in Pascal's triangle.
+  /*
+    We weren't paying attention;
+    it [O-word_coming] obviously [/O-word_coming] is:
+    n plus one choose k plus one is the formula of the diagonal.
+  */
+  And Blaise's system of orders and orders' exponents tells us: he knew.
+  We've retrieved his cheat code:
+  instead of "shift right, sum down" <—— "accumulate diagonal, write down".
+  (Did we just build an integral by playing Tetris on a grid?)
+  And since binomial coefficients are symmetrical (because  k  =  n — (n — k) ),
+  the Nᵗʰ diagonal is identical to the Nᵗʰ column;
+  so "accumulate row, write South-East" works just as well.
+  Algebraically:
+
+    ╭   n   ╮    n—1 ╭ ν ╮
+    │       │  =  ∑  │   │
+    ╰ k + 1 ╯    ᵛ⁼ᵏ ╰ k ╯
+
+    ╭ n + 1 ╮     k  ╭ n — ν ╮
+    │       │  =  ∑  │       │
+    ╰   k   ╯    ᵛ⁼⁰ ╰ k — ν ╯
+
+  Whence:
+
+    ╭ n ╮     n—1 ╭   ν   ╮     k  ╭ n — 1 — ν ╮
+    │   │  =   ∑  │       │  =  ∑  │           │
+    ╰ k ╯     ᵛ⁼ᵏ ╰ k — 1 ╯    ᵛ⁼⁰ ╰   k — ν   ╯
+
+  How I got this result?
+  By looking at the triangle and bottoming-up in hardcore mode.
+  Do the same if you're curious,
+  you'll get a clearer and more solid proof than any semiotic gymnastics
+  or clumsy-chatty-messy paragraph could provide.
+
+  The basic binomial theorem uses the rows of the triangle,
+  which are all finite (or stuffed with zeroes) because  k ≤ n ;
+  but the diagonals are infinite, because each new step adds one to n,
+  allowing k to take one more value, in infinitu.
+  Since, in the diagonals, the difference between n and k is constant,
+  we could define  ψ  =  n — k ,
+  and re-arrange the arithmetic triangle with horizontal k and vertical ψ;
+  the diagonals would become rows, the columns would remain columns,
+  the rows would become rising diagonals, the triangle would become a square.
+  Or, since apparently, the exponent's absolute value in our binomial expansion,
+  is no longer equal to the set length in our binomial coefficient,
+  n has become equivocal.
+  We need an extra variable name.
+  Let n remain the exponent in  (1 + x)⁻ⁿ ,
+  and ν (nu) be the rows of Blaise Pascal's triangle.
+  Then  ψ  =  ν — k  in  ν choose k.
+
+  //  Pascal's square:
+
+  1   1   1    1     1     1     1      1      1      1       1
+  1   2   3    4     5     6     7      8      9     10      11
+  1   3   6   10    15    21    28     36     45     55      66
+  1   4  10   20    35    56    84    120    165    220     286
+  1   5  15   35    70   126   210    330    495    715    1001
+  1   6  21   56   126   252   462    792   1287   2002    3003
+  1   7  28   84   210   462   924   1716   3003   5005    8008
+  1   8  36  120   330   792  1716   3432   6435  11440   19448
+  1   9  45  165   495  1287  3003   6435  12870  24310   43758
+  1  10  55  220   715  2002  5005  11440  24310  48620   92378
+  1  11  66  286  1001  3003  8008  19448  43758  92378  184756
+
+  The top-most row is  ν = k ( ψ = 0 ), and the left-most column is  k = 0 ;
+  or the other way around:
+  it doesn't matter because the square is symmetrical around its N-W —> S-E (—π/4) diagonal.
+  (Also because ν choose k equals ν choose ν minus k.)
+  /*
+          k = │    0    1    2    3     4     5     6 ...
+    ──────────┼───────────────────────────────────────────
+    ν = k     │ (0,0)(1,1)(2,2)(3,3)( 4,4)( 5,5)( 6,6)...
+    ν = k + 1 │ (1,0)(2,1)(3,2)(4,3)( 5,4)( 6,5)( 7,6)...
+    ν = k + 2 │ (2,0)(3,1)(4,2)(5,3)( 6,4)( 7,5)( 8,6)...
+    ν = k + 3 │ (3,0)(4,1)(5,2)(6,3)( 7,4)( 8,5)( 9,6)...
+    ν = k + 4 │ (4,0)(5,1)(6,2)(7,3)( 8,4)( 9,5)(10,6)...
+    ν = k + 5 │ (5,0)(6,1)(7,2)(8,3)( 9,4)(10,5)(11,6)...
+    ν = k + 6 │ (6,0)(7,1)(8,2)(9,3)(10,4)(11,5)(12,6)...
+          ... │
+
+    or:
+
+      ν = │   k   k+1  k+2  k+3   k+4   k+6   k+7 ...
+    ──────┼───────────────────────────────────────────
+    k = 0 │ (0,0)(1,0)(2,0)(3,0)( 4,0)( 5,0)( 6,0)...
+    k = 1 │ (1,1)(2,1)(3,1)(4,1)( 5,1)( 6,1)( 7,1)...
+    k = 2 │ (2,2)(3,2)(4,2)(5,2)( 6,2)( 7,2)( 8,2)...
+    k = 3 │ (3,3)(4,3)(5,3)(6,3)( 7,3)( 8,3)( 9,3)...
+    k = 4 │ (4,4)(5,4)(6,4)(7,4)( 8,4)( 9,4)(10,4)...
+    k = 5 │ (5,5)(6,5)(7,5)(8,5)( 9,5)(10,5)(11,5)...
+    k = 6 │ (6,6)(7,6)(8,6)(9,6)(10,6)(11,6)(12,6)...
+      ... │
+  */
+  It's still buildable by addition: if k is vertical and ψ is horizontal,
+  and D[ψ][k] are the cells (starting at  D[0][0] = 1 ),
+  then:
+
+    D[ψ][k]  =  D[ψ][k—1] + D[ψ—1][k]
+
+  so: 1 up, 1 right [SUM HERE], 1 down [RESULT HERE];
+  or:  1 left, 1 down [SUM HERE], 1 right [RESULT HERE],
+  so:  D[ψ][k] + D[ψ—1][k+1]  =  D[ψ][k+1] .
+  But also:
+                  k
+    D[ψ+1][k]  =  ∑ D[ψ][m]
+                 ᵐ⁼⁰
+
+  Now, if we compare these tables to our coefficients and our exponent's absolute value (n),
+  at  n = 1 , we get the first row (or column):
+
+    ν  =  [0 , 1 , 3 , 4 , 5 , ...]
+    k  =  [0 , 1 , 3 , 4 , 5 , ...]
+
+  At  k = 0 ,  ν  =  0  =  n — 1  =  n — 1 + k ,
+  then each increase in k is equivalently applied to ν,
+  so at each k,  ν  =  n — 1 + k .
+  Second row: k restarts, ν takes +1, so does n.
+  Third row, idem.
+  So for  1 ≤ n ≤ 3 , the coefficients of  (—x)ᵏ are:
+
+    ╭ n — 1 + k ╮
+    │           │
+    ╰     k     ╯
+
+  Since:
+
+    (—x)ᵏ  =  ( (—1)x )ᵏ  =  (—1)ᵏxᵏ
+
+  the coefficients of xᵏ are:
+
+         ╭ n — 1 + k ╮
+    (—1)ᵏ│           │
+         ╰     k     ╯
+
+  Now, what happens if we apply the binomial coefficient formula to a negative n?
+
+    ╭ —n  ╮     (—n — 0)(—n — 1)(—n — 2)...(—n — k + 1)
+    │     │  =  ———————————————————————————————————————
+    ╰  k  ╯         1      ·2      ·3   ...     ·k
+
+                (—1)(n + 0)(—1)(n + 1)(—1)(n + 2)...(—1)(n + k — 1)
+             =  ———————————————————————————————————————————————————
+                                       k!
+
+                      (n — 1 + k)!/(n — 1)!
+             =  (—1)ᵏ —————————————————————
+                               k!
+
+                           (n — 1 + k)!
+             =  (—1)ᵏ ——————————————————————
+                      k!( (n — 1 + k) — k )!
+
+                     ╭ n — 1 + k ╮
+             =  (—1)ᵏ│           │
+                     ╰     k     ╯
+
+  [IN_PROGRESS]
+
+
+
+
+===================================================================================================
+#13  Swiß connection (3.75/4)
+     Σχολιον A: Where were we?
+===================================================================================================
+
+  [IN_PROGRESS]

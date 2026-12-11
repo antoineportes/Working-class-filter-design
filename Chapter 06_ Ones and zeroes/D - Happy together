@@ -1,0 +1,405 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                    Chapter VI: Ones and zeroes
+                                              part  D
+###################################################################################################
+/*          "Placeholders are the work of the devil."                                            */
+/*                                                    the Bible  ——  (Director's cut)            */
+===================================================================================================
+#07  Muß es seyn?
+===================================================================================================
+
+  //  Method 1: HP, Trapezoidal differentiation
+
+                             //                                //
+  ////  Transfer function    //  ////  Bilinear transform      //  ////  Cutoff pre-warping
+                             //                                //
+                 s           //                2    1 — 1/z    //            2     ╭     T  ╮
+    H_a(s)  =  ——————        //    BLT{s}  =  ——— · ———————    //    wc  =  ——— tan│ ωc ——— │
+               s + ωc        //                T    1 + 1/z    //            T     ╰     2  ╯
+
+
+                               2    1 — 1/z                              1 — 1/z
+                              ——— · ———————                              ———————
+                               T    1 + 1/z                              1 + 1/z
+    H_a( S(z) )  =  ———————————————————————————————————  =  —————————————————————————————————
+                      2    1 — 1/z    2     ╭     T  ╮       1 — 1/z   tan(ωc T/2) (1 + 1/z)
+                     ——— · ——————— + ——— tan│ ωc ——— │       ——————— + —————————————————————
+                      T    1 + 1/z    T     ╰     2  ╯       1 + 1/z          1 + 1/z
+
+                               1 — 1/z
+                 =  ——————————————————————————————  =  H_d(z)
+                    1 — 1/z + tan(ωc T/2)(1 + 1/z)
+
+  //  Let's clean up  tan(ωc·T/2)
+
+    ωc  =  2π·fc  ╮                   2π·fc      π          fc
+                  ├  =>    ωc T/2  =  —————  =  ——— fc  =  —————
+     T  =  1/f_s  ╯                   2·f_s     f_s        f_s/π
+
+  Let's define:
+
+    SRATE_PI  =  f_s/π
+
+  and:
+
+    Ω  =  tan(ωc T/2)
+
+  then:
+
+    tan(ωc·T/2)  =  tan(fc/SRATE_PI)  =  Ω
+
+  //  ok then.
+
+                      1 — 1/z                 1 — 1/z               1 — 1/z
+    H_d(z)  =  —————————————————————  =  —————————————————  =  —————————————————
+               1 — 1/z + Ω·(1 + 1/z)     1 — 1/z + Ω + Ω/z     1 + Ω + (Ω — 1)/z
+
+
+     =>    y( 1 + Ω + (Ω — 1)/z )  =  x( 1 — 1/z )
+
+    <=>    y + yΩ + y(Ω — 1)/z  =  x — x/z
+
+    <=>    y(1 + Ω)  =  x — x/z — y(Ω — 1)/z
+
+                 x — ( x + y(Ω — 1) )/z
+    <=>    y  =  ——————————————————————
+                         Ω + 1
+
+  Let's define:
+    #   ζ  =  x + y(Ω — 1)
+    #  g₁  =  Ω — 1
+    #  g₂  =  1/(Ω + 1)
+
+  Then:
+
+    y[n]  =  ( x[n] — ζ[n—1] )·g₂
+
+  and:
+
+    ζ[n]  =  x[n] + y[n]·g₁
+
+  We need  y[n]  to get  ζ[n] .
+  And  y[n]  requires  ζ[n—1] .
+  If we update ζ after we compute y,
+  ζ will still be  ζ[n—1]  in the expression of y ——
+  —— and y will be  y[n]  in the expression of ζ.
+  Perfect.
+
+  //  Copy/paste this...
+
+@init
+  SRATE_PI  =  SRATE / $PI;      //  srate is f_s (the sampling rate).
+      zeta  =  0;                //  $PI is π.
+
+@slider
+  tmp  =  tan( Hz/SRATE_PI );    //  Hz is  fc = ωc/2π (the cutoff in Hertz).
+   g1  =  tmp - 1;               //  "g" as in "g"ain.
+   g2  =  1 / (tmp + 1);
+
+@sample
+   out  =  (in - zeta) * g2;
+  zeta  =  in  +  out * g1;
+
+  //  Tested, working.
+
+  Bode plot:    https://www.desmos.com/calculator/d3gsuggjrr  [[NEEDS_UPDATE_OR__FIXING__I_FORGOT__BUT_DEFINITELY_ONE_OF_THE_TWO]]
+
+  Jolly good.
+  Let's make a digital low-pass filter.
+
+  [FREQUENCY RESPONSE COMING SOO... SOME DAY]
+
+
+
+===================================================================================================
+#08  Es muß seyn!
+===================================================================================================
+
+  //  Method 2: LP, Trapezoidal integration
+
+                                            //
+  ////  Analogue block diagram              //  ////  Trapezoidal integrator
+                                            //
+               ┌────┐   ┌─────┐             //         ┌─────┐
+    x ──>(+)──>│ wc ├──>│ 1/s ├──>o──> y    //    x ──>│ T/2 ├──>o───>(+)───>o──> y
+          ^ —  └────┘   └─────┘   │         //         └─────┘   │     ↑ +   │
+          │                       │         //                   │  ┌──┴──┐  │
+          └───────────────────────┘         //                   │  │ 1/z │  │
+                                            //                   │  └──┬──┘  │
+                                            //                   │   + ↑ +   │
+                                            //                   └───>(+)<───┘
+  ////  Merging
+
+               ┌────┐   ┌─────┐               ψ    ξ         //
+    x ──>(+)──>│ wc ├──>│ T/2 ├──>o───>(+)───>o───>o──> y    //  Possible improvements:
+          ↑ —  └────┘   └─────┘   │     ↑ +   |    │         //
+          │                       │  ┌──┴──┐  |    │         //  ψ and ξ are both y
+          │                       │  │ 1/z │  |    │         //  ——> they can merge.
+          │                       │  └──┬──┘  |    │         //
+          │                       │   + ↑ +   |    │         //  wc and T/2 are linear factors
+          │ ξ                     └───>(+)<───┘ ψ  │         //  ——> they can merge.
+          └────────────────────────────────────────┘         //
+
+  ////  Fixing
+
+             α  ┌───────┐   β
+    x ──>(+)───>│ wcT/2 ├──>o───>(+)───>o──> y
+          ^ —   └───────┘   │     ↑ +   │
+          │                 │  ┌──┴──┐  │
+          │                 │  │ 1/z │  │
+          │                 │  └──┬──┘  │
+          │                 │   + ↑ +   ↓
+          │                 └───>(+)<───o
+          │                       ζ     │
+          └─────────────────────────────┘
+
+    #  α  =  x — y
+    #  β  =  α·wc·T/2
+    #  ζ  =  β + y
+
+    y[n]  =  β[n] + ζ[n—1]
+
+    <=>    β[n]  =  y[n] — ζ[n—1]
+
+    ζ[n]  =  β[n] + y[n]  =  y[n] — ζ[n—1] + y[n]  =  2y[n] — ζ[n—1]
+
+    y[n]  =  β[n] + ζ[n—1]  =  α[n]·wc·T/2 + ζ[n—1]
+          =  ( x[n] — y[n] )wc·T/2 + ζ[n—1]
+
+  Apparently, we can drop the discrete-time indexes
+  on the condition that we update ζ after y.
+  Go:
+
+    y  =  (x — y)wc·T/2 + ζ
+       =  x·wc·T/2 — y·wc·T/2 + ζ
+
+    <=>    y + y·wc·T/2  =  x·wc·T/2 + ζ
+
+    <=>    y( 1 + wc·T/2 )  =  x·wc·T/2 + ζ
+
+                 x·wc·T/2 + ζ    //  knowing y, we can update ζ:
+    <=>    y  =  ————————————    //
+                  1 + wc·T/2     //    ζ  =  2y — ζ
+
+
+  We now have a 1-pole low-pass 2-line algorithm.
+  But it's using  wc·T/2 ,
+  which we still haven't defined.
+  Let's not innovate and pre-warp at cutoff.
+  As usual: ωc is the analogue cutoff,
+  wc is the pre-warped cutoff.
+  Then (using the results from #06):
+
+            2                 //  f_s  =  1/T  is the sampling rate.
+    wc  =  ——— tan(ωc·T/2)    //
+            T                 //  fc   =  ωc/2π  is the analogue cutoff in Hertz.
+
+  Then:
+                2     ╭ 2π·fc ╮  T         ╭     π  ╮
+    wc·T/2  =  ——— tan│ ————— │ ———  =  tan│ fc ——— │
+                T     ╰ 2·f_s ╯  2         ╰    f_s ╯
+
+                  ╭   fc  ╮
+            =  tan│ ————— │
+                  ╰ f_s/π ╯
+
+  //  Copy/paste this...
+
+@init
+  SRATE_PI  =  SRATE / $PI;            //  srate is f_s (the sampling rate).
+      zeta  =  0;                      //  $PI is π.
+
+@slider
+  g1  =  tan( Hz/SRATE_PI );           //  Hz is fc (the cutoff in Hertz).
+  g2  =  1 / (1 + g1);                 //  "g" as in "g"ain...
+
+@sample
+   out  =  (in * g1  +  zeta) * g2;
+  zeta  =  2 * out  -  zeta;
+
+  //  Tested, working.
+
+  Before plotting this digital filter,
+  we need to figure out its transfer function in terms of z.
+  From the block diagram:
+
+    (x — y)wc·T/2 + ( (x — y)wc·T/2 + y )z⁻¹  = y
+
+    <=>    y  =  x·wc·T/2 — y·wc·T/2 + ( x·wc·T/2 — y·wc·T/2 + y )z⁻¹
+
+    <=>    y + y·wc·T/2  =  x·wc·T/2 + x·wc·T/2·z⁻¹ — y·wc·T/2·z⁻¹ + yz⁻¹
+
+    <=>    y + y·wc·T/2 + y·wc·T/2·z⁻¹ — y·z⁻¹  =  x·wc·T/2 + x·wc·T/2·z⁻¹
+
+    <=>    y( 1 + wc·T/2 + wc·T/2·z⁻¹ — z⁻¹ )  =  x( wc·T/2 + wc·T/2·z⁻¹ )
+
+            y           wc·T/2 + wc·T/2·z⁻¹
+    <=>    ———  =  —————————————————————————————
+            x      1 + wc·T/2 + wc·T/2·z⁻¹ — z⁻¹
+
+                        wc·T/2 + wc·T/2·z⁻¹
+                =  ——————————————————————————————  =  H_d(z)
+                   (1 + wc·T/2) + (wc·T/2 — 1)z⁻¹
+
+  Bode plot:    https://www.desmos.com/calculator/cncscutjbc    !!!! [VERY LIKELY NEEDS FIXING]
+
+  //  Magnitude response:
+
+    num  =  wc·T/2 + wc·T/2·z⁻¹  =  g₁ + g₁exp(—sT)
+
+         =  g₁ + g₁{ cos(—ωT) + j·sin(—ωT) }
+
+         =  g₁ + g₁·cos(ωT) — j·g₁·sin(ωT)
+
+       ╭ Re(num)  =  g₁( 1 + cos(ωT) )
+    => ┤
+       ╰ Im(num)  =  —g₁·sin(ωT)
+
+    |num|²  =  ( g₁ + g₁·cos(ωT) )² + g₁²·sin²(ωT)
+
+            =  g₁² + 2g₁²cos(ωT) + g₁²cos²(ωT) + g₁²sin²(ωT)
+
+            =  g₁² + 2g₁²cos(ωT) + g₁²( cos²(ωT) + sin²(ωT) )
+
+            =  g₁² + 2g₁²cos(ωT) + g₁²
+
+            =  2g₁² + 2g₁²cos(ωT)
+
+            =  2g₁²( 1 + cos(ωT) )
+
+    den  =  (1 + wc·T/2) + (wc·T/2 — 1)z⁻¹
+
+         =  1 + g₁ + (g₁ — 1)exp(—sT)
+
+         =  1 + g₁ + (g₁ — 1){ cos(—ωT) + j·sin(—ωT) }
+
+         =  1 + g₁ + (g₁ — 1)cos(ωT) — j(g₁ — 1)sin(ωT)
+
+       ╭ Re(den)  =  (g₁ + 1) + (g₁ — 1)cos(ωT)
+    => ┤
+       ╰ Im(den)  =  —(g₁ — 1)sin(ωT)  =  (1 — g₁)sin(ωT)
+
+    Re(den)²  =  ( (1 + g₁) + (g₁ — 1)cos(ωT) )²
+
+              =  (1 + g₁)² + 2(1 + g₁)(g₁ — 1)cos(ωT) + (g₁ — 1)²cos²(ωT)
+
+              =  1 + 2g₁ + g₁² + 2(g₁ — 1 + g₁² — g₁)cos(ωT) + (g₁ — 1)²cos²(ωT)
+
+              =  1 + 2g₁ + g₁² + 2(g₁² — 1)cos(ωT) + (g₁² — 2g₁ + 1)²cos²(ωT)
+
+    Im(den)²  =  (1 — g₁)²sin²(ωT)  =  (1 — 2g₁ + g₁²)(1 — cos²(ωT))
+
+              =  1 — 2g₁ + g₁² — (1 — 2g₁ + g₁²)cos²(ωT)
+
+    |den|²  =  1 + 2g₁ + g₁² + 2(g₁² — 1)cos(ωT) + (g₁² — 2g₁ + 1)²cos²(ωT)
+               + 1 — 2g₁ + g₁² — (1 — 2g₁ + g₁²)cos²(ωT)
+
+            =  1 + 1 + 2g₁ — 2g₁ + g₁² + g₁² + 2(g₁² — 1)cos(ωT)
+               + (g₁² — 2g₁ + 1)²cos²(ωT) — (g₁² — 2g₁ + 1)cos²(ωT)
+
+            =  2 + 2g₁² + 2(g₁² — 1)cos(ωT)  =  2(g₁² + 1) + 2(g₁² — 1)cos(ωT)
+
+                      2g₁²( 1 + cos(ωT) )
+    |H_d(z)|²  =  ——————————————————————————————
+                  2(g₁² + 1) + 2(g₁² — 1)cos(ωT)
+
+  ////  Notable values:
+
+    # DC
+
+      ω = 0
+
+      |num|²  =  2g₁² + 2g₁²cos(0)  =  4g₁²
+
+      |den|²  =  2(g₁² + 1) + 2(g₁² — 1)cos(0)
+
+              =  2g₁² + 2 + 2g₁² — 2  =  4 g₁²
+                    __________      ___
+      |H_d(z)|  =  √ 4g₁²/4g₁²  =  √ 1   =  1  =  0 dB
+
+    # cutoff
+
+      ω  =  ωc  =  arctan( wc·T/2 )·2/T
+
+      <=>    ωT  =  2·arctan(g₁)
+
+      |num|²  =  2g₁² + 2g₁²cos( 2·arctan(g₁) )
+
+    /*
+      Double angle formula, demonstrated in section #11:
+
+        cos(2x)  =  2·cos²(x) — 1    //  Basically:  Euler + Pythagoras.
+
+      Then:  cos²( arctan(x) )
+                                                   sin(φ)
+        arctan(x)  =  φ    <=>    x  =  tan(φ)  =  ——————
+                                                   cos(φ)
+                      1 — cos²(φ)
+        <=>    x²  =  ———————————    <=>    x²cos²(φ)  =  1 — cos²(φ)
+                        cos²(φ)
+                                                                       1
+        <=>    cos²(φ)(x² + 1)  =  1    <=>    cos²( arctan(x) )  =  ——————
+                                                                     x² + 1
+      So:
+
+        cos( 2·arctan(g₁) )  =  2·cos²( arctan(g₁) ) — 1
+
+              2            2 — g₁² — 1     1 — g₁²
+        =  ——————— — 1  =  ———————————  =  ———————
+           g₁² + 1           g₁² + 1       1 + g₁²
+
+    */
+                                 1 — g₁²     2g₁² + 2g₁⁴ + 2g₁² — 2g₁⁴       4g₁²
+      |num|²  =  2 g₁²  +  2 g₁² ———————  =  —————————————————————————  =  ———————
+                                 1 + g₁²              1 + g₁²              1 + g₁²
+
+
+      |den|²  =  2(g₁² + 1) + 2(g₁² — 1)cos( 2arctan(g₁) )
+
+                                         1 — g₁²
+              =  2(g₁² + 1) + 2(g₁² — 1) ———————
+                                         1 + g₁²
+
+                 2(g₁² + 1)² + 2(g₁² — 1)(1 — g₁²)
+              =  —————————————————————————————————
+                              1 + g₁²
+
+                   g₁⁴ + 2g₁² + 1 + g₁² — g₁⁴ — 1 + g₁²
+              =  2 ————————————————————————————————————
+                                 1 + g₁²
+
+                   2g₁² + g₁² + g₁²       8g₁²
+              =  2 ————————————————  =  ————————
+                        1 + g₁²          1 + g₁²
+                    __________      _____      _____
+      |H_d(z)|  =  √ 4g₁²/8g₁²  =  √ 4/8   =  √ 1/2   =  (1/2)⁽¹ᐟ²⁾
+
+                ≈  0.7071067811865475244008443621048490392848359376884740365883398689...
+
+                ≈  —3.010299956639811952137388947244930267681898814621085413104274611... dB
+
+    # Nyquist
+
+      ω  =  2π·f_s/2  =  2π/2T  =  π/T
+
+      <=>    ωT  =  π
+
+      |num|²  =  2g₁² + 2g₁²cos(π)  =  2g₁² — 2g₁²  =  0
+
+      |den|²  =  2(g₁² + 1) + 2(g₁² — 1)cos(π)
+
+              =  2(g₁² + 1) — 2(g₁² — 1)
+
+              =  2g₁² + 2 — 2g₁² + 2  =  4
+                    _____
+      |H_d(z)|  =  √ 0/4   =  0/2  =  0  =  —∞ dB
+
+  //  Phase response:
+
+  [IN PROGRESS]

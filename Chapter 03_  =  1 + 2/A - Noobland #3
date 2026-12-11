@@ -1,0 +1,2217 @@
+###################################################################################################
+###################################################################################################
+                                    WORKING CLASS FILTER DESIGN
+###################################################################################################
+###################################################################################################
+
+###################################################################################################
+                                      Chapter III:  =  I + II
+###################################################################################################
+/*          "So schreitet in dem engen Breterhaus                                                */
+/*           Den ganzen Kreis der Schöpfung aus                                                  */
+/*           Und wandelt, mit bedächtger Schnelle,                                               */
+/*           Vom Himmel, durch die Welt, zur Hölle."                                             */
+/*                                                                 ——  Goethe (Faust I)          */
+===================================================================================================
+#01  More calculus (yay!)
+===================================================================================================
+
+  /*
+    EDIT:
+      This section is me starting to learn Calculus.
+      It's one of the earliest pieces I've written for this book...
+      long before the Chapter I's part B.
+      Not that I'm mature now... but back then it was even worse.
+
+      I'm not explaining like you're dumb: I'm dumb and trying to understand.
+      Please don't take it the wrong way.
+
+      (I've fixed what was borderline false or highly misleading ——
+      —— while trying my best to go easy on revisionism...)
+
+      If you've read the full Chapter I and this feels like regression,
+      it's because you're assuming time is linear.
+  */
+
+  Let's say:  y  =  ƒ(x) .
+
+  Then let's say we increase x by an infinitesimal amount dx;
+  y will receive a corresponding variation dy
+  (increase or decrease or stagnation, depending on ƒ).
+
+  Then:
+
+    ƒ(x + dx)  =  y + dy  =  ƒ(x) + dy
+
+    <=>    dy  =  ƒ(x + dx) — ƒ(x)
+
+  Let's call back our snail from Chapter II.
+  If x is time and y is distance,
+  then dy is:
+
+    how much distance the snail has covered during the time dx.
+
+  So dy is a distance.
+  Its value is dependent upon the duration of dx.
+  So if we want the rate of change of y (the speed of the snail),
+  we need to normalise dy relatively to dx.
+  That is: we don't want dy, we want dy per dx
+  —— whose shortened notation is:  dy/dx .
+  The differential operator "d" is both in the numerator and the denominator,
+  so it kind of cancels out... (?)
+  Except: integrals...
+  So, better yet: it's dimension-less.
+  (Which is why we're allowed to define speed as "distance over time"
+  without mention of infinitesimal change.)
+  /*
+    Read my book if you have to, but really: don't quote it...
+  */
+
+  If:
+
+    dy  =  ƒ(x + dx) — ƒ(x)
+
+  then:
+
+     dy       ƒ(x + dx) — ƒ(x)
+    ————  =  ——————————————————
+     dx              dx
+
+  /*
+    Or rather, since dx is infinitesimal:    //  The limit was implied already
+                                             //  in the word "infinitesimal",
+       dy           ƒ(x + dx) — ƒ(x)         //  but adding such redundancy to the formula
+      ————  =  lim ——————————————————        //  frees it from needing
+       dx     dx—>0       dx                 //  an explanatory paragraph.
+                                             //  (... he wrote... in an explanat—SHHH!)
+  */
+
+  Now let's define  g(x)  so that  ƒ(x) = α·g(x) , α being a constant.
+  Let's also define  dƒ = dy , so that we can distinguish it from dg,
+  (the variation of  g(x)  corresponding to an increase of x by dx).
+
+  Then:
+
+     dy       dƒ           α·g(x + dx) — α·g(x)
+    ————  =  ————  =  lim ——————————————————————
+     dx       dx     dx—>0         dx
+
+                     g(x + dx) — g(x)
+          =  lim  α ——————————————————
+            dx—>0          dx
+
+                    g(x + dx) — g(x)
+          =  α·lim ——————————————————  =  α·dg/dx
+              dx—>0        dx
+
+  In what precedes,
+  I've been taking for granted that  ƒ(x)  and  g(x)  have no discontinuity
+  and share the same domain of definition.
+  It's actually not necessarily granted.
+  If it's not true, this will break our equations.
+  Which is another way of saying that continuity and equal domain of definition
+  are the conditions for our equations to be true
+  (otherwise they would require explicit domain restrictions).
+  /*
+    By the way:
+    I had a wrong concept of these terms for a while;
+    clarification won't hurt.
+      #  The *domain* of a function is the set of its input (its variable).
+           E.g.:  ƒ(x)  =  1/x  is defined for all non-zero complex x.
+           So:  x  ϵ  C — 0 .
+      #  The *range* of a function is the set of its output.
+           E.g.:  ƒ(z)  =  exp( Re(z) )  is real and strictly positive.
+           So:  ƒ(z)  ϵ  R>0 .
+      #  The *codomain* of a function is conceptually close.
+         To put it simply: the codomain is part of the function's definition,
+         while the range is a consequence of it.
+           E.g.:  ƒ(x) = —x²  could very well take complex input and output,
+           but if we define it as mapping R onto R, then it can no longer.
+           But any real number is still allowed, so that's the codomain.
+           And since squared real numbers are positive, —x² will always be negative.
+           "Negative real numbers" is the range.
+           All numbers in the range are in the codomain, not necessarily the other way around.
+           (In our example, strictly positive numbers are in the codomain but not in the range.)
+      #  A *discontinuity* (without further explanation)
+         means a **curve** discontinuity.
+           E.g. (1):
+             ƒ(x)  =  └ x ┘  (meaning: " floor(x) ")
+             has a continuous domain and a discontinuity at each integer.
+           E.g. (2):
+             ƒ(x)  =  tan(xπ/2)  is not discontinuous per se,
+             because even though (or rather: precisely because)
+             its curve jumps from +∞ to —∞ at each odd integer,
+             these points are not in its domain:
+             if you travel from 2 to 1 on  tan(xπ/2) 's curve,
+             you'll end up at —∞;
+             if you come from zero, you'll end up at +∞.
+             Left limit ≠ right limit (unless Riemann sphere...).
+             The point is multivalued, ergo not in the domain.
+             It's a **domain** discontinuity,
+             not a stricto sensu discontinuity.
+             You don't have a discontinuity outside of your domain.
+             You don't have [whatever] where you don't exist.
+             I won't "meet you on the dark side of the moon"
+             if "there is no dark side of the moon really".
+  */
+  These equations prove the constant factor rule.
+  This paragraph describes the conditions under which said rule is valid.
+
+  //  Chain rule
+  Ok, let's start over and have:  h(x)  =  ƒ( g(x) ) .
+
+  /*
+    ////  Actually, no.
+      One thing I really appreciate about the Leibnizian notation:
+      it embeds most differentiation rules in the form of algebraic relations.
+      E.g.:  d(α ƒ)/dx  =  α dƒ/dx  ...
+      Not intended as actual algebraic equivalence,
+      more like encoded mnemonics ——
+      —— not operational calculus yet (embryonic perhaps?),
+      but very useful and clever in that regard.
+
+      The down side: not exactly swift nor lightweight —— can be cumbersome.
+      E.g.:  right now,
+      when the composition of two functions requires defining a third one.
+      In this very case, ok.
+      But if you're trying to generalise to an undefined number of compositions,
+      Leibnizian notation becomes pretty much inapt.
+
+      So let's use Lagrange's notation (see Chapter I, #08).
+      And the ring composition operator:  ∘
+      //  https://en.wikipedia.org/wiki/Function_composition
+      (I couldn't find who came up with it, but I've seen it in papers from the 1940s,
+      and noticed its absence in 1930s papers...)
+      ((I'll use ° in multiline equations because monospace.))
+
+      Now  (ƒ ∘ g)(x)  means  ƒ( g(x) )
+      and  (ƒ ∘ g)'(x)  is its first derivative with respect to x.
+      No need for  h(x) .
+  */
+
+  //  Chain rule
+  Ok, let's start over and ask:  (ƒ ∘ g)'(x)  ?
+
+                        ƒ( g(x + dx) ) — ƒ( g(x) )
+    (ƒ ° g)'(x)  =  lim ——————————————————————————
+                   dx—>0           dx
+
+  Since:                             //  (also):
+                             bar     //
+    foo  =  foo·1  =  foo · —————    //    dg  =  g(x + dx) — g(x)
+                             bar     //
+  and:
+
+    dx —> 0    =>    dg —> 0
+
+  (since  g(x)  is continuous —— otherwise it's not differentiable with these classical tools.)
+
+  Then:
+                        ƒ( g(x) + dg ) — ƒ( g(x) )    dg
+    (ƒ ° g)'(x)  =  lim —————————————————————————— · ————
+                   dx—>0           dx                 dg
+
+                        ƒ( g(x) + dg ) — ƒ( g(x) )   g(x + dx) — g(x)
+                 =  lim —————————————————————————— · ————————————————
+                   dx—>0           dg                      dx
+
+                 =  ƒ'( g(x) ) · g'(x)
+  /*
+    Ok.
+    Except: by dividing by dg, we're assuming it's non-zero.
+    What if not?
+    (Meaning "not non-zero"... so zero.)
+    E.g. (1):
+
+      g(x)  =  sin( ln(x) )
+
+      x —> 0⁺
+
+    Since:
+
+      ln(1)  =  0
+
+    and:
+
+      ln(0)  =  —∞
+
+    as x decreases from 1 to 0,
+    ln(x)  falls down to —∞;
+    and not linearly (that straight line would be vertical...).
+    We're falling down with an increasing velocity ——
+    —— in fact, we can express this movement mathematically:
+
+      y = ln(x)    =>    exp(y) = x
+
+          x = 1    =>    exp(y) = 1    =>    y = 0
+
+          x = 0    =>    exp(y) = 0    =>    y = —∞
+
+    The vertical and horizontal axis switch places,
+    right to left becomes up to down,
+    up to down becomes right to left.
+    The curves are symmetrical with respect to the  x = y  axis.
+    /*
+      Slope:
+        x = y  ——>  sin = cos  ——>  tan = 1  ——>  ± π/4
+        ——>  diagonal of a square
+        (+ or — means "choose your favourite direction")
+    */
+    So we're shrinking the left infinite semi-plane of  exp(x)  inside ]0 , 1].
+    So moving x towards zero from the right (from 1)
+    and feeding sine with x's natural logarithm
+    will output all values of  sin(—x)  inside  0 ≤ x < +∞ ,
+    with —x decreasing exponentially so that ]—∞ , 0] fits inside ]0 , 1].
+    Which means that the frequency of sine's oscillations is exponentially growing.
+    So when we're very close to zero,
+    these oscillations happen so fast that there's a chance that:
+
+      g(x)  =  g(x ± dx)
+      =>    dg  =  0
+      =>    dg/dg  =  0/0
+
+    Ok, we can always take a smaller dx to land between these oscillations ——
+    —— the issue has slipped to the left, it's not solved.
+    We've entered cognitive oscillation,
+    and the exponentially growing speed has our brain facing implosion.
+
+    When this (dg = 0) happens,
+    ƒ's variable ——  g(x)  —— is virtually constant,
+    so we don't need the chain rule,
+    we can bypass it temporarily so that our algebra remains legal,
+    using a piecewise function:
+
+                                ƒ( g(x) + dg ) — ƒ( g(x) )
+      FIX(dg)  =  (dg ≠ 0)  ?  ———————————————————————————  :  ƒ'( g(x) )  ;
+                                           dg
+
+    When dg tends to zero,
+    the "if" expression becomes the expression of  (ƒ' ∘ g)(x) ,
+    which is the "else" expression.
+    /*
+      The sentence above confuses me each time I read it.
+      I keep editing it and restoring its initial form...
+      It's apparently the best phrasing with which I'm able to come up.
+      Thus the best I can suggest is:
+      read it repeatedly until you know it by heart,
+      then have it loop in your head while pausing on each term in the equation.
+    */
+    So  FIX(dg)  is continuous at zero.
+    And:
+
+      ƒ( g(x) + dg ) — ƒ( g(x) )  =  FIX(dg)·dg
+
+    /*
+      Which is obvious for the "if" part;
+      regarding the "else" part:
+
+        dg = 0
+
+        =>  (1)  FIX(dg)·dg  =  0
+
+        =>  (2)  ƒ( g(x) + dg ) — ƒ( g(x) )  =  ƒ( g(x) ) — ƒ( g(x) ) =  0
+
+        (1) + (2)  =>  alles gut.
+    */
+    Then:
+                       ╭   ƒ( g(x) + dg ) — ƒ( g(x) )     dg
+                       │  ———————————————————————————— · ————    if  dg ≠ 0
+               dg      │               dg                 dx
+      FIX(dg) ————  =  ┤
+               dx      │                                  dg
+                       │                    ƒ'( g(x) ) · ————    if  dg = 0
+                       ╰                                  dx
+    so:
+                   dg
+      lim FIX(dg) ————  =  (ƒ' ∘ g)(x) · g'(x)
+     dx—>0         dx
+
+                        =  (ƒ ∘ g)'(x)  ∀ dg
+    Ok.
+  */
+
+  How about an example?
+  Ok, let  ƒ(x) = exp(x)  and  g(x) = k·x  (k being constant).
+  Then:
+
+    (ƒ ∘ g)(x)  =  exp(kx)
+
+  Let's find  g'(x)  first:
+
+                  k·(x + dx) — k·x         k·(x + dx — x)
+    g'(x)  =  lim ————————————————  =  lim ——————————————
+             dx—>0       dx           dx—>0      dx
+
+           =  k · lim dx/dx  =  k
+                 dx—>0
+
+  Then,  exp(x)  being its own derivative,  ƒ'(x) = ƒ(x) .
+  So:
+
+    (ƒ ∘ g)'(x)  =  g'(x)·ƒ'( g(x) )  =  k·exp(kx)
+
+  Let's define:  h(x) = (ƒ ∘ g)(x) = exp(kx)
+  then:
+
+    h'(x)  =  dh/dx  =  k exp(kx)
+
+  Let's imagine we want to build  h(x) 's curve
+  by successively aggregating each of its values
+  corresponding to an infinitesimal successive increase in its input,
+  from  x = a  to  x = b .
+  I hope it's clear.
+  Basically, each x is the previous one plus dx,
+  then each  h(x)  is the previous one plus dh.
+  We'd get a pseudo-continuous sum starting at  h(a)
+  and adding dh up to  h(b) .
+  I'm obviously describing an integral.
+  But what is dh?
+
+    ——>  dh  =  (dh/dx)·dx  =  h'(x)·dx
+
+    So in our example:  dh  =  k·exp(kx)·dx
+
+  Then the integral form of  h(x) , in the range ]a , b],
+  would be:
+                     b
+                    ⌠
+    h(b)  =  h(a) + | k·exp(kx)·dx
+                    ⌡
+                     a
+                              b
+                             ⌠
+    <=>    h(b) — h(a)  =  k·| exp(kx)·dx
+                             ⌡
+                              a
+                                  b
+           exp(kb) — exp(ka)     ⌠
+    <=>    —————————————————  =  | exp(kx)·dx
+                   k             ⌡
+                                  a
+  /*
+    EDIT:
+      I've re-written, this comment twice now!
+      Chapter I's been revised since,
+      and it shouldn't confuse you as much as it could confuse me:
+      I had a hard time making sense of why  h(a)  appears twice in the equation ——
+      —— I thought: it's computed redundantly, calculus has it all wrong...
+      Don't worry: calculus is fine.
+
+      If you want to draw 11 consecutive segments,
+      you'll need 12 points.
+      a is point number zero.
+      The first rectangle under the curve has an area of  h(a + dx)dx , not  h(a)dx  ——
+      —— otherwise there would be 12 rectangles and 13 points,
+      or  h(b)  would not be reached (we would stop at  h(b — dx) ).
+      Hence the span:  ]a , b] , and not:  [a , b]  (hopefully fixed everywhere...).
+
+      (That's the reason behind the preferred use of right Riemann sums all over this book.)
+      (See Chapter I, #07 "Ewige Wiederkunft", Desmos: "Calculus 101".)
+      //  https://www.desmos.com/calculator/8cnsrnpc7i
+  */
+
+  Now let's be ridiculously random,
+  and suppose we were to meet an integral in the form:
+
+     t
+    ⌠
+    | exp(sτ)dτ
+    ⌡
+     t₀
+
+  we would know it's equal to:
+
+    exp(st) — exp(st₀)
+    ——————————————————    [1]
+            s
+
+  Why do we care?
+  Perhaps we don't.
+
+
+
+===================================================================================================
+#02  What is sound?
+===================================================================================================
+
+  Sound is a variation of pressure propagating through matter.
+  When this matter (usually air or water) is in contact with our ears and our brain notices it,
+  it's called hearing.
+
+  We've seen, with Fourier,
+  that (in the frequency domain) this phenomenon is decomposable in an infinite sum of partials,
+  called "spectrum".
+  Each partial corresponds to a sinusoid.
+  So every time a variation of pressure propagates through matter,
+  the phenomenon can be expressed as periodic oscillations ——
+  —— infinite sum means all frequencies are always present
+  if we admit that their amplitude can be zero.
+
+  We don't necessarily hear identical repeated patterns,
+  and yet that's all we ever hear.
+  Unless their frequency is too low (infrasonic) or too high (ultrasonic).
+  Random sounds are deterministic:
+  digital white noise is generated by randomising each sample,
+  and yet it produces all frequencies,
+  that is: oscillations of fixed period.
+  Spinoza wrote (Ethics) that everything has a cause,
+  and that "random" only means "of ignored cause".
+  Reject this principle and no science is left.
+
+  If there's movement, there's energy.
+  Energy takes many forms and is always convertible
+  (although modern physics is currently stuck with entropy).
+  Taking advantage of this convertibility is what analogue circuits do:
+  variations of pressure become electromagnetic variations.
+  The movement is reproduced, hence the name "analogue",
+  meaning equivalent in a different form.
+
+  Therefore Fourier's decomposition applies to analogue signals.
+  Any voltage has a spectrum.
+  If it's a pure DC offset (constant voltage),
+  then all partials have an amplitude of zero
+  except the one whose frequency is zero.
+  But the integral is valid.
+  We've seen (Chapter I) that the inverse Fourier transform
+  can be considered a special case of the inverse Laplace transform
+  —— so not all Laplace is Fourier, but all Fourier is Laplace.
+  Then the inverse Laplace transform can describe any analogue signal.
+  Whatever we feed our circuit,
+  and whatever comes out,
+  will oscillate at all frequencies (remember: zero is a number).
+
+  So if we focus on one isolated partial at the input,
+  we know it will be present at the output.
+  Phase and peak amplitude might not be the same (peak amplitude might be zero),
+  but all frequencies are always everywhere.
+  Even absolute silence is just all peak amplitudes equal to zero.
+  That's right: silence is sound ——
+  —— sometimes music even: ever listened to Franz Schubert?
+  (In French, a crotchet rest is called a "soupir". It means "sigh".)
+  A black picture is a picture.
+  Silence is black sound.
+
+
+
+===================================================================================================
+#03  Where were we?
+===================================================================================================
+
+  So!
+  At the end of Chapter I #06,
+  we had a magical formula that represents pretty much anything with a spectrum,
+  i.e. any audio signal (and far more).
+  It's called the inverse Laplace transform,
+  and looks like this:
+
+                   σ+j∞               //
+               1   ⌠                  //  Ain't it beautiful?
+    ƒ(t)  =  ————— | F(s)exp(st)ds    //  Just pause,
+              2πj  ⌡                  //  watch and enjoy.
+                   σ-j∞               //
+
+  where:
+    #  s  =  σ + jω
+    #  σ and ω are purely real numbers
+    #  σ is constant for all values of s AND over time.
+
+  If (1)
+    σ = 0 ,
+    then  s = jω
+    and  F(s)exp(st)  is a complex sinusoid
+    whose complex amplitude is  F(s) .
+  If (2)
+    σ = [anything else]
+    then the real amplitude is exponentially growing or decaying.
+
+  We want an analytic signal.
+  So we want (1).
+  We want AN analytic signal —— not an infinity of them.
+  So the full spectrum, however beautiful, is not practical.
+  The clever move here is to test our circuit with one steady partial
+  and deal with the rest of the spectrum later.
+  Plus if we leave s = jω undefined, ω can be anything.
+  So if we're lucky, the results of the test might hold for any frequency...
+
+  Oh yeah I forgot to mention: we're testing RC now.
+
+  //  Across the capacitor
+  At the end of Chapter II,
+  we had a schematic and a half-solved differential equation.
+  The voltage across the resistor had two distinct equations,
+  but both relied on the voltage across the capacitor.
+  So it seems we're bound to solve the latter first.
+  Then the voltage across the capacitor will be our output signal until further notice.
+  The voltage across the generator remains the input.
+  We'll be very original and name the input  x(t)  [formerly  u_A(t) ],
+  and the output  y(t)  [formerly  u_C(t) ].
+
+  Then the schematic becomes:
+              ┌───┐
+    x(t)  o───│ R │───┬───o  y(t)
+              └───┘ ┌─┴─┐
+                    │ C │
+                    └─┬─┘
+                      ┴
+                     0 V
+
+  And the differential equation:
+
+                     t
+                    ⌠    ╭             ╮
+    y(t)  =  y(0) + | ωc │ x(τ) — y(τ) │ dτ
+                    ⌡    ╰             ╯
+                     0
+
+  where:  ωc = 1/RC
+
+  Now if we feed the circuit with an analytic signal (i.e. a complex sinusoid),
+  we want:
+
+    x(t)  =  X(s)exp(st)
+
+  where:
+
+    #  X(s)  is the *constant* complex amplitude
+        ("constant" meaning "not a function of time (t)"),
+
+    #  s = jω
+         ( σ + jω  with  σ = 0 ),
+            ____
+    #  j = √ —1
+         (another constant then),
+
+    #  ω is a constant frequency
+         (in rad./s),
+
+    #  t is time
+         (the only variable in the expression).
+
+  Nice.
+  But first thing in the equation is:  x(τ) — y(τ) ...
+  so:  X(s)exp(st) minus ???
+  We know that  y(t)  is an analogue audio signal.
+  So it has a spectrum —— an array of partials.
+  So  Y(s)exp(st)  exists in the output.
+  But is it  y(t)  from the differential equation?
+  RC could very well shift  x(t) 's frequency (ω)
+  or generate new partials with non-zero real amplitude.
+  So the best we can affirm is that  y(t)  is a Laplace integral ——
+  —— which, again, is beautiful ——
+  —— but a bit overwhelming.
+  Since  Y(s)exp(st)  exists,
+  if we go back to the original differential equation (before the integral came in),
+  and assume it's the only partial in  y(t) 's spectrum,
+  then, according to the chain rule,
+  we get:
+
+    dy/dt  =  ωc ( x(t) — y(t) )
+
+    <=>    sY(s)exp(st)  =  ωc { x(t) — Y(s)exp(st) }
+
+            sY(s)exp(st)
+    <=>    ——————————————  +  Y(s)exp(st)  =  x(t)
+                 ωc
+
+                    ╭  s         ╮
+    <=>    x(t)  =  │ ————  +  1 │ Y(s)exp(st)
+                    ╰  ωc        ╯
+
+                     s + ωc
+    <=>    x(t)  =  ———————— y(t)
+                       ωc
+
+                       ωc
+    <=>    y(t)  =  ———————— x(t)
+                     s + ωc
+
+  Ok, let's decrypt this.
+  First of all, notice the equivalence signs "<=>".
+  Everything here reads in both directions.
+  Let's define:
+
+                ωc
+    H(s)  =  ————————
+              s + ωc
+
+  then:
+
+    y(t)  =  H(s)x(t)
+
+  (assuming  y(t)  is one exponential sinusoid).
+
+  Then notice that  H(s)  is a function of s, but not of t (time).
+  So for a fixed frequency,  H(s)  is constant.
+  All the above is just different arrangements of one equality.
+  Another arrangement could be:
+                                             Y(s)
+    y(t)  =  Y(s)exp(st)    <=>    x(t)  =  —————— exp(st)
+                                             H(s)
+
+  If we define:  X(s)  =  Y(s)/H(s) ,
+  then we've proven that  x(t) = X(s)exp(st)
+  is equivalent to  y(t) = Y(s)exp(st)
+  So in short: one partial in, one partial out.
+  Only with different complex amplitude.
+  The complex amplitude embeds the real amplitude and the phase (Chapter I).
+
+  Now let's say ψ is a frequency in rad./s
+  defined by:  ψ ≠ ω .
+  And  ζ = jψ .
+  Then  X(ζ)exp(ζt)  is a complex sinusoid,
+  and it's distinct from  X(s)exp(st) .
+  If:
+
+    x(t)  =  X(s)exp(st) + X(ζ)exp(ζt)
+
+  —— a signal whose spectrum has two partials,
+  we're allowed to hope that:
+
+    y(t)  =  Y(s)exp(st) + Y(ζ)exp(ζt)
+
+  aren't we?
+
+  Hoping? Yes. Assuming? No.
+  Some intermodulation could happen.
+  //  https://en.wikipedia.org/wiki/Intermodulation
+  Let's run that reductio ad absurdum noch ein Mal (come on, it was fun).
+  (I'll be skipping steps because the following demonstration
+  is very similar to the previous one.)
+
+  I'm about to use the sum rule (calculus).
+  It's easy to demonstrate and I suggest you try.
+  But I'll do it in some yet unreleased annexe ("Calculus compendium" or something).
+  /*
+    Ok, real quick:
+
+                      ƒ(x + dx) + g(x + dx) — ( ƒ(x) + g(x) )
+      (ƒ + g)'(x)  =  ———————————————————————————————————————
+                                       dx
+
+
+                      ƒ(x + dx) — ƒ(x)   g(x + dx) — g(x)
+                   =  ———————————————— + ————————————————
+                             dx                 dx
+
+    The derivative of a sum of functions is the sum of the derivatives.
+    Equal signs are bidirectional, ergo: same goes for antiderivatives.
+    These two function could already each be a sum of functions, &c.
+    By induction: the sum can have any number of terms, or an infinite number of terms;
+    the identity holds.
+  */
+  Let  y(t)  =  Y(s)exp(st) + Y(ζ)exp(ζt) .
+  Then:
+
+    dy/dt  =  sY(s)exp(st) + ζY(ζ)exp(ζt)
+
+  Then according to the differential equation:
+
+    sY(s)exp(st) + ζY(ζ)exp(ζt)  =  ωc{ x(t) — Y(s)exp(st) — Y(ζ)exp(ζt) }
+
+                      s                                  ζ
+    <=>    x(t)  =  ————— Y(s)exp(st) + Y(s)exp(st) +  ————— Y(ζ)exp(ζt) + Y(ζ)exp(ζt)
+                     ω_c                                ω_c
+
+                    ╭   s       ╮               ╭   ζ       ╮
+    <=>    x(t)  =  │ ————— + 1 │ Y(s)exp(st) + │ ————— + 1 │ Y(ζ)exp(ζt)
+                    ╰  ω_c      ╯               ╰  ω_c      ╯
+
+                     Y(s)exp(st)    Y(ζ)exp(ζt)
+    <=>    x(t)  =  ———————————— + ————————————  =  X(s)exp(st) + X(ζ)exp(ζt)
+                        H(s)           H(ζ)
+
+  Ok, great.
+  Any two sinusoids enter RC, they come out with different amplitude and phase.
+  What if there are more than two?
+  Maybe there's a maximum number of partials, an intermodulation threshold?
+  Right! Let's test more partials.
+  How about 3?
+  How about ∞?
+  How about twice that?
+  Let:
+                   +j∞                //  Don't act surprised:
+               1   ⌠                  //  you knew it was coming.
+    y(t)  =  ————— | Y(s)exp(st)ds    //
+              2πj  ⌡                  //  By the way, σ is gone because
+                   -j∞                //  σ = 0  by hypothesis.
+
+  Remember: an integral is just a (pseudo-continuous) sum.
+  So, according to the sum rule (again),
+  and assuming  Y(s)  is constant over time for all s,
+  we get:
+                    +j∞
+                1   ⌠
+    dy/dt  =  ————— | sY(s)exp(st)ds
+               2πj  ⌡
+                    -j∞
+  Then:
+          +j∞                                  +j∞
+      1   ⌠                               ω_c  ⌠
+    ————— | sY(s)exp(st)ds  =  ωc·x(t) — ————— | Y(s)exp(st)ds
+     2πj  ⌡                               2πj  ⌡
+          -j∞                                  -j∞
+
+                 +j∞                                    +j∞
+             1   ⌠   s                              1   ⌠
+    <=>    ————— | ————— Y(s)exp(st)ds  =  x(t) — ————— | Y(s)exp(st)ds
+            2πj  ⌡  ω_c                            2πj  ⌡
+                 -j∞                                    -j∞
+
+                          +j∞                           +j∞
+                      1   ⌠   s                     1   ⌠
+    <=>    x(t)  =  ————— | ————— Y(s)exp(st)ds + ————— | Y(s)exp(st)ds
+                     2πj  ⌡  ω_c                   2πj  ⌡
+                          -j∞                           -j∞
+
+  Before moving on: (a + b) + (c + d)  =  (d + b + c + a) .
+  With sums, order doesn't matter and two sums are just a bigger sum.
+  It's called (respectively) commutativity and associativity.
+  //  https://en.wikipedia.org/wiki/Addition#Properties
+  So we could combine both integrals.
+  But only if they're commensurable
+  (we can multiply resistance with intensity but  R + I  makes no sense).
+  Also an integral has a span of integration.
+  How would we express an integral with two distinct spans of integration?
+  Answer: we would write two integrals.
+  Same goes with the differential:
+  its possible values are the span of integration,
+  therefore one span means one differential.
+  So we can combine them ——
+  —— if and only if ——
+  //  https://en.wikipedia.org/wiki/If_and_only_if
+  —— they have the same dimension, the same differential and the same span.
+  Differential and span are the same
+  (respectively ds and  ]—j∞ , +j∞] ).
+  About the dimension: s is an imaginary angular frequency,
+  ωc is a real angular frequency.
+  So s/ωc is purely imaginary and dimension-less (j being dimension-less as well).
+  Then s being the (imaginary) inverse of time, st is dimension-less;
+  then  exp(st)  is valid (about time to check!),
+  and it's just a 2-D (real + imaginary) oscillating gain.
+  Y(s)  is the peak amplitude and the phase.
+  The phase has been defined (Chapter I) as  φ = —ωt₀
+  ——>  time multiplied by the inverse of negative time —— also dimension-less.
+  It's embedded as  exp(jφ) ,
+  so it could be combined with  exp(st)  and give  exp( j(ωt + φ) ) .
+  Ok, everything is dimension-less except the real amplitude:
+  voltage in, voltage out.
+  Perfect.
+                   +j∞
+               1   ⌠ ╭   s                             ╮
+    x(t)  =  ————— | │ ————— Y(s)exp(st) + Y(s)exp(st) │ds
+              2πj  ⌡ ╰  ω_c                            ╯
+                   -j∞
+
+                   +j∞
+               1   ⌠ ╭   s       ╮
+          =  ————— | │ ————— + 1 │Y(s)exp(st)ds
+              2πj  ⌡ ╰  ω_c      ╯
+                   -j∞
+
+                    +j∞
+                1   ⌠  s + ωc
+           =  ————— | ———————— Y(s)exp(st)ds
+               2πj  ⌡    ωc
+                    -j∞
+
+                    +j∞
+                1   ⌠  Y(s)
+           =  ————— | —————— exp(st)ds
+               2πj  ⌡  H(s)
+                    -j∞
+
+                    +j∞
+                1   ⌠
+           =  ————— | X(s)exp(st)ds
+               2πj  ⌡
+                    -j∞
+
+  Or, if we reverse the equivalence:
+
+                   +j∞
+               1   ⌠
+    x(t)  =  ————— | X(s)exp(st)ds
+              2πj  ⌡
+                   -j∞
+                          +j∞
+                      1   ⌠
+    <=>    y(t)  =  ————— | H(s)X(s)exp(st)ds    [2]
+                     2πj  ⌡
+                          -j∞
+
+  Ok, so no matter how many sinusoids we feed RC,
+  they come out across the capacitor with only their complex amplitude modified.
+  So frequency doesn't get shifted and no new sinusoid gets generated ——
+  —— only the phase and magnitude are affected.
+  Plus if  X(s)  is constant over time, so is  Y(s) ...
+
+
+
+===================================================================================================
+#04  ... what if not?
+===================================================================================================
+
+  What good is a circuit that only deals with constant magnitude and phase over the whole spectrum?
+  Does it even happen in real life?
+  What if our input is Aristotle's farting turtle dove from History of animals (Book IX, 633b),
+  or Anton Webern's Passacaglia?
+
+  In such a case,  X(s)  becomes  X(s,t)  —— i.e. a function of frequency *and* time.
+  So we want:
+
+    y(t)  =  Y(s,t)exp(st)
+
+  ╭ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ╮
+     //  DIGRESSION: product rule
+  │  Let's define:  h(x) = ƒ(x)g(x) ,                                                     │
+     (everybody continuous and differentiable...).
+  │  Then:                                                                                │
+
+  │     dh          h(x + dx) — h(x)         ƒ(x + dx)g(x + dx) — ƒ(x)g(x)                │
+       ————  =  lim ————————————————  =  lim —————————————————————————————
+  │     dx     dx—>0       dx           dx—>0             dx                              │
+
+  │  Looks stuck... We're going to need to cheat a little.                                │
+     The subtraction in the numerator is begging for a factorisation,
+  │  but there is no common factor.                                                       │
+     We could introduce one.
+  │  But how do we do this without breaking the equality?                                 │
+     The obvious solution is to compensate for any modification we make.
+  │  The reciprocal to addition is subtraction.                                           │
+     Indeed:  a + b — b  =  a.
+  │  So we can add anything we'd like as long as we also remove it.                       │
+     Ok.
+  │  So, in order to mix the terms of the subtraction and manufacture a common factor ——  │
+     —— two possibilities:
+  │                                                                                       │
+       (1)  ƒ(x + dx)g(x)
+  │                                                                                       │
+       (2)  ƒ(x)g(x + dx)
+  │                                                                                       │
+     Going with (2) would be plagiarising
+  │  [SPOILER] Wikipedia:  https://en.wikipedia.org/wiki/Product_rule#Proofs [/SPOILER]   │
+
+  │  So let's go with (1):                                                                │
+
+  │     dh          ƒ(x + dx)g(x + dx) — ƒ(x)g(x) + ƒ(x + dx)g(x) — ƒ(x + dx)g(x)         │
+       ————  =  lim —————————————————————————————————————————————————————————————
+  │     dx     dx—>0                             dx                                       │
+
+  │                 { ƒ(x + dx) — ƒ(x) }·g(x)  +  { g(x + dx) — g(x) }·ƒ(x + dx)          │
+             =  lim ————————————————————————————————————————————————————————————
+  │           dx—>0                             dx                                        │
+
+  │                 ƒ(x + dx) — ƒ(x)            g(x + dx) — g(x)                          │
+             =  lim ———————————————— g(x) + lim ———————————————— ƒ(x + dx)
+  │            dx—>0       dx              dx—>0       dx                                 │
+
+  │              dƒ          dg                                                           │
+             =  ———— g(x) + ———— · lim ƒ(x + dx)
+  │              dx          dx   dx—>0                                                   │
+
+  │              dƒ          dg                                                           │
+             =  ———— g(x) + ———— ƒ(x)
+  │              dx          dx                                                           │
+     Or:
+  │                                                                                       │
+       (ƒ·g)'(x)  =  ƒ'(x)g(x) + ƒ(x)g'(x)
+  │                                                                                       │
+     Ok.
+  ╰ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ╯
+
+  We'd have:
+
+    y(t)  =  Y(s,t)exp(st)
+
+           dy       dY(s)
+    =>    ————  =  —————— exp(st) + Y(s,t)·s·exp(st)
+           dt        dt
+
+                   ╭  dY(s)
+                   │ —————— exp(st) + Y(s,t)·s·exp(st)
+           dy      │   dt
+    =>    ————  =  ┤
+           dt      │    ╭                      ╮
+                   │  ωc│ x(t) — Y(s,t)exp(st) │
+                   ╰    ╰                      ╯
+
+           ╭  dY(s)           ╮              ╭                      ╮
+    <=>    │ —————— + Y(s,t)s │exp(st)  =  ωc│ x(t) — Y(s,t)exp(st) │
+           ╰   dt             ╯              ╰                      ╯
+
+           dY(s)/dt + Y(s,t)s
+    <=>    —————————————————— exp(st) + Y(s,t)exp(st)  =  x(t)
+                   ωc
+
+             x(t)        dY(s)/dt    s + ωc
+    <=>    ————————  =  ————————— + ———————— Y(s,t)
+            exp(st)         ωc         ωc
+
+                       dY(s)/dt
+    <=>    X(s,t)  =  ————————— + Y(s,t)/H(s)
+                          ωc
+                                    H(s)
+    <=>    Y(s,t)  =  H(s)X(s,t) + —————— dY(s)/dt
+                                     ωc
+
+  Ok, now what would  dY(s)/dt  be?
+  Let:
+                α(t)
+    Y(s,t)  =  ————— exp( jφ(t) )
+                 2
+
+  the product rule and the chain rule give:
+
+                  1  ╭                                             ╮
+    dY(s)/dt  =  ——— │ α'(t)exp( jφ(t) ) + α(t)φ'(t)j·exp( jφ(t) ) │
+                  2  ╰                                             ╯
+
+  Adding the conjugate to get a real signal:
+
+                              1  ╭ α'(t)exp( +jφ(t) ) + α(t)φ'(t)j·exp( +jφ(t) ) ╮
+    dY(s)/dt + dY(—s)/dt  =  ——— │                    +                          │
+                              2  ╰ α'(t)exp( —jφ(t) ) — α(t)φ'(t)j·exp( —jφ(t) ) ╯
+
+             exp( jφ(t) ) + exp( —jφ(t) )              exp( jφ(t) ) — exp( —jφ(t) )
+    =  α'(t) ———————————————————————————— + jα(t)φ'(t) ————————————————————————————
+                          2                                         2
+                                    exp( jφ(t) ) — exp( —jφ(t) )
+    =  α'(t)cos( φ(t) ) — α(t)φ'(t) ————————————————————————————
+                                                 2j
+
+    =  α'(t)cos( φ(t) ) — α(t)φ'(t)sin( φ(t) )
+
+  This surely looks like two new partials.
+  A guitar tone pot is an RC circuit.
+  It's always active and doesn't seem to shift the pitch or generate harmonics...
+  What's wrong here?
+
+  Something worth never forgetting.
+  The concept of spectrum describes rather accurately how we perceive sound.
+  So it's not completely abstract.
+  But mathematically, it's obtained through analysis.
+  It doesn't describe how sound is generated.
+  Play a note on a trombone.
+  One mass of air travelling in one pipe; yet the spectrum is rich, full of harmonics.
+  Hit a snare with a drumstick.
+  One trigger, one membrane, one wave —— pretty much all frequencies;
+  the spectrum is filthy rich.
+
+  So how come amplitude or phase modulation pitch-shifts?
+  Well it only does from the Fourier transform's perspective,
+  which assumes everything constant except time in the time domain,
+  or frequency in the frequency domain.
+  And here, we're using the Laplace transform as an extension of the Fourier transform.
+  So if we stumble upon paradoxes, it's because we've infringed our tool's prerequisites.
+  /*
+    What I mean by paradoxes: the maths shows a pitch shift we don't hear.
+    So Fourier stops accurately describing our perception.
+    It's neither because Fourier or our perception is wrong,
+    it's because we're using the wrong tool or having the wrong expectations.
+    If I try unscrewing a screw with a hammer,
+    the screw's not wrong; the hammer's not wrong; I am.
+
+    In the previous derivation, we've implied:
+
+      x(t)  =  X(s,t)exp(st)
+
+    Why not? It could be a definition.
+    But even if so,  X(s,t)  wouldn't be a Laplace transform.
+  */
+
+  About phase modulation:
+  there's a paradox in the very idea.
+  Phase is the angular frequency times the initial time delay.
+  Modifying the phase is modifying the initial conditions, re-writing the past.
+  But no need for metaphysics, the maths says:
+
+    φ  =  —ωt₀    <=>    ωt + φ  =  ω(t — t₀)
+
+    dω(t — t₀)/dt  =  ω
+
+  If φ varies while ω is constant, then t₀ varies (no third term).
+  Then:
+
+    dω(t — t₀)/dt  =  ω(1 — dt₀/dt)
+
+  From Fourier or Laplace's perspective, that's now our frequency.
+
+  Now what if we vary the cutoff?
+  Take this factor that ends up in all our equations:  H(s) .
+  Assuming:
+
+    σ  =  0    <=>    σ + jω  =  jω
+
+    <=>    s  =  jω
+
+  and a varying cutoff  ωc(t) :
+
+                     ωc(t)              1
+    H(jω , t)  =  ———————————  =  —————————————
+                   jω + ωc(t)      jω/ωc(t) + 1
+
+  Its interaction with the complex amplitude is solely dictated by the proportion
+  between the partial's frequency and the cutoff frequency.
+  Varying the input frequency or varying the cutoff are both varying this proportion.
+  So our analytic tools won't be able to distinguish one from the other.
+
+  Notice that everything constant forbids initial conditions:
+  what we've done (suddenly closing a circuit) is equivalent to:
+  multiplying all complex amplitudes by zero, then suddenly by one.
+  So Laplace won't provide a full solution. It was never meant to.
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "Don't know where you're going                                                       */
+/*           Only know just where you've been"                                                   */
+/*                                                 ——  Robert Plant (Dazed an confused)          */
+===================================================================================================
+#05  Anti-genesis clear cache
+===================================================================================================
+
+  Ok, so if we want to use the Laplace transform, we have to ignore the initial conditions.
+  So, first, we need to make sure that the initial conditions are safe to ignore.
+  Let's consider:
+
+    dy/dt  =  ωc·x(t) — ωc·y(t)
+
+    <=>    dy/dt + ωc·y(t)  =  ωc·x(t)
+
+  The left side of the equal sign looks like an incomplete product rule:
+
+    ƒ(t)  =  y(t)g(ωc·t)    =>    ƒ'(t)  =  g(ωc·t)y'(t) + ωc·g'(ωc·t)y(t)
+
+  where  g(ωc·t)  and its derivative would be missing.
+  Using the exponential function and the fact that it's its own derivative,
+  we could build  g(ωc·t)  and inject it in the differential equation.
+  We'd get  ƒ(t)  and its first derivative;
+  then we could use:
+
+                     b
+                    ⌠
+    ƒ(b)  =  ƒ(a) + | ƒ'(τ)dτ
+                    ⌡
+                     a
+
+  with  b = t  and  a = t₀  to recreate our initial conditions.
+  Let's start by injecting  g(ωc·t) :
+
+    g(ωc·t)dy/dt + ωc·g(ωc·t)y(t)  =  ωc·g(ωc·t)x(t)
+
+  Considering:  d exp(kx)/dx = k·exp(kx) ,  g(t) = exp(t)  is a solution.
+
+  ╭ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ╮
+     //  DIGRESSION: inner constant term
+  │  Let  h(x) = g(kx + a) = g( k(x + a/k) ) .                        │
+     (Where k and a are constants, k is non-zero.)
+  │  And let  ξ  =  x + a/k .                                         │
+     Then:
+  │                                                                   │
+       dξ  =  d(x + a/k)  =  dx + d(a/k)  =  dx
+  │                                                                   │
+     so:
+  │                                                                   │
+       dg(kx + a)/dx  =  dg(kξ)/dξ  =  k·g(kξ)
+  │                                                                   │
+                       =  k·g( k(x + a/k) )
+  │                                                                   │
+                       =  k·h(x)
+  │                                                                   │
+     An outer constant term would disappear in the first derivative;
+  │  an inner one stays.                                              │
+  ╰ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ╯
+
+  So  g(t) = exp(t)  is not the only solution to  g'(ωc·t) = ωc·g(ωc·t) .
+  The full set of solutions is:
+
+    g(ωc·t)  =  exp(ωc·t + a₀)
+
+  Let's keep a₀ just in case.
+
+  We get:
+
+    ƒ(t)  =  y(t)exp(ωc·t + a₀)
+
+    ƒ'(t)  =  exp(ωc·t + a₀)y'(t) + ωc·exp(ωc·t + a₀)y(t)
+
+    exp(ωc·t + a₀)y'(t) + ωc·exp(ωc·t + a₀)y(t)  =  ωc·exp(ωc·t + a₀)x(t)
+
+  From which:
+
+    ƒ'(t)  =  ωc·exp(ωc·t + a₀)x(t)
+
+  from which:
+                      t
+                     ⌠
+    ƒ(t)  =  ƒ(t₀) + | ωc·exp(ωc·τ + a₀)x(τ)dτ
+                     ⌡
+                      t₀
+  Since:
+
+    ƒ(t)  =  y(t)exp(ωc·t + a₀)
+
+    =>    ƒ(t₀)  =  y(t₀)exp(ωc·t₀ + a₀)
+
+  that's:
+                                                   t
+                                                  ⌠
+    y(t)exp(ωc·t + a₀)  =  y(t₀)exp(ωc·t₀ + a₀) + | ωc·exp(ωc·τ + a₀)x(τ)dτ
+                                                  ⌡
+                                                   t₀
+
+  The initial conditions ( y(t₀) ) are back in the equation,
+  but the output signal ( y(t) ) is out of the integral.
+  And it turns out that, in fact, we didn't need a₀:
+
+    exp(ωc·t + a₀)  =  exp(ωc·t)exp(a₀)
+
+  so  exp(a₀)  multiplies all terms.
+  We can divide all terms by it.
+  /*
+    Can it be zero?
+    If a₀ is real, it would have to be negative and infinite.
+    Let's agree that it's finite.
+    If it's complex, it would require  cos = sin = 0 ,
+    which never happens;
+    or, geometrically: it would require a point on the complex plane to be both at the origin,
+    and one unit-radius away from the origin.
+  */
+  Or, since it's part of a function we've crafted from scratch,
+  we could just decide that it's never been there.
+  Then:
+                                         t
+                                        ⌠
+    y(t)exp(ωc·t)  =  y(t₀)exp(ωc·t₀) + | ωc·exp(ωc·τ)x(τ)dτ
+                                        ⌡
+                                         t₀
+  Let's use:
+
+    y(t)  =  Y(s)exp(st)
+
+    x(t)  =  X(s)exp(st)
+
+  Then:
+                                                       t
+                                                      ⌠
+    Y(s)exp(st)exp(ωc·t)  =  Y(s)exp(st₀)exp(ωc·t₀) + | ωc·exp(ωc·τ)X(s)exp(sτ)dτ
+                                                      ⌡
+                                                       t₀
+                                                                    t
+                                                                   ⌠
+    <=>    Y(s)exp( (s + ωc)t )  =  Y(s)exp( (s + ωc)t₀ ) + ωcX(s) | exp( (s + ωc)τ )dτ
+                                                                   ⌡
+                                                                    t₀
+
+                                      exp( (s + ωc)t ) — exp( (s + ωc)t₀ )
+    =  Y(s)exp( (s + ωc)t₀ ) + ωcX(s) ————————————————————————————————————
+                                                     s + ωc
+
+                                 ωc       ╭                                      ╮
+    =  Y(s)exp( (s + ωc)t₀ ) + —————— X(s)│ exp( (s + ωc)t ) — exp( (s + ωc)t₀ ) │
+                               s + ωc     ╰                                      ╯
+
+    <=>    y(t)exp(ωc·t)  =  y(t₀)exp(ωc·t₀) + H(s)x(t)exp(ωc·t) — H(s)x(t₀)exp(ωc·t₀)
+
+  Dividing both sides by  exp(ωc·t) :
+
+    y(t)  =  y(t₀)exp( ωc(t₀ — t) ) + H(s)x(t) — H(s)x(t₀)exp( ωc(t₀ — t) )
+
+             ╭                   ╮
+          =  │ y(t₀) — H(s)x(t₀) │exp( —ωc(t — t₀) ) + H(s)x(t)
+             ╰                   ╯
+  Ok.
+  We'll generalise and develop this expression (it's called the total response) in Chapter V.
+  (Non-extant section at the time of writing,
+  but "something, something, left semi-plane", probably.)
+  Question was: can we afford to ignore the initial conditions?
+  It should be answerable now: the initial conditions are contained on the left of the plus sign,
+  and multiplied by a function of time.
+  What happens when t tends to infinity, or equivalently, and more conveniently,
+  when t₀ tends to minus infinity?
+
+    t₀  =  —∞    <=>    t — t₀  =  t + ∞  =  ∞
+
+    <=>    ωc(t — t₀)  =  ωc·∞  =  ∞
+
+    =>    exp( —ωc(t — t₀) )  =  exp(—∞)  =  0
+
+    =>    y(t)  =  H(s)x(t)
+
+  Perfect.
+  /*
+    Take  t₀ = 0 , you get  exp(—t/RC)  just like in last chapter's bonus section (DC + RC).
+
+    Also: this all relies on the assumption that the cutoff is (strictly) positive.
+    But:
+
+      ωc  <  0    <=>   1/RC  <  0    <=>    RC  <  0
+
+           ╭  R  <  0
+      <=>  ┤  or
+           ╰  C  <  0
+
+    so, as long as the circuit is passive (no amplification), this is a given.
+  */
+
+  This happens to one partial.
+  Sum rule says it can happen in parallel to a full spectrum.
+  Let's re-define:
+                   +∞
+               1   ⌠
+    x(t)  =  ————— | X(s)exp(st)ds
+              2πj  ⌡
+                   —∞
+                    +∞
+                1   ⌠
+    x(t₀)  =  ————— | X(s)exp(st₀)ds
+               2πj  ⌡
+                    —∞
+                   +∞
+               1   ⌠
+    y(t)  =  ————— | Y(s)exp(st)ds
+              2πj  ⌡
+                   —∞
+                    +∞
+                1   ⌠
+    y(t₀)  =  ————— | Y(s)exp(st₀)ds
+               2πj  ⌡
+                    —∞
+  We get:
+
+    +∞                     +∞
+    ⌠              ds      ⌠               ds
+    | Y(s)exp(st) ————  =  | Y(s)exp(st₀) ———— exp( —ωc(t — t₀) )
+    ⌡              2πj     ⌡               2πj
+    —∞                     —∞
+                             +∞
+                             ⌠                   ds
+                           — | H(s)X(s)exp(st₀) ———— exp( —ωc(t — t₀) )
+                             ⌡                   2πj
+                             —∞
+                             +∞
+                             ⌠                  ds
+                           + | H(s)X(s)exp(st) ————
+                             ⌡                  2πj
+                             —∞
+       +∞
+       ⌠ ╭                 ╮                                            ds
+    =  | │ Y(s) — H(s)X(s) │exp( (s + ωc)t₀ — ωc·t ) + H(s)X(s)exp(st) ————
+       ⌡ ╰                 ╯                                            2πj
+       —∞
+
+  Ok, cool. That's the total total response, and it was totally gratuitous.
+
+  We got our answer already:
+  after a long enough time, the effect of the initial conditions converges to zero.
+  /*
+    This gives us an idea of how the system responds to non constant complex amplitudes.
+    Imagine that  ]t₀ , t]  is a moving window and  t = t₀ + dt .
+    Each new step is a new initial condition leaving an exponentially decaying trail.
+    The height of the trail, and therefore the time before it's unnoticeable,
+    grows with the input signal's rate of change.
+    (There are several types of response with easily confusing names;
+    we'll deal with the complete nomenclature in chapter V.)
+  */
+  This property (quickly negligible initial conditions) is called stability.
+  Our filter is stable.
+  (Again, more on stability: ——> Chapter V.)
+
+  What's left ( H(s)X(s)eˢᵗ ) is called the **steady-sate response**;
+  we'll elaborate in Chapter V,
+  but, as you can see, it only affects the complex amplitude.
+  More precisely:
+  in the frequency domain, it's just a multiplication by a function of the frequency ( H(s) ).
+  So the steady-state response is an alteration of the peak amplitude and the phase,
+  one that is unique for each frequency band.
+
+  To extract this steady-state response, we can just assume that:
+
+    y(t₀)  =  x(t₀)  =  0
+
+  or, equivalently (from a practical perspective), that:
+
+    t₀  =  —∞
+
+  then we can re-write the differential equation in its integral form,
+  without initial conditions.
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "I don't predict the future, I don't care about the past"                            */
+/*                                    ——  Dropkick Murphys (The State of Massachusetts)          */
+===================================================================================================
+#06  Perpetuum mobile
+===================================================================================================
+
+  Logic's principles:
+  #  law of identity
+
+    true  =  true
+
+  #  law of non-contradiction
+
+    true  ≠  false
+
+  #  law of excluded middle
+
+    true + false  =  κόσμος  (i.e. everything)
+
+  perfectly fit definitive truths, fossilised states,
+  (Aristotle, somewhere in the Organon, calls definitions "eternal"),
+  and algebra's semiotics is inherited from them.
+  Hence the problem I call equal sign's inertia.
+  There's no  *=  or  i++  in white-paper algebra.
+
+  Here, we're studying an electronic circuit, a system in motion.
+  We're concerned with what it does (continuously) more than with what it is (instantaneously).
+  We want to describe a mechanism, not a frozen state.
+
+  We can use algebraic and/or analytic symbols, but not as is;
+  or at least, not without adjusting their meaning:
+
+                ⌠ ╭             ╮
+    y(t)  =  ωc | │ x(τ) — y(τ) │dτ
+                ⌡ ╰             ╯
+
+  looks like an integral.
+  But it's an *integrator*.
+  An integral is a sum. It has a numerical value —— it's basically a number.
+  An integrator is an *operator*, an accumulator, a memory buffer.
+  It stacks whatever enters it atop whatever already entered it.
+  By doing so, it stores all previous states.
+  It's using the integral symbol because this is also what an integral does:
+  it stacks all the possible variations of its inner expression,
+  one differential apart from each other,
+  from lower bound to upper bound.
+  From start to finish.
+  The integrator doesn't care about start or finish.
+  It represents the act of stacking.
+
+  The initial conditions in an integrator-based system
+  are the counterpart to the antiderivative's constant term in calculus.
+  Any constant term in a function doesn't affect its rate of change (first derivative);
+  so differentiating differential equations until there are no integrals left
+  automatically suppresses any term related to the initial conditions,
+  and therefore natively outputs the steady-state response.
+  /*
+    //  Important restriction:
+    assuming input and output are *complex sinusoids* in *Laplace representation*.
+  */
+
+  Let's consider a standalone integrator:
+
+                   ⌠
+    y_{int}(t)  =  | x(τ)dτ
+                   ⌡
+
+  Using a regular integral and the Laplace transform:
+
+                           t
+                          ⌠
+    Y_{int}(s)exp(st)  =  | X(s)exp(sτ)dτ
+                          ⌡
+                           t₀
+
+  Differentiating both sides (with respect to time):
+
+               d exp(st)
+    Y_{int}(s) —————————  =  X(s)exp(st)
+                   dt
+
+    <=>    Y_{int}(s) s exp(st)  =  X(s)exp(st)
+
+                           X(s)
+    <=>    Y_{int}(s)  =  —————
+                            s
+           Y_{int}(s)
+    <=>    ——————————  =  1/s  :=  H_{int}(s)
+              X(s)
+
+  Two things happened here:
+    #  line 2, differentiation was a trivial multiplication by s;
+    #  line 4, integration was a trivial division by s.
+  So, in the Laplace domain,
+  calculus is reduced to a factorisation of powers of Laplace's calculus operator (s).
+  The nᵗʰ derivative is reduced to a multiplication by sⁿ;
+  n integrators in a row are reduced to a multiplication by s⁻ⁿ.
+  The operator itself is therefore a differentiator.
+
+  This manner of turning calculus into basic arithmetic is called operational calculus,
+  //  https://en.wikipedia.org/wiki/Operational_calculus
+  and was invented by the prophet of Working-class reverse-engineers,
+  real-life steampunk, Oliver Heaviside.
+  //  https://en.wikipedia.org/wiki/Oliver_Heaviside
+  He used  p = d/dt  where we use s,
+  and denoted differentiation with positive powers of p,
+  and integration with negative powers of p;
+  p⁰ = 1  corresponding to the reference-signal.
+  In practice, this is equivalent to how s operates in the Laplace domain.
+  Oliver was using his system on real-life circuits and seeing it working.
+  He was too busy to ever feel the urge to provide a mathematical proof of "why it works" ——
+  —— knowing (empirically) "that it works" ——
+  and could sometimes explain this in a quite middle-fingery language.
+  Probably the main reason why the Laplace transform is not called Heaviside transform...
+  That's ok: one of the most fundamental functions in signal processing bears his name,
+  and you're acknowledging his legacy each time you plug a shielded cable.
+  Plus: considering how he welcomed anything honorific throughout his life,
+  he probably wouldn't have things any other way.
+  Happy No-future, comrade.
+
+  Back on track:
+  s is a differentiator;
+  1/s (or s⁻¹) is an integrator.
+
+  This is the true power of the Laplace transform.
+  But, as Uncle Ben once cleverly said to Peter Parker: "I like noodles".
+
+  Operational calculus outputs the steady-state response of a system very easily.
+  Even if said system doesn't actually have a steady-state response.
+  Take our standalone integrator at DC:
+
+    x(t)  =  X(0)exp(0)  =  X(0)  =  DC
+
+                    t               t
+                   ⌠               ⌠
+    y_{int}(t)  =  | x(τ)dτ  =  DC | dτ
+                   ⌡               ⌡
+                    t₀              t₀
+
+                =  DC(t — t₀)
+
+  It never stops growing.
+  The larger DC, the faster it explodes.
+  In this case,  1/s = 1/0 ,
+  so, in a way, the explosion is reflected by the Laplace transform.
+  But it's not always this visible.
+  So the Laplace transform is to be handled carefully.
+  But since σ can very well be non-zero,
+  s can carry data about exponential growth or decay.
+  We've seen that in RC's total response,
+  the effect of the initial conditions decays exponentially.
+  We'll generalise this phenomenon in Chapter V,
+  and derive a method to evaluate stability, while remaining in the Laplace domain.
+
+  Ok.
+  We have operational calculus,
+  let's give a definitive solution to the capacitor's differential equation:
+
+                       ⌠ ╭                         ╮
+    Y(s)exp(st)  =  ωc | │ X(s)exp(τ) — Y(s)exp(τ) │dτ
+                       ⌡ ╰                         ╯
+               ⌠                     ⌠
+    =  ωc·X(s) | exp(sτ)dτ — ωc·Y(s) | exp(sτ)dτ
+               ⌡                     ⌡
+
+               exp(st)           exp(st)
+    =  ωc·X(s) ——————— — ωc·Y(s) ———————
+                  s                 s
+                      ╭          ╮
+    <=>    Y(s)exp(st)│ 1 + ωc/s │  =  ωc·X(s)exp(st)/s
+                      ╰          ╯
+               ╭          ╮
+    <=>    Y(s)│ 1 + ωc/s │  =  ωc·X(s)/s
+               ╰          ╯
+               ╭        ╮
+    <=>    Y(s)│ s + ωc │  =  ωc·X(s)
+               ╰        ╯
+
+                      ωc
+    <=>    Y(s)  =  —————— X(s)  :=  H(s)X(s)
+                    s + ωc
+
+  Once again:  Y(s) = H(s)X(s) .
+
+  This  H(s)  keeps popping up.
+  It's likely important.
+  We'll deal with it at some point.
+  But first let's re-define everything.
+
+
+
+===================================================================================================
+#07  Across the resistor
+===================================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│┌───────────────────────────────────────────────────────────────────────────────────────────────┐│
+││                                                                                               ││
+││                                 _U_N_D_E_R_ _R_E_V_I_S_I_O_N_                                 ││
+││                                                                                               ││
+│└───────────────────────────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "Look out honey 'cause I'm using technology."                                        */
+/*                                                    ——  Iggy Pop (Search and Destroy)          */
+===================================================================================================
+#08  Pasghetti
+===================================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│┌───────────────────────────────────────────────────────────────────────────────────────────────┐│
+││                                                                                               ││
+││                                 _U_N_D_E_R_ _R_E_V_I_S_I_O_N_                                 ││
+││                                                                                               ││
+│└───────────────────────────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "H-eyes, H-brain, in your vein                                                       */
+/*           H-eyes, H-brain's gonna fuck your brain"                                            */
+/*                                                            ——  Malcolm Owen (H-Eyes)          */
+/*                                                                                               */
+/*          "Toto, I'm afraid we're not in Kansas anymore."                                      */
+/*                                                                      ——  Pink Floyd?          */
+===================================================================================================
+#09  H(s)
+===================================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
+│┌───────────────────────────────────────────────────────────────────────────────────────────────┐│
+││                                                                                               ││
+││                                 _U_N_D_E_R_ _R_E_V_I_S_I_O_N_                                 ││
+││                                                                                               ││
+│└───────────────────────────────────────────────────────────────────────────────────────────────┘│
+└─────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+———————————————————————————————————————————————————————————————————————————————————————————————————
+/*          "You use the words but you're only guessing."                                        */
+/*                                                    ——  Roky Erickson (Tried to hide)          */
+===================================================================================================
+#10  Jargon
+===================================================================================================
+
+  [IN_PROGRESS]
+
+  [...]
+
+  LTI
+  IIR
+  feedback
+  ZDF
+  feedforward
+  LP
+  HP
+  AP
+  BP
+  BR
+  unit-cutoff
+  LP <—> HP substitution
+
+  [...]
+
+  The fact that the output signal appears in its own integral
+  is called *feedback*.
+  The fact that it appears as a subtracted term is called *negative feedback*.
+  Arrows pointing from output to input in block diagrams represent feedback.
+  The branches they form are called *feedback loops*.
+
+  The fact that we subtract  y(τ)  and not  y(τ — dτ)  in our integrators
+  is called instantaneous feedback, or *zero-delay feedback* (ZDF).
+  In metaphysics, it's called circular causality,
+  and its possibility has been disproven by Arthur Schopenhauer,
+  in Die Welt als Wille und Vorstellung (Anhang: Kritik der Kantischen Philosophie).
+  In signal processing, it's the best we have.
+
+
+
+===================================================================================================
+BONUS:  Rationis Sufficientis
+===================================================================================================
+
+  [IN_PROGRESS]
+
+  We're not done developing our tools,
+  and filter analysis is normally far easier than what follows.
+  Read this bonus section if you're curious,
+  but don't worry if it goes over your head.
+  I'm mostly crash-testing operational calculus.
+
+  We've gone:
+
+    differential equation —> transfer function —> block diagram
+
+    :<=>    DE —> TF —> BD
+
+  but this unidirectional straight line is one possibility.
+  Here are all possibilities:
+
+          ╭────╮
+       ┌─>│ TF │<─┐
+       ↓  ╰────╯  ↓
+    ╭────╮      ╭────╮
+    │ DE │<————>│ BD │
+    ╰────╯      ╰────╯
+
+  Let's try  BD —> DE  on Holbach's output, from Ἐπίκουρος, from "Pasghetti".
+
+     x                                              y
+     ↓    α   ┌────┐   ┌───┐   β   ┌────┐   ┌───┐   ↑
+    (+)──>o──>│ ωc ├──>│ ∫ ├──>o──>│ ωc ├──>│ ∫ ├──>o
+     ↑ —      └────┘   └───┘   ↓   └────┘   └───┘   │
+     │                      ┌──┴──┐                 │
+     │                      │ 2 D │                 │
+     │                      └──┬──┘                 │
+     │                         ↓                    │
+     └────────────────────────(+)<──────────────────┘
+
+                ⌠
+    y(t)  =  ωc | β(τ)dτ
+                ⌡
+
+    =>    y'(t)  =  ωc·β(t)    <=>    β(t)  =  y'(t)/ωc
+
+                ⌠                                  ⌠
+    β(t)  =  ωc | α(τ)dτ    <=>    y'(t)/ωc  =  ωc | α(τ)dτ
+                ⌡                                  ⌡
+
+    =>    α(t)  =  y''(t)/ωc²
+
+    α(t)  =  x(t) — 2Dβ(t) — y(t)
+
+    <=>    y''(t)/ωc²  =  x(t) — 2Dy'(t)/ωc — y(t)
+
+    <=>    y(t) + 2Dy'(t)/ωc + y''(t)/ωc²  =  x(t)
+
+    <=>    ωc²y(t) + 2D·ωc·y'(t) + y''(t)  =  ωc²x(t)
+
+  ╭ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─╮
+     //  DIGRESSION: product rule, second derivative
+  │  Let  ƒ(x)  =  g(x)h(x) .                                        │
+
+  │    ƒ'(x)  =  g(x)h'(x) + g'(x)h(x)                               │
+
+  │  by the product rule.                                            │
+     Then, product rule again, and sum rule:
+  │                                                                  │
+       ƒ''(x)  =  g(x)h''(x) + g'(x)h'(x) + g'(x)h'(x) + g''(x)h(x)
+  │                                                                  │
+               =  g(x)h''(x) + 2g'(x)h'(x) + g''(x)h(x)
+  │                                                                  │
+     Are these binomial coefficients?
+  │  Is operational calculus any avoidable?                          │
+  ╰ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─╯
+
+  If we take:
+    #  g(t) = y(t)
+    #  h(t) = exp(ωc·t)
+    #  D = 1
+  then:
+
+    ƒ(t)  =  y(t)exp(ωc·t)
+
+  and:
+
+    ƒ'(t)  =  ωc·y(t)exp(ωc·t) + y'(t)exp(ωc·t)
+              ╭                 ╮
+           =  │ ωc·y(t) + y'(t) │exp(ωc·t)
+              ╰                 ╯
+    ƒ''(t)  =  ωc²y(t)exp(ωc·t) + 2ωc·y'(t)exp(ωc·t) + y''(t)exp(ωc·t)
+               ╭                              ╮
+            =  │ ωc²y(t) + 2ωc·y'(t) + y''(t) │exp(ωc·t)
+               ╰                              ╯
+
+     ƒ''(t)  =  ωc²x(t)exp(ωc·t)
+
+                               t
+                              ⌠
+     =>    ƒ'(t)  =  ƒ'(t₀) + | ωc²x(τ)exp(ωc·τ)dτ
+                              ⌡
+                               t₀
+           ╭                 ╮
+    <=>    │ ωc·y(t) + y'(t) │exp(ωc·t)
+           ╰                 ╯
+                                                 t
+              ╭                   ╮             ⌠
+           =  │ ωc·y(t₀) + y'(t₀) │exp(ωc·t₀) + | ωc²x(τ)exp(ωc·τ)dτ
+              ╰                   ╯             ⌡
+                                                 t₀
+                      t
+                     ⌠
+    ƒ(t)  =  ƒ(t₀) + | ƒ'(τ)dτ
+                     ⌡
+                      t₀
+                        τ
+                       ⌠
+    ƒ'(τ)  =  ƒ'(t₀) + | ƒ''(θ)dθ
+                       ⌡
+                        t₀
+                     t ╭           τ         ╮
+                    ⌠  │          ⌠          │
+   ƒ(t)  =  ƒ(t₀) + |  │ ƒ'(t₀) + | ƒ''(θ)dθ │dτ
+                    ⌡  │          ⌡          │
+                     t₀╰           t₀        ╯
+                     t      t  τ
+                    ⌠      ⌠  ⌠
+  =  ƒ(t₀) + ƒ'(t₀) | dτ + |  | ƒ''(θ)dθdτ
+                    ⌡      ⌡  ⌡
+                     t₀     t₀ t₀
+                               t  τ
+                              ⌠  ⌠
+  =  ƒ(t₀) + ƒ'(t₀)(t — t₀) + |  | ƒ''(θ)dθdτ
+                              ⌡  ⌡
+                               t₀ t₀
+
+    ƒ(t₀) + ƒ'(t₀)(t — t₀)
+                                 ╭                   ╮
+    =  y(t₀)exp(ωc·t₀) + (t — t₀)│ ωc·y(t₀) + y'(t₀) │exp(ωc·t₀)
+                                 ╰                   ╯
+     t  τ                t  τ
+    ⌠  ⌠                ⌠  ⌠
+    |  | ƒ''(θ)dθdτ  =  |  | ωc²x(θ)exp(ωc·θ)dθdτ
+    ⌡  ⌡                ⌡  ⌡
+     t₀ t₀               t₀ t₀
+
+  Let:
+    #  x(t) = X(s)exp(st)
+    #  y(t) = Y(s)exp(st)
+  so that:
+
+     t  τ                                  t  τ
+    ⌠  ⌠                                  ⌠  ⌠    ╭         ╮
+    |  | ωc²x(θ)exp(ωc·θ)dθdτ  =  ωc²X(s) |  | exp│(s + ωc)θ│dθdτ
+    ⌡  ⌡                                  ⌡  ⌡    ╰         ╯
+     t₀ t₀                                 t₀ t₀
+                    t
+         ωc²       ⌠ ╭                                      ╮
+    =  —————— X(s) | │ exp( (s + ωc)τ ) — exp( (s + ωc)t₀ ) │dτ
+       s + ωc      ⌡ ╰                                      ╯
+                    t₀
+                  ┌  t                                        t   ┐
+         ωc²      │ ⌠                                        ⌠    │
+    =  —————— X(s)│ | exp( (s + ωc)τ )dτ — exp( (s + ωc)t₀ ) | dτ │
+       s + ωc     │ ⌡                                        ⌡    │
+                  └  t₀                                       t₀  ┘
+          ωc²        ╭                                      ╮
+    =  ————————— X(s)│ exp( (s + ωc)t ) — exp( (s + ωc)t₀ ) │
+       (s + ωc)²     ╰                                      ╯
+
+           ωc²
+       — —————— X(s)exp( (s + ωc)t₀ )(t — t₀)
+         s + ωc
+
+    =  H(s)X(s)exp(st)exp(ωc·t) — H(s)X(s)exp(st₀)exp(ωc·t₀)
+
+       — (t — t₀)(s + ωc)H(s)X(s)exp(st₀)exp(ωc·t₀)
+
+    =  H(s)x(t)exp(ωc·t) — H(s)x(t₀)exp(ωc·t₀)
+
+       —  (t — t₀)(s + ωc)H(s)x(t₀)exp(ωc·t₀)
+                                              ╭                      ╮
+    =  H(s)x(t)exp(ωc·t) — H(s)x(t₀)exp(ωc·t₀)│ 1 + (t — t₀)(s + ωc) │
+                                              ╰                      ╯
+  Also:
+                              ╭                   ╮
+    y(t₀)exp(ωc·t₀) + (t — t₀)│ ωc·y(t₀) + y'(t₀) │exp(ωc·t₀)
+                              ╰                   ╯
+    =  Y(s)exp(st₀)exp(ωc·t₀) + (t — t₀)·ωc·Y(s)exp(st₀)exp(ωc·t₀)
+
+       + (t — t₀)·s·Y(s)exp(st₀)exp(ωc·t₀)
+       ╭                      ╮
+    =  │ 1 + (t — t₀)(s + ωc) │y(t₀)exp(ωc·t₀)
+       ╰                      ╯
+
+  All together:
+
+    Y(s)exp(st)exp(ωc·t)
+       ╭                      ╮
+    =  │ 1 + (t — t₀)(s + ωc) │Y(s)exp(st₀)exp(ωc·t₀)
+       ╰                      ╯
+       + H(s)X(s)exp(st)exp(ωc·t)
+         ╭                      ╮
+       — │ 1 + (t — t₀)(s + ωc) │H(s)X(s)exp(st₀)exp(ωc·t₀)
+         ╰                      ╯
+    Y(s)exp(st)
+
+    =  H(s)X(s)exp(st)
+         ╭                      ╮
+       + │ 1 + (t — t₀)(s + ωc) │Y(s)exp(st₀)exp(ωc·t₀)
+         ╰                      ╯
+         ╭                      ╮
+       — │ 1 + (t — t₀)(s + ωc) │H(s)X(s)exp(st₀)exp(ωc·t₀)
+         ╰                      ╯
+
+    =  H(s)X(s)exp(st)
+         ╭                 ╮        ╭                      ╮   ╭             ╮
+       + │ Y(s) — H(s)X(s) │exp(st₀)│ 1 + (t — t₀)(s + ωc) │exp│ —ωc(t — t₀) │
+         ╰                 ╯        ╰                      ╯   ╰             ╯
+
+    y(t)  =  H(s)x(t)
+               ╭                   ╮ s(t — t₀) + ωc(t — t₀) + 1
+             + │ y(t₀) — H(s)x(t₀) │ ——————————————————————————
+               ╰                   ╯      exp( ωc(t — t₀) )
+
+  Let  ξ = ωc(t — t₀) , then:
+
+    ωc(t — t₀)/exp( ωc(t — t₀) )  =  ξ/exp(ξ)
+
+  The numerator has a constant rate of change,
+  the denominator has an exponential rate of change,
+  so the greater (positive) ξ, the more the numerator is negligible.
+  So the limit towards plus infinity is zero.
+  When t₀ tends to minus infinity, ξ tends to plus infinity,
+  this term tends to zero.
+  This term is stable.
+  /*
+    This is basically Guillaume de L'Hôpital [Johann Bernoulli]'s rule.
+    //  https://en.wikipedia.org/wiki/L'Hôpital's_rule
+    //  https://en.wikipedia.org/wiki/Guillaume_de_l'Hôpital
+    I don't have a general demonstration yet.
+    But in this case at least, it's completely intuitive.
+    Considering my motto: intuition + geometry first, algebra follows.
+    It's proof enough to me.
+
+    I might give a shot at a general demonstration some day;
+    in case you cannot wait, here's L'Hôpital's book:
+    //  https://archive.org/details/infinimentpetits1716lhos00uoft/page/n3/mode/2up
+  */
+  Let  jk = s/ωc , then:
+
+    s(t — t₀)  =  jk·ωc·(t — t₀)  =  jkξ
+                                               kξ
+    <=>    s(t — t₀)/exp( ωc(t — t₀) )  =  j ———————
+                                              exp(ξ)
+
+  The numerator has a linear rate of change,
+  the denominator has an exponential rate of change,
+  this term also tends to zero when t₀ tends to minus infinity.
+  This term is also stable.
+
+  Third term:  1/exp(ξ)  becomes  1/exp(∞) ...
+  Ἐπίκουρος is stable.
+
+  Unless...  D ≠ 1 .
+  //  Heaviside style operational calculus
+  (You can move to Chapter IV, I'm just having fun.)
+  Let  p = d/dt , then:
+
+    ωc²y(t) + 2D·ωc·y'(t) + y''(t)  =  ωc²y(t) + 2D·ωc·py(t) + p²y(t)
+
+    =  ( ωc² + 2D·ωc·p + p² )y(t)
+
+  Is it valid?
+  —— Shall I refuse my dinner &c.?
+  Ok, real quick: if  y(t)  has the form  C·exp(kt) ,
+  then the nᵗʰ derivative is simply a multiplication by kⁿ,
+  so basically:  k = p .
+  Since in the Laplace domain, our signals have the form:  F(s)exp(st) ,
+  then the constant C is the Laplace transform and  k = p = s .
+  Since we're using Laplace with:
+
+    σ  =  0    <=>    s  =  jω
+
+  our Laplace transform is in fact a Fourier transform.
+  And I think we've spent enough time already (Chapter I sections ≥ 07)
+  making sure that Fourier is valid.
+  So... go.
+
+  This is a bonus section. So no rule is the first rule.
+  Let's summon Chapter V —— from here: the future...
+  Pardon the non-linear space-time continuum.
+  (If you don't know what I'm doing, and want to, check out Chapter V, part A;
+  or the Wikipedia articles matching the sub-titles.)
+  ////  Quadratic formula:
+
+    ωc² + 2D·ωc·p + p²  =  0
+                           ______________
+                 —2D·ωc ± √ 4D²ωc² — 4ωc²
+    <=>    p  =  ————————————————————————
+                            2
+                          ____________
+              =  —D·ωc ± √ ωc²(D² — 1)
+
+                   ╭       _______ ╮
+              =  ωc│ —D ± √ D² — 1 │
+                   ╰               ╯
+              ╭       _______ ╮
+    r⁺  :=  ωc│ —D + √ D² — 1 │
+              ╰               ╯
+              ╭       _______ ╮
+    r⁻  :=  ωc│ —D — √ D² — 1 │
+              ╰               ╯
+
+  ////  Factor theorem:
+
+    ωc² + 2D·ωc·p + p²  =  (p — r⁺)(p — r⁻)
+
+    =>    (p — r⁺)(p — r⁻)y(t)  =  ωc²x(t)
+
+
+
+
+
+  [...]
+  [ DE —> BD ]
+
+  Let's start with the set of two equations:
+
+                      y₂''(t)     ╭            ╮
+    (1):  y₃'(t)  =  ———————— — ωc│x(t) — y₂(t)│
+                        ωc        ╰            ╯
+                       ╭            ╮
+    (2):  y₂'(t)  =  ωc│x(t) — y₂(t)│
+                       ╰            ╯
+  (Again: completely random, of course.)
+  From (1):
+                    y₂'(t)      ⌠ ╭            ╮
+    =>    y₃(t)  =  —————— — ωc | │x(τ) — y₂(τ)│dτ
+                      ωc        ⌡ ╰            ╯
+
+  which is already:
+
+             α   ┌────┐  ┌───┐   β  —
+  x ──>(+)──>o──>│ ωc ├─>│ ∫ ├──>o──>(+)──> y₃
+        ↑ —      └────┘  └───┘        ↑
+        |                             |
+        y₂                           y₂'/ωc
+
+  then, from (2):
+
+             α   ┌────┐       ┌───┐   β  —
+  x ──>(+)──>o──>│ ωc ├──>o──>│ ∫ ├──>o──>(+)──> y₃
+        ↑ —      └────┘   |   └───┘        ↑
+        |                 ↓                |
+        y₂                y₂'              y₂'/ωc
+
+  So β is  y₂(t) , and α is  y₂'(t)/ωc .
+  So:
+             ┌──────────────────>(+)──> y₃
+             |   ┌────┐   ┌───┐   ↑ —
+  x ──>(+)──>o──>│ ωc ├──>│ ∫ ├──>o
+        ↑ —      └────┘   └───┘   |
+        |                         |
+        └─────────────────────────┘
+  or:
+             ┌────────────>(+)──> y
+             |   ┌──────┐   ↑ —
+  x ──>(+)──>o──>│ ωc/s ├──>o
+        ↑ —      └──────┘   |
+        |                   |
+        └───────────────────┘
+
+    y  =  α — β
+
+    β  =  (x — β)ωc/s
+
+    <=>    β(1 + ωc/s)  =  x·ωc/s
+
+             s + ωc      x·ωc
+    <=>    β ——————  =  —————    <=>    β(s + ωc)  =  x·ωc
+               s          s
+                   ωc
+    <=>    β  =  —————— x
+                 s + ωc
+
+                       s·ωc            s
+    α  =  βs/ωc  =  —————————— x  =  —————— x
+                    s·ωc + ωc²       s + ωc
+
+            s          ωc         s — ωc
+    y  =  —————— x — —————— x  =  —————— x
+          s + ωc     s + ωc       s + ωc
+
+            s — ωc
+    y/x  =  ——————  =  H(s)
+            s + ωc
+  /*
+    //  About this transfer function
+    The numerator and the denominator have equal real part and opposite imaginary part.
+    So they're opposite-conjugates of the form:
+
+      —conj(z)  =  —|z|exp( —j·arg(z) )
+
+                =  (—1)|z|exp( —j·arg(z) )
+
+                =  exp(jπ)|z|exp( —j·arg(z) )
+                         ╭                 ╮
+                =  |z|exp│ j( π — arg(z) ) │
+                         ╰                 ╯
+
+         z             |z|exp( j·arg(z) )
+      ————————  =  —————————————————————————
+      —conj(z)     |z|exp( j[ π — arg(z) ] )
+
+                      ╭                   ╮
+                =  exp│ j( 2·arg(z) — π ) │
+                      ╰                   ╯
+    The magnitude is always 1.
+    Only the phase is affected.
+    It's called an all-pass (AP) filter.
+    This one has been obtained by subtracting RC's LP from RC's HP ( AP = HP — LP ).
+    It classically goes the other way around ( AP = LP — HP ),
+    but I prefer this one because no one seems to.
+
+    I'm realising while writing this
+    that, given a transfer function's denominator ——
+    —— more on that: Chapter V (whose title is a big spoiler) ——
+    —— designing an all-pass filter is fairly easy:
+    the numerator and the denominator simply must have the same absolute value,
+    the same magnitude.
+
+    If they're equal to one another,  H(s) = 1 , and the word "filter" seems inappropriate.
+    Same if they're opposite:  (—z)/z = —z/z = —1 ... that's a polarity inverter,
+    not exactly what we usually mean by filter.
+    (Although in the frequency domain, it's a π phase shift on the full spectrum,
+    so technically some kind of all-pass filter...)
+
+    Take:
+
+      z  =  a + jb
+
+    We want:
+
+      ζ  =  c + jd
+
+    such that:
+       ________      ________
+      √ a² + b²  =  √ c² + d²
+
+    At first sight, this could be any two of the infinite radii on one same circle...
+    But the magnitude must be one for all frequencies,
+    so there's *at least* one variable per square root,
+    and the equality must hold for all values of this/these variable(s).
+    Therefore the set of possibilities is in fact rather restricted:
+
+      ╭  c  =  +a      ╭  c  =  —a      ╭  c  =  —b      ╭  c  =  +b
+      ┤            or  ┤            or  ┤            or  ┤
+      ╰  d  =  —b      ╰  d  =  +b      ╰  d  =  +a      ╰  d  =  —a
+
+    so:
+      #  ζ  =  a — jb  =  conj(z)
+      #  ζ  =  —(a — jb)  =  —conj(z)  =  conj(-z)
+      #  ζ  =  ja — b  =  jz
+      #  ζ  =  —ja + b  =  a/j + b  =  z/j
+  */
+  /*
+    //  Confession: wherefrom the fuck did this differential equation come?
+    ... a block diagram...
+  */
+
+
+  [...]
+
+
+        ┌────────o<────────────────────────┐
+        │        │                         │
+        │      — ↓  θ  ┌────┐    ┌─────┐   │
+        │       (+)───>│ ωc ├───>│ 1/s ├──>o──> y₄
+        │      + ↑     └────┘    └─────┘   │
+        │        │                      η  ↓ —
+        │        o<───────────────────────(+)
+        │        │                         ↑ +
+        ↓      — ↓  ζ  ┌────┐    ┌─────┐   │
+      ┌───┐     (+)───>│ ωc ├───>│ 1/s ├──>o──> y₃
+      │ k │    + ↑     └────┘    └─────┘   │
+      └─┬─┘      │                      ε  ↓ —
+        │        o<───────────────────────(+)
+        │        │                         ↑ +
+        │      — ↓  δ  ┌────┐    ┌─────┐   │
+        │       (+)───>│ ωc ├───>│ 1/s ├──>o──> y₂
+        │      + ↑     └────┘    └─────┘   │
+        │        │                      γ  ↓ —
+        │        o<───────────────────────(+)
+        │        │                         ↑ +
+      — ↓  α   — ↓  β  ┌──────┐  ┌─────┐   |
+  x ──>(+)─────>(+)───>│ 2·ωc ├─>│ 1/s ├──>o──> y₁
+                       └──────┘  └─────┘
+
+    y₄  =  ωc·θ/s    <=>    θ  =  sy₄/ωc
+
+    θ  =  η — y₄    <=>    η  =  θ + y₄  =  sy₄/ωc + y₄
+
+                              =  y₄(s/ωc + 1)
+
+    η  =  y₃ — y₄    <=>    y₃  =  η + y₄  =  y₄(s/ωc + 1) + y₄
+
+                                =  y₄(s/ωc + 2)
+
+    y₃  =  ωc·ζ/s    <=>    ζ  =  sy₃/ωc  =  sy₄(s/ωc + 2)/ωc
+
+                               =  y₄(s²/ωc² + 2s/ωc)
+
+    ζ  =  ε — η  =  ε — y₄(s/ωc + 1)
+
+    <=>    ε  =  ζ + y₄(s/ωc + 1)  =  y₄(s²/ωc² + 2s/ωc) + y₄(s/ωc + 1)
+
+              =  y₄(s²/ωc² + 3s/ωc + 1)
+
+    ε  =  y₂ — y₃
+
+    <=>    y₂  =  ε + y₃
+
+               =  y₄(s²/ωc² + 3s/ωc + 1) + y₄(s/ωc + 2)
+
+               =  y₄(s²/ωc² + 4s/ωc + 3)
+
+    y₂  =  ωc·δ/s
+
+    <=>    δ  =  sy₂/ωc  =  sy₄(s²/ωc² + 4s/ωc + 3)/ωc
+
+              =  y₄(s³/ωc³ + 4s²/ωc² + 3s/ωc)
+
+    δ  =  γ — ε
+
+    <=>    γ  =  δ + ε
+
+              =  y₄(s³/ωc³ + 4s²/ωc² + 3s/ωc) + y₄(s²/ωc² + 3s/ωc + 1)
+
+              =  y₄(s³/ωc³ + 5s²/ωc² + 6s/ωc + 1)
+
+    γ  =  y₁ — y₂
+
+    <=>    y₁  =  γ + y₂
+
+               =  y₄(s³/ωc³ + 5s²/ωc² + 6s/ωc + 1) + y₄(s²/ωc² + 4s/ωc + 3)
+
+               =  y₄(s³/ωc³ + 6s²/ωc² + 10s/ωc + 4)
+
+    y₁  =  2·ωc·β/s
+
+    <=>    β  =  sy₁/(2·ωc)
+
+              =  sy₄(s³/ωc³ + 6s²/ωc² + 10s/ωc + 4)/(2·ωc)
+
+              =  y₄( s⁴/(2·ωc⁴) + 6s³/(2·ωc³) + 10s²/(2·ωc²) + 4s/(2·ωc) )
+
+    β  =  α — γ
+
+    <=>    α  =  β + γ
+
+              =  y₄( s⁴/(2·ωc⁴) + 6s³/(2·ωc³) + 10s²/(2·ωc²) + 4s/(2·ωc) )
+
+                 + y₄(s³/ωc³ + 5s²/ωc² + 6s/ωc + 1)
+
+              =  y₄( s⁴/(2·ωc⁴) + 6s³/(2·ωc³) + 10s²/(2·ωc²) + 4s/(2·ωc) )
+
+                 + y₄(2s³/(2·ωc³) + 10s²/(2·ωc²) + 12s/(2·ωc) + 1)
+
+              =  y₄( s⁴/(2·ωc⁴) + 8s³/(2·ωc³) + 20s²/(2·ωc²) + 16s/(2·ωc) + 1 )
+
+    α  =  x — ky₄
+
+    <=>    x  =  α + ky₄
+
+              =  y₄( s⁴/(2·ωc⁴) + 8s³/(2·ωc³) + 20s²/(2·ωc²) + 16s/(2·ωc) + 1 ) + ky₄
+
+              =  y₄( s⁴/(2·ωc⁴) + 8s³/(2·ωc³) + 20s²/(2·ωc²) + 16s/(2·ωc) + 1 + k )
+
+      ╭   s⁴     8s³     20s²    16s         ╮
+    y₄│ ————— + ————— + ————— + ———— + 1 + k │
+      ╰ 2·ωc⁴   2·ωc³   2·ωc²   2·ωc         ╯
+
+          s⁴ + 8s³·ωc + 20s²·ωc² + 16s·ωc³ + 2(1 + k)ωc⁴
+    =  y₄ ——————————————————————————————————————————————  =  x
+                              2·ωc⁴
+                                              ωc⁴
+    H₄(s)  =  y₄/x  =  2 ——————————————————————————————————————————————
+                         s⁴ + 8s³·ωc + 20s²·ωc² + 16s·ωc³ + (2 + 2k)ωc⁴
+
+  Ok.
